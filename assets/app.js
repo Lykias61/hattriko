@@ -54,6 +54,8 @@
         }
       }
     };
+    let pendingOutgoingModeChange = null;
+    let pendingIncomingModeChange = null;
 
     const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
     const el = id => document.getElementById(id);
@@ -69,6 +71,7 @@
       closeBtn: el("closeBtn"), cancelBtn: el("cancelBtn"), toast: el("toastArea"),
       resultDialog: el("resultDialog"), resultSymbol: el("resultSymbol"), resultTitle: el("resultTitle"),
       resultCopy: el("resultCopy"), goalWord: el("goalWord"), replayBtn: el("replayBtn"), resultMenuBtn: el("resultMenuBtn"),
+      modeChangeDialog: el("modeChangeDialog"), modeChangeCopy: el("modeChangeCopy"), acceptModeChangeBtn: el("acceptModeChangeBtn"), rejectModeChangeBtn: el("rejectModeChangeBtn"),
       identityChip: el("identityChip"), accountBtn: el("accountBtn"), accountAvatar: el("accountAvatar"), accountName: el("accountName"), accountHint: el("accountHint"), headerLogoutBtn: el("headerLogoutBtn"), leaderboardBtn: el("leaderboardBtn"),
       authDialog: el("authDialog"), authTitle: el("authTitle"), authLead: el("authLead"), authCloseBtn: el("authCloseBtn"),
       authTabs: el("authTabs"), authTabButtons: [...document.querySelectorAll("[data-auth-tab]")],
@@ -371,8 +374,11 @@
     }
 
     function renderMode() {
+      const rankedModeLocked = state.session.playMode === "ranked";
       ui.modeButtons.forEach(button => {
         button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
+        button.disabled = rankedModeLocked;
+        button.title = rankedModeLocked ? "Rekabetçi eşleşmede oyun modu sabittir." : "";
       });
     }
 
@@ -385,7 +391,7 @@
       window.history.replaceState(null, "", url);
     }
 
-    function setMode(mode) {
+    function applyMode(mode, showMessage = true) {
       if (!Object.hasOwn(modeLabels, mode) || mode === state.mode) return;
       closeDialog();
       state.mode = mode;
@@ -395,7 +401,20 @@
       syncModeUrl();
       if (!state.players.length) return;
       newGame(false);
-      toast(`${modeLabels[mode]} modu açıldı.`, "note");
+      if (showMessage) toast(`${modeLabels[mode]} modu açıldı.`, "note");
+    }
+
+    function setMode(mode) {
+      if (!Object.hasOwn(modeLabels, mode) || mode === state.mode) return;
+      if (state.session.playMode === "ranked") {
+        toast("Rekabetçi eşleşmede oyun modu sabittir.", "note");
+        return;
+      }
+      if (state.session.playMode === "private" && state.session.opponent) {
+        requestPrivateModeChange(mode);
+        return;
+      }
+      applyMode(mode);
     }
 
     function openDialog(index) {
@@ -1157,6 +1176,13 @@
       ui.playModeButtons.forEach(button => button.classList.toggle("active", button.dataset.playMode === session.playMode));
     }
 
+    function focusGameTable() {
+      document.querySelector(".game-card")?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+
     function selectPlayMode(mode) {
       if (mode === "ranked") return startRankedFlow();
       if (mode === "private") {
@@ -1186,6 +1212,7 @@
       session.roomCode = null;
       session.roomHost = false;
       renderSessionState();
+      renderMode();
       newGame(false);
       toast(`${playModeLabels[session.playMode]} modu başladı.`, "note");
     }
@@ -1225,6 +1252,7 @@
       state.score = {X: 0, O: 0};
       state.round = 0;
       renderSessionState();
+      renderMode();
       if (state.players.length) newGame(false);
 
       document.querySelector(".play-lobby")?.scrollIntoView({
@@ -1597,6 +1625,11 @@
           if (!payload || !rememberRealtimeEvent(payload.event_id) || payload.current !== state.current) return;
           startTurnTimer(payload.deadline);
         })
+        .on("broadcast", {event: "mode_change"}, message => {
+          const payload = realtimePayload(message);
+          if (!payload || !rememberRealtimeEvent(payload.event_id)) return;
+          handlePrivateModeControl(payload);
+        })
         .on("broadcast", {event: "match_end"}, handleRealtimeMatchEnd)
         .on("broadcast", {event: "player_left"}, message => {
           const payload = realtimePayload(message);
@@ -1646,6 +1679,8 @@
 
     async function createPrivateRoom() {
       await leaveRealtimeRoom(true);
+      pendingOutgoingModeChange = null;
+      pendingIncomingModeChange = null;
       state.session.roomHost = true;
       state.session.localMark = "X";
       state.session.duration = 15;
@@ -1667,6 +1702,8 @@
 
     async function joinPrivateRoom(code) {
       await leaveRealtimeRoom(true);
+      pendingOutgoingModeChange = null;
+      pendingIncomingModeChange = null;
       state.session.playMode = "private";
       state.session.duration = 15;
       state.session.roomHost = false;
@@ -1677,7 +1714,9 @@
       renderSessionState();
       ui.roomStatus.textContent = "Özel odaya bağlanılıyor…";
       renderRoomLink();
-      if (!ui.roomDialog.open) ui.roomDialog.showModal();
+      // A guest arriving through an invite should enter the game immediately,
+      // rather than being stopped by the host's invite dialog.
+      focusGameTable();
       try {
         await ensureSocket();
         sendSocket({type: "join_room", code: state.session.roomCode});
@@ -1704,13 +1743,85 @@
     function broadcastBoardSync() {
       if (state.session.playMode !== "private" || !state.session.roomHost || !state.session.roomCode || !state.rows.length) return;
       const payload = {
-        kind: "board_sync", rows: state.rows, cols: state.cols,
+        kind: "board_sync", mode: state.mode, rows: state.rows, cols: state.cols,
         cells: state.cells, round: state.round, current: state.current,
         deadline: state.session.turnDeadline,
         event_id: realtimeEventId("board")
       };
       sendRealtime("board_sync", payload);
       sendSocket({type: "room_move", payload});
+    }
+
+    function sendPrivateModeControl(payload) {
+      if (state.session.playMode !== "private" || !state.session.roomCode) return false;
+      const control = {...payload, event_id: realtimeEventId("mode")};
+      const realtimeSent = sendRealtime("mode_change", control);
+      const socketSent = sendSocket({type: "room_move", payload: control});
+      return realtimeSent || socketSent;
+    }
+
+    function requestPrivateModeChange(mode) {
+      if (pendingOutgoingModeChange) {
+        toast("Önceki mod değişikliği isteğine yanıt bekleniyor.", "note");
+        return;
+      }
+      const requestId = globalThis.crypto?.randomUUID?.() || `mode-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      pendingOutgoingModeChange = {id: requestId, mode};
+      if (!sendPrivateModeControl({kind: "mode_change_request", request_id: requestId, mode})) {
+        pendingOutgoingModeChange = null;
+        toast("Mod değişikliği isteği gönderilemedi; bağlantını kontrol et.", "bad");
+        return;
+      }
+      toast(`${modeLabels[mode]} için rakibinin onayı bekleniyor.`, "note", 4200);
+    }
+
+    function handlePrivateModeControl(payload) {
+      if (state.session.playMode !== "private") return;
+      const mode = String(payload?.mode || "");
+      if (!Object.hasOwn(modeLabels, mode)) return;
+
+      if (payload.kind === "mode_change_request") {
+        const requestId = String(payload.request_id || "");
+        if (!requestId || mode === state.mode) return;
+        pendingIncomingModeChange = {id: requestId, mode};
+        ui.modeChangeCopy.textContent = `Rakibin ${modeLabels[mode]} moduna geçmek istiyor. Yeni bir tahta açılacak; onaylıyor musun?`;
+        if (!ui.modeChangeDialog.open) ui.modeChangeDialog.showModal();
+        return;
+      }
+
+      if (payload.kind !== "mode_change_response" || !pendingOutgoingModeChange) return;
+      if (String(payload.request_id || "") !== pendingOutgoingModeChange.id) return;
+      const request = pendingOutgoingModeChange;
+      pendingOutgoingModeChange = null;
+      if (!payload.accepted) {
+        toast(`${modeLabels[request.mode]} isteği rakibin tarafından reddedildi.`, "note");
+        return;
+      }
+      if (state.session.roomHost && !payload.host_applies) {
+        applyMode(request.mode, false);
+      }
+      toast(`${modeLabels[request.mode]} isteği onaylandı.`, "good");
+    }
+
+    function respondToPrivateModeChange(accepted) {
+      const request = pendingIncomingModeChange;
+      if (!request) return;
+      pendingIncomingModeChange = null;
+      if (ui.modeChangeDialog.open) ui.modeChangeDialog.close();
+      const hostApplies = Boolean(accepted && state.session.roomHost);
+      sendPrivateModeControl({
+        kind: "mode_change_response",
+        request_id: request.id,
+        mode: request.mode,
+        accepted: Boolean(accepted),
+        host_applies: hostApplies
+      });
+      if (!accepted) {
+        toast("Mod değişikliği isteğini reddettin.", "note");
+        return;
+      }
+      if (hostApplies) applyMode(request.mode, false);
+      toast(`${modeLabels[request.mode]} modu onaylandı.`, "good");
     }
 
     function broadcastGameEvent(payload) {
@@ -1737,6 +1848,11 @@
       if (!board?.rows?.length || !board?.cols?.length) return;
       closeResultDialog();
       stopTurnTimer();
+      if (Object.hasOwn(modeLabels, board.mode) && board.mode !== state.mode) {
+        state.mode = board.mode;
+        renderMode();
+        syncModeUrl();
+      }
       state.rows = board.rows;
       state.cols = board.cols;
       state.cells = Array.isArray(board.cells) && board.cells.length === 9
@@ -1796,14 +1912,22 @@
         state.session.opponent = {username: opponentName};
         ui.roomStatus.textContent = `${opponentName} odaya katıldı. Maç hazır!`;
         renderSessionState();
+        if (ui.roomDialog.open) ui.roomDialog.close();
+        focusGameTable();
         joinRealtimeRoom(message.code || state.session.roomCode, false)
           .then(() => { if (state.session.roomHost) broadcastBoardSync(); })
           .catch(() => { if (state.session.roomHost) broadcastBoardSync(); });
         toast("Arkadaşın odaya katıldı.", "good");
       } else if (message.type === "room_move") {
-        if (message.payload?.event_id && !rememberRealtimeEvent(message.payload.event_id)) return;
-        if (message.payload?.kind === "board_sync") applyNetworkBoard(message.payload, "Özel Oda");
-        else applyRemoteMove(message.payload);
+        const payload = message.payload;
+        if (payload?.event_id && !rememberRealtimeEvent(payload.event_id)) return;
+        if (payload?.kind === "mode_change_request" || payload?.kind === "mode_change_response") {
+          handlePrivateModeControl(payload);
+        } else if (payload?.kind === "board_sync") {
+          applyNetworkBoard(payload, "Özel Oda");
+        } else {
+          applyRemoteMove(payload);
+        }
       } else if (message.type === "room_peer_left") {
         ui.roomStatus.textContent = message.message;
         finishOnlineForfeit(true, message.message || "Rakip odadan ayrıldı");
@@ -1882,6 +2006,7 @@
       state.session.duration = 15;
       state.session.roomCode = null;
       renderSessionState();
+      renderMode();
       ui.queueText.textContent = `${modeLabels[state.mode]} kuyruğunda ${state.auth.user.elo_rating} ELO seviyene yakın bir rakip aranıyor. Tur süresi sabit 15 saniye.`;
       if (!ui.queueDialog.open) ui.queueDialog.showModal();
       try {
@@ -1900,6 +2025,7 @@
         state.session.playMode = "local";
         state.session.duration = 0;
         renderSessionState();
+        renderMode();
         if (state.players.length) newGame(false);
       }
     }
@@ -1924,6 +2050,8 @@
     ui.replayBtn.addEventListener("click", requestNewMatch);
     ui.resultMenuBtn.addEventListener("click", returnToMainMenu);
     ui.modeButtons.forEach(button => button.addEventListener("click", () => setMode(button.dataset.mode)));
+    ui.acceptModeChangeBtn.addEventListener("click", () => respondToPrivateModeChange(true));
+    ui.rejectModeChangeBtn.addEventListener("click", () => respondToPrivateModeChange(false));
     ui.playModeButtons.forEach(button => button.addEventListener("click", () => selectPlayMode(button.dataset.playMode)));
     ui.accountBtn.addEventListener("click", () => openAuth("login"));
     ui.identityChip.addEventListener("click", () => { if (state.auth.user) openAuth("profile"); });
@@ -2015,6 +2143,10 @@
     ui.resultDialog.addEventListener("cancel", event => event.preventDefault());
     ui.authDialog.addEventListener("cancel", event => { event.preventDefault(); closeAuth(); });
     ui.queueDialog.addEventListener("cancel", event => { event.preventDefault(); cancelRankedQueue(); });
+    ui.modeChangeDialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      respondToPrivateModeChange(false);
+    });
     window.addEventListener("pagehide", () => {
       if (["private", "ranked"].includes(state.session.playMode) && !state.gameOver) {
         sendRealtime("player_left", {reason: "Rakip sayfadan ayrıldı"});

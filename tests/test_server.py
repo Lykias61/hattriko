@@ -114,6 +114,16 @@ class RankedSessionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(second.socket.messages[-1]["code"], "RANKED_SESSION_ALREADY_ACTIVE")
         self.assertNotIn(second.id, server.ranked_queue)
 
+    async def test_active_ranked_player_cannot_change_selected_queue_mode(self) -> None:
+        player = server.SocketClient("player", DummySocket(), "user-1", "Bir", 1000, "supabase", match_id="match")
+        server.clients[player.id] = player
+        server.active_matches["match"] = {"settled": False}
+        with patch.object(server, "SUPABASE_RANKED_SCHEMA_READY", True):
+            await server.queue_ranked(player, "super")
+        self.assertEqual(player.socket.messages[-1]["type"], "error")
+        self.assertIsNone(player.queue_mode)
+        self.assertNotIn(player.id, server.ranked_queue)
+
     async def test_ranked_match_can_move_to_reconnected_socket(self) -> None:
         match_id = "test-match-resume"
         old = server.SocketClient("old", DummySocket(), "user-1", "Bir", 1000, "supabase", match_id=match_id, connected=False)
@@ -237,6 +247,19 @@ class VercelSQLiteTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn("False", result.stdout)
             self.assertFalse(database_path.exists())
+
+    def test_vercel_import_survives_an_unwritable_sqlite_path(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            blocked_parent = Path(directory) / "not-a-directory"
+            blocked_parent.write_text("blocked", encoding="utf-8")
+            result = self.run_vercel_import(
+                {
+                    "HATTRIKO_ENABLE_VERCEL_SQLITE_STATE": "1",
+                    "HATTRIKO_DB_PATH": str(blocked_parent / "hattriko.sqlite"),
+                }
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("False", result.stdout)
 
     def test_vercel_ephemeral_sqlite_uses_non_wal_database(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

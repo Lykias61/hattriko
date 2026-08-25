@@ -69,7 +69,8 @@ def test_mobile_board_fits_and_bot_flow_works(live_server) -> None:
         if executable:
             launch_options["executable_path"] = executable
         browser = runtime.chromium.launch(**launch_options)
-        page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, bypass_csp=True)
+        page = context.new_page()
         page_errors: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
         response = page.goto(live_server, wait_until="domcontentloaded")
@@ -100,5 +101,33 @@ def test_mobile_board_fits_and_bot_flow_works(live_server) -> None:
         page.click("#resultMenuBtn")
         assert not page.locator("#resultDialog").evaluate("element => element.open")
         assert "Aynı Ekranda" in page.locator("#sessionSummary").inner_text()
+
+        page.click('[data-play-mode="private"]')
+        page.wait_for_function("document.querySelector('#roomStatus').textContent.includes('Oda ')")
+        page.click("#toggleRoomLinkBtn")
+        invite_url = page.locator("#roomLink").inner_text()
+        assert "?room=" in invite_url
+
+        guest = context.new_page()
+        guest.goto(invite_url, wait_until="domcontentloaded")
+        guest.wait_for_selector(".square")
+        guest.wait_for_function(
+            "document.querySelector('#sessionSummary').textContent.includes('Özel Oda') "
+            "&& !document.querySelector('#roomDialog').open"
+        )
+        assert not page.locator("#roomDialog").evaluate("element => element.open")
+        assert "ONLINE" in guest.locator("#playStateText").inner_text()
+
+        page.click('[data-mode="super"]')
+        assert page.locator('button[data-mode="all"]').get_attribute("aria-pressed") == "true"
+        guest.wait_for_function("document.querySelector('#modeChangeDialog').open")
+        assert "Süper Lig" in guest.locator("#modeChangeCopy").inner_text()
+        guest.click("#acceptModeChangeBtn")
+        page.wait_for_selector('button[data-mode="super"][aria-pressed="true"]')
+        guest.wait_for_selector('button[data-mode="super"][aria-pressed="true"]')
+        assert page.locator("#board").get_attribute("data-mode") == "super"
+        assert guest.locator("#board").get_attribute("data-mode") == "super"
+        guest.close()
         assert not page_errors
+        context.close()
         browser.close()
