@@ -105,7 +105,14 @@ def db() -> sqlite3.Connection:
         raise sqlite3.OperationalError("Yerel SQLite durumu bu ortamda devre dışı.")
     connection = sqlite3.connect(DB_PATH, timeout=15, factory=ClosingSQLiteConnection)
     connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA foreign_keys = ON")
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+        # WAL writes sidecar files and must never be enabled in Vercel's
+        # serverless filesystem. Keep it for the existing local SQLite flow.
+        if not IS_VERCEL:
+            connection.execute("PRAGMA journal_mode = WAL")
+    except Exception:
+        pass
     return connection
 
 
@@ -118,14 +125,6 @@ def init_db() -> None:
         # this preserves the existing data/hattriko.sqlite behavior.
         DB_PATH.parent.mkdir(parents=True, exist_ok=True)
         with db() as connection:
-            # WAL needs sidecar files beside the database. Vercel's filesystem
-            # is read-only outside /tmp, and WAL offers no persistence benefit
-            # in a serverless invocation, so do not enable it there.
-            if not IS_VERCEL:
-                try:
-                    connection.execute("PRAGMA journal_mode = WAL")
-                except sqlite3.OperationalError:
-                    pass
             connection.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS users (
@@ -160,7 +159,7 @@ def init_db() -> None:
                 );
                 """
             )
-    except (OSError, sqlite3.OperationalError) as error:
+    except Exception as error:
         if not IS_VERCEL:
             raise
         SQLITE_STATE_ENABLED = False
@@ -548,7 +547,15 @@ async def app_lifespan(_: FastAPI):
 
 app = FastAPI(title="HatTriko API", version="1.0.0", lifespan=app_lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=1_000, compresslevel=6)
-init_db()
+try:
+    init_db()
+except Exception as error:
+    # A deployment must never fail to import merely because the optional local
+    # SQLite fallback cannot be opened on Vercel's read-only filesystem.
+    if not IS_VERCEL:
+        raise
+    SQLITE_STATE_ENABLED = False
+    print(f"[HatTriko SQLite] Vercel başlangıç deposu atlandı: {type(error).__name__}", flush=True)
 
 HTTP_RATE_LIMITS: dict[str, tuple[int, int]] = {
     "/api/auth/login": (10, 300),
