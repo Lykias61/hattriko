@@ -2,7 +2,11 @@ from __future__ import annotations
 
 import unittest
 from unittest.mock import patch
+import os
 from pathlib import Path
+import sqlite3
+import subprocess
+import sys
 import tempfile
 
 from fastapi.testclient import TestClient
@@ -196,7 +200,60 @@ class HttpTests(unittest.TestCase):
         limited = self.client.post("/api/auth/login", json=payload)
         self.assertEqual(limited.status_code, 429)
         self.assertIn("Retry-After", limited.headers)
-        server.http_rate_buckets.clear()
+
+
+class VercelSQLiteTests(unittest.TestCase):
+    def run_vercel_import(self, extra_environment: dict[str, str]) -> subprocess.CompletedProcess[str]:
+        environment = os.environ.copy()
+        environment.update(
+            {
+                "VERCEL": "1",
+                "HATTRIKO_ENABLE_LEGACY_AUTH": "0",
+                **extra_environment,
+            }
+        )
+        return subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import server; print(server.SQLITE_STATE_ENABLED); print(server.DB_PATH)",
+            ],
+            cwd=Path(__file__).resolve().parents[1],
+            env=environment,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    def test_vercel_import_skips_sqlite_by_default(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            database_path = Path(directory) / "read-only-build" / "hattriko.sqlite"
+            result = self.run_vercel_import(
+                {
+                    "HATTRIKO_ENABLE_VERCEL_SQLITE_STATE": "0",
+                    "HATTRIKO_DB_PATH": str(database_path),
+                }
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("False", result.stdout)
+            self.assertFalse(database_path.exists())
+
+    def test_vercel_ephemeral_sqlite_uses_non_wal_database(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            database_path = Path(directory) / "tmp" / "hattriko.sqlite"
+            environment = {
+                "HATTRIKO_ENABLE_VERCEL_SQLITE_STATE": "1",
+                "HATTRIKO_DB_PATH": str(database_path),
+            }
+            result = self.run_vercel_import(environment)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(database_path.exists())
+            connection = sqlite3.connect(database_path)
+            try:
+                journal_mode = connection.execute("PRAGMA journal_mode").fetchone()[0]
+            finally:
+                connection.close()
+            self.assertNotEqual(journal_mode.lower(), "wal")
 
 
 if __name__ == "__main__":

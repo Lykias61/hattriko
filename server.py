@@ -43,14 +43,23 @@ from starlette.middleware.gzip import GZipMiddleware
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
+IS_VERCEL = bool(os.getenv("VERCEL"))
 DATA_DIR = ROOT / "data"
-DATA_DIR.mkdir(exist_ok=True)
-DB_PATH = Path(os.getenv("HATTRIKO_DB_PATH", DATA_DIR / "hattriko.sqlite"))
+# Vercel deploys application files on a read-only filesystem. Game data comes
+# from the JSON files above and account/ranked data comes from Supabase, so the
+# legacy SQLite state is intentionally off there by default. Set this to 1 only
+# when an ephemeral /tmp snapshot store is explicitly wanted.
+ENABLE_VERCEL_SQLITE_STATE = os.getenv("HATTRIKO_ENABLE_VERCEL_SQLITE_STATE", "0") == "1"
+SQLITE_STATE_ENABLED = not IS_VERCEL or ENABLE_VERCEL_SQLITE_STATE
+DEFAULT_DB_PATH = (
+    Path("/tmp/hattriko/hattriko.sqlite") if IS_VERCEL else DATA_DIR / "hattriko.sqlite"
+)
+DB_PATH = Path(os.getenv("HATTRIKO_DB_PATH", str(DEFAULT_DB_PATH)))
 PUBLIC_URL = os.getenv("HATTRIKO_PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/")
-APP_ENV = os.getenv("HATTRIKO_ENV", "development").lower()
+APP_ENV = os.getenv("HATTRIKO_ENV", "production" if IS_VERCEL else "development").lower()
 ENABLE_LEGACY_AUTH = os.getenv(
     "HATTRIKO_ENABLE_LEGACY_AUTH",
-    "1" if APP_ENV != "production" else "0",
+    "1" if APP_ENV != "production" and not IS_VERCEL else "0",
 ) == "1"
 DEV_SHOW_CODE = os.getenv("HATTRIKO_DEV_SHOW_CODE", "1" if APP_ENV != "production" else "0") == "1"
 APP_SECRET = os.getenv("HATTRIKO_APP_SECRET", "hattriko-local-development-secret")
@@ -92,6 +101,8 @@ class ClosingSQLiteConnection(sqlite3.Connection):
 
 
 def db() -> sqlite3.Connection:
+    if not SQLITE_STATE_ENABLED:
+        raise sqlite3.OperationalError("Yerel SQLite durumu bu ortamda devre dışı.")
     connection = sqlite3.connect(DB_PATH, timeout=15, factory=ClosingSQLiteConnection)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
@@ -99,42 +110,61 @@ def db() -> sqlite3.Connection:
 
 
 def init_db() -> None:
-    with db() as connection:
-        connection.execute("PRAGMA journal_mode = WAL")
-        connection.executescript(
-            """
-            CREATE TABLE IF NOT EXISTS users (
-              id INTEGER PRIMARY KEY AUTOINCREMENT,
-              username TEXT NOT NULL COLLATE NOCASE UNIQUE,
-              email TEXT NOT NULL COLLATE NOCASE UNIQUE,
-              password_hash TEXT NOT NULL,
-              password_salt TEXT NOT NULL,
-              verified INTEGER NOT NULL DEFAULT 0,
-              verification_hash TEXT,
-              verification_expires INTEGER,
-              mmr INTEGER NOT NULL DEFAULT 1000,
-              created_at INTEGER NOT NULL
-            );
-            CREATE TABLE IF NOT EXISTS sessions (
-              token_hash TEXT PRIMARY KEY,
-              user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-              expires_at INTEGER NOT NULL
-            );
-            CREATE TABLE IF NOT EXISTS ranked_results (
-              id TEXT PRIMARY KEY,
-              winner_id INTEGER NOT NULL REFERENCES users(id),
-              loser_id INTEGER NOT NULL REFERENCES users(id),
-              winner_delta INTEGER NOT NULL,
-              loser_delta INTEGER NOT NULL,
-              created_at INTEGER NOT NULL
-            );
-            CREATE TABLE IF NOT EXISTS ranked_match_snapshots (
-              id TEXT PRIMARY KEY,
-              state_json TEXT NOT NULL,
-              updated_at INTEGER NOT NULL
-            );
-            """
-        )
+    global SQLITE_STATE_ENABLED
+    if not SQLITE_STATE_ENABLED:
+        return
+    try:
+        # Keep all writes in Vercel's allowed scratch area. On local installs
+        # this preserves the existing data/hattriko.sqlite behavior.
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with db() as connection:
+            # WAL needs sidecar files beside the database. Vercel's filesystem
+            # is read-only outside /tmp, and WAL offers no persistence benefit
+            # in a serverless invocation, so do not enable it there.
+            if not IS_VERCEL:
+                try:
+                    connection.execute("PRAGMA journal_mode = WAL")
+                except sqlite3.OperationalError:
+                    pass
+            connection.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS users (
+                  id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  username TEXT NOT NULL COLLATE NOCASE UNIQUE,
+                  email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+                  password_hash TEXT NOT NULL,
+                  password_salt TEXT NOT NULL,
+                  verified INTEGER NOT NULL DEFAULT 0,
+                  verification_hash TEXT,
+                  verification_expires INTEGER,
+                  mmr INTEGER NOT NULL DEFAULT 1000,
+                  created_at INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS sessions (
+                  token_hash TEXT PRIMARY KEY,
+                  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                  expires_at INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS ranked_results (
+                  id TEXT PRIMARY KEY,
+                  winner_id INTEGER NOT NULL REFERENCES users(id),
+                  loser_id INTEGER NOT NULL REFERENCES users(id),
+                  winner_delta INTEGER NOT NULL,
+                  loser_delta INTEGER NOT NULL,
+                  created_at INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS ranked_match_snapshots (
+                  id TEXT PRIMARY KEY,
+                  state_json TEXT NOT NULL,
+                  updated_at INTEGER NOT NULL
+                );
+                """
+            )
+    except (OSError, sqlite3.OperationalError) as error:
+        if not IS_VERCEL:
+            raise
+        SQLITE_STATE_ENABLED = False
+        print(f"[HatTriko SQLite] Vercel yerel durum deposu kapatıldı: {type(error).__name__}", flush=True)
 
 
 def normalize_email(value: str) -> str:
@@ -581,6 +611,8 @@ async def secure_and_rate_limit_http(request: StarletteRequest, call_next: Any) 
 def require_legacy_auth_enabled() -> None:
     if not ENABLE_LEGACY_AUTH:
         raise HTTPException(status_code=404, detail="Legacy yerel auth bu ortamda devre dışı.")
+    if not SQLITE_STATE_ENABLED:
+        raise HTTPException(status_code=503, detail="Legacy yerel auth depolaması bu ortamda kullanılamıyor.")
 
 
 @app.get("/api/health")
@@ -591,6 +623,7 @@ def health() -> dict[str, Any]:
         "websocket": "/ws",
         "ranked_configured": bool(SUPABASE_SECRET_KEY),
         "ranked_schema_ready": SUPABASE_RANKED_SCHEMA_READY,
+        "sqlite_state": "ephemeral" if IS_VERCEL and SQLITE_STATE_ENABLED else "disabled" if not SQLITE_STATE_ENABLED else "local",
     }
 
 
@@ -832,6 +865,8 @@ async def send(client_id: str, payload: dict[str, Any]) -> bool:
 
 
 def persist_ranked_match(match_id: str) -> None:
+    if not SQLITE_STATE_ENABLED:
+        return
     match = active_matches.get(match_id)
     if not match:
         return
@@ -873,11 +908,15 @@ def persist_ranked_match(match_id: str) -> None:
 
 def remove_active_match(match_id: str) -> None:
     active_matches.pop(match_id, None)
+    if not SQLITE_STATE_ENABLED:
+        return
     with db() as connection:
         connection.execute("DELETE FROM ranked_match_snapshots WHERE id = ?", (match_id,))
 
 
 def restore_ranked_match_snapshots() -> list[str]:
+    if not SQLITE_STATE_ENABLED:
+        return []
     restored: list[str] = []
     cutoff = int(time.time()) - 60 * 10
     with db() as connection:

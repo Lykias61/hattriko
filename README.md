@@ -122,6 +122,12 @@ Copy-Item .env.example .env
 .venv\Scripts\python -m uvicorn server:app --host 127.0.0.1 --port 8000
 ```
 
+Vercel'in uygulama dosya sistemi salt okunurdur. Bu yüzden Vercel ortamında
+SQLite varsayılan olarak başlatılmaz; oyun tahtası JSON dosyalarından, hesap ve
+ELO verileri Supabase'den gelir. Gerekirse yalnız Vercel'in `/tmp` alanında
+geçici snapshot deposu açmak için `HATTRIKO_ENABLE_VERCEL_SQLITE_STATE=1`
+tanımlanabilir. Bu depo kalıcı değildir ve WAL modu Vercel'de kullanılmaz.
+
 Sonra `http://127.0.0.1:8000/` adresini aç. Bir kare seçip futbolcu adının
 herhangi bir parçasını yazınca veritabanından en fazla beş öneri görünür;
 fareyle veya ok tuşları ve Enter ile seçim yapılabilir. Öneri satırlarında
