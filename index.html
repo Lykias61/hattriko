@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <meta name="application-name" content="HatTriko">
+  <meta name="description" content="HatTriko ile Futbol XOX (Footy Tic-Tac-Toe) oyna. Ortak futbolcuları bul, 5 büyük lig ve Süper Lig kulüpleriyle üçlü seriyi tamamla.">
+  <meta name="keywords" content="HatTriko, futbol XOX, Footy Tic-Tac-Toe, futbol tic tac toe, futbolcu bulma oyunu, ortak futbolcu oyunu, Süper Lig oyunu">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HatTriko">
+  <meta property="og:title" content="HatTriko | Futbol XOX Oyunu">
+  <meta property="og:description" content="5 büyük lig ve Süper Lig kulüplerinin ortak futbolcularını bul, Futbol XOX tahtasında üçlü seriyi tamamla.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HatTriko | Footy Tic-Tac-Toe">
+  <meta name="twitter:description" content="Futbol kulüplerinin ortak oyuncularını bularak oynanan ücretsiz Futbol XOX oyunu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd438'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23f7fbff' stroke='%23071426' stroke-width='4'/%3E%3Cpath d='M32 19l8 6-3 10H27l-3-10z' fill='%23071426'/%3E%3C/svg%3E">
+  <title>HatTriko | Futbol XOX ve Footy Tic-Tac-Toe Oyunu</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "HatTriko",
+      "alternateName": ["Futbol XOX", "Footy Tic-Tac-Toe", "Futbol Tic Tac Toe"],
+      "description": "5 büyük lig ve Süper Lig kulüplerinde oynamış ortak futbolcuları bularak oynanan Futbol XOX oyunu.",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Football trivia game",
+      "operatingSystem": "Any",
+      "browserRequirements": "JavaScript destekleyen modern bir web tarayıcısı",
+      "inLanguage": "tr-TR",
+      "isAccessibleForFree": true,
+      "genre": ["Futbol", "Bilgi Oyunu", "Tic-Tac-Toe"],
+      "keywords": "HatTriko, Futbol XOX, Footy Tic-Tac-Toe, ortak futbolcu oyunu"
+    }
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-ball" aria-hidden="true">⚽</div>
+        <div class="brand-copy">
+          <h1>HatTriko</h1>
+          <p class="brand-tagline">Futbol XOX · Footy Tic-Tac-Toe</p>
+        </div>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Oyun modu">
+        <button class="mode-option" type="button" data-mode="all" aria-pressed="true">Karma Ligler</button>
+        <button class="mode-option" type="button" data-mode="super" aria-pressed="false">Süper Lig</button>
+        <button class="mode-option" type="button" data-mode="gourmet" aria-pressed="false">Süper Lig Gurme</button>
+      </div>
+      <div class="actions">
+        <button class="identity-chip" id="identityChip" type="button" aria-label="Aktif oyuncu">
+          <span class="account-avatar" id="accountAvatar" aria-hidden="true">M</span>
+          <span class="account-copy"><strong id="accountName">Misafir</strong><span id="accountHint"></span></span>
+        </button>
+        <button class="auth-entry" id="accountBtn" type="button" aria-label="Giriş Yap veya Kayıt Ol">Giriş Yap / Kayıt Ol</button>
+        <button class="header-logout" id="headerLogoutBtn" type="button" aria-label="Çıkış Yap" title="Çıkış Yap" hidden>↪</button>
+        <button class="btn" id="leaderboardBtn" type="button" title="ELO sıralaması"><span aria-hidden="true">🏆</span><span class="label">Sıralama</span></button>
+        <button class="btn primary" id="newBtn" type="button" title="Yeni maç"><span aria-hidden="true">↻</span><span class="label">Yeni Maç</span></button>
+      </div>
+    </header>
+
+    <section class="card play-lobby" aria-labelledby="playLobbyTitle">
+      <div class="play-lobby-head">
+        <div><h2 id="playLobbyTitle">Nasıl Oynamak İstersin?</h2><p>Bir oyun türü seç; yerel ve bot modlarında süreyi sen belirlersin.</p></div>
+        <div class="session-summary" id="sessionSummary">Aynı Ekranda · Sınırsız</div>
+      </div>
+      <div class="play-grid">
+        <button class="play-card" type="button" data-play-mode="private">
+          <span class="play-icon" aria-hidden="true">🔗</span><span class="play-copy"><strong>Arkadaşınla Oyna</strong><span>Canlı özel oda · 15 saniye</span></span>
+        </button>
+        <button class="play-card active" type="button" data-play-mode="local">
+          <span class="play-icon" aria-hidden="true">2P</span><span class="play-copy"><strong>Aynı Ekranda Oyna</strong><span>Bu cihazda yerel 2 oyuncu</span></span>
+        </button>
+        <button class="play-card" type="button" data-play-mode="bot">
+          <span class="play-icon" aria-hidden="true">🤖</span><span class="play-copy"><strong>Bota Karşı Oyna</strong><span>Kolay, orta veya zor bot</span></span>
+        </button>
+        <button class="play-card ranked" type="button" data-play-mode="ranked">
+          <span class="play-icon" aria-hidden="true">🏆</span><span class="play-copy"><strong>Rekabetçi Mod</strong><span>Üyelere özel · 15 saniye</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="card game-card">
+        <div class="board-meta">
+          <span id="roundText" aria-live="polite">Maç yükleniyor</span>
+          <span class="round-tools"><span id="playStateText">Yerel 2P</span><span class="timer-pill" id="turnTimer" aria-live="polite">∞</span></span>
+        </div>
+        <div class="board-scroll">
+          <div class="board" id="board" role="grid" aria-label="Futbol XOX oyun tahtası">
+            <div class="loading">Oyuncu verisi okunuyor…</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="card" id="turnCard">
+          <h2 class="side-label">Sıradaki Oyuncu</h2>
+          <div class="turn">
+            <div class="turn-mark" id="turnMark" aria-hidden="true"></div>
+            <div><strong id="turnTitle">A Oyuncusu</strong><span id="turnHint">Bir kesişim karesi seç</span></div>
+          </div>
+          <div class="score">
+            <div class="score-player"><span class="mini-mark" id="scoreMarkX" aria-hidden="true"></span><b id="scoreX">0</b></div>
+            <span class="dash">—</span>
+            <div class="score-player"><b id="scoreO">0</b><span class="mini-mark" id="scoreMarkO" aria-hidden="true"></span></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="side-label">Nasıl Oynanır?</h2>
+          <div class="symbol-legend" aria-label="Oyuncu sembolleri">
+            <span class="symbol-key"><span class="symbol-dot"></span>A Oyuncusu · X</span>
+            <span class="symbol-key o"><span class="symbol-dot"></span>B Oyuncusu · O</span>
+          </div>
+          <ol class="help">
+            <li><span class="num">01</span><p>Boş bir takım kesişimi seç.</p></li>
+            <li><span class="num">02</span><p>İki kulüpte de oynamış futbolcuyu yaz.</p></li>
+            <li><span class="num">03</span><p>Yanlış cevapta kare boş kalır ve sıra geçer.</p></li>
+          </ol>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-panel">
+      <p class="footer-notice">Bu sitede kullanılan kulüp logoları ve futbolcu adları ilgili hak sahiplerine ve kulüplere aittir. HatTriko, kulüpler veya futbolcular tarafından desteklendiği ya da onaylandığı iddiasında bulunmayan, eğlence ve eğitim odaklı bağımsız bir hayran projesidir.</p>
+      <nav class="footer-links" aria-label="Yasal bağlantılar">
+        <a href="#kullanici-sozlesmesi" data-legal-open="termsDialog">Kullanıcı Sözleşmesi</a>
+        <a href="#gizlilik-kvkk" data-legal-open="privacyDialog">Gizlilik &amp; KVKK</a>
+        <a href="#telif-iletisim" data-legal-open="copyrightDialog">Telif / İletişim</a>
+      </nav>
+      <p class="footer-meta">© 2026 HatTriko · İletişim: <a class="legal-link" href="mailto:ecansiz6155@gmail.com">ecansiz6155@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <form class="modal" id="answerForm" method="dialog" novalidate>
+      <div class="modal-head">
+        <div><span class="modal-kicker" id="modalKicker">A Oyuncusu hamlesi</span><h2 id="dialogTitle">Ortak futbolcuyu bul</h2></div>
+        <button class="close" id="closeBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="matchup" id="matchup"></div>
+      <label for="answerInput">Futbolcunun adı</label>
+      <div class="input-shell">
+        <input class="input" id="answerInput" type="text" autocomplete="off" maxlength="60"
+          aria-autocomplete="list" aria-controls="answerSuggestions" aria-expanded="false" spellcheck="false">
+        <div class="suggestions" id="answerSuggestions" role="listbox" aria-label="Futbolcu önerileri" hidden></div>
+      </div>
+      <p class="error-text" id="errorText" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button class="btn" id="cancelBtn" type="button">Vazgeç</button>
+        <button class="btn primary" type="submit">Cevabı Onayla</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="result-dialog" id="resultDialog" aria-labelledby="resultTitle">
+    <div class="result-panel">
+      <div class="result-symbol" id="resultSymbol" aria-hidden="true"></div>
+      <div class="goal-word" id="goalWord" role="img" aria-label="GOOOOOOL!"></div>
+      <h2 class="result-title" id="resultTitle">Oyun Bitti!</h2>
+      <p class="result-copy" id="resultCopy">Tahta yeni bir maç için hazır.</p>
+      <div class="result-actions">
+        <button class="btn primary result-replay" id="replayBtn" type="button">Yeniden Oyna</button>
+        <button class="btn result-menu" id="resultMenuBtn" type="button"><span aria-hidden="true">←</span> Ana Menüye Dön</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="feature-dialog wide" id="authDialog" aria-labelledby="authTitle">
+    <div class="feature-modal">
+      <div class="modal-head">
+        <div><span class="modal-kicker">HatTriko Hesabı</span><h2 id="authTitle">Giriş Yap</h2><p class="feature-copy" id="authLead">Rekabetçi moda katıl veya misafir olarak oynamaya devam et.</p></div>
+        <button class="close" id="authCloseBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="auth-tabs" id="authTabs">
+        <button class="auth-tab active" type="button" data-auth-tab="login">Giriş Yap</button>
+        <button class="auth-tab" type="button" data-auth-tab="register">Kayıt Ol</button>
+      </div>
+
+      <form class="auth-pane" id="loginForm" novalidate>
+        <div class="field-grid">
+          <div><label for="loginIdentifier">Kullanıcı adı veya e-posta</label><input class="input" id="loginIdentifier" autocomplete="username" maxlength="254" required></div>
+          <div><label for="loginPassword">Şifre</label><input class="input" id="loginPassword" type="password" autocomplete="current-password" minlength="8" maxlength="128" required></div>
+        </div>
+        <p class="form-status" id="loginStatus" aria-live="polite"></p>
+        <button class="btn primary full-btn" type="submit">Giriş Yap</button>
+      </form>
+
+      <form class="auth-pane" id="registerForm" hidden novalidate>
+        <div class="field-grid">
+          <div><label for="registerUsername">Kullanıcı Adı</label><input class="input" id="registerUsername" autocomplete="username" minlength="3" maxlength="24" required></div>
+          <div><label for="registerEmail">E-posta</label><input class="input" id="registerEmail" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="field-grid two">
+            <div><label for="registerPassword">Şifre</label><input class="input" id="registerPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><small class="field-hint">En az 8 karakter</small></div>
+            <div><label for="registerPasswordConfirm">Şifre Tekrarı</label><input class="input" id="registerPasswordConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></div>
+          </div>
+        </div>
+        <div class="legal-consent">
+          <input id="legalConsent" type="checkbox" required aria-describedby="registerStatus">
+          <label for="legalConsent">13 yaşından büyük olduğumu, <a class="legal-link" href="#kullanici-sozlesmesi" data-legal-open="termsDialog">Kullanıcı Sözleşmesi</a>'ni ve <a class="legal-link" href="#gizlilik-kvkk" data-legal-open="privacyDialog">Gizlilik/KVKK Politikası</a>'nı okuyup kabul ettiğimi onaylıyorum.</label>
+        </div>
+        <p class="form-status" id="registerStatus" aria-live="polite"></p>
+        <button class="btn primary full-btn" type="submit">Hesabı Oluştur</button>
+      </form>
+
+      <section class="auth-pane" id="verifyForm" hidden>
+        <p class="feature-copy">Doğrulama bağlantısını e-posta adresine gönderdik. Bağlantıya tıklayınca hesabın etkinleşecek.</p>
+        <div class="field-grid" style="margin-top:14px">
+          <div><label for="verifyEmail">E-posta</label><input class="input" id="verifyEmail" type="email" autocomplete="email" required></div>
+        </div>
+        <p class="form-status" id="verifyStatus" aria-live="polite"></p>
+        <button class="btn primary full-btn" id="resendCodeBtn" type="button">Doğrulama Bağlantısını Yeniden Gönder</button>
+        <button class="btn full-btn" id="backToLoginBtn" type="button">Giriş Ekranına Dön</button>
+      </section>
+
+      <section class="auth-pane profile-panel" id="profilePane" hidden>
+        <div class="profile-avatar" id="profileAvatar">H</div>
+        <h3 id="profileName">HatTriko Oyuncusu</h3>
+        <p id="profileEmail"></p>
+        <div class="elo-badge">🏆 <span id="profileElo">1000</span> ELO</div>
+        <div class="competition-stats" aria-label="Ranked istatistikleri">
+          <div class="competition-stat"><b id="profilePlayed">0</b><span>Maç</span></div>
+          <div class="competition-stat"><b id="profileWins">0</b><span>Galibiyet</span></div>
+          <div class="competition-stat"><b id="profileLosses">0</b><span>Mağlubiyet</span></div>
+          <div class="competition-stat"><b id="profileWinRate">%0</b><span>Kazanma</span></div>
+        </div>
+        <div class="history-wrap">
+          <h4>Son Ranked Maçlar</h4>
+          <div class="match-history" id="profileMatchHistory"><p>Henüz ranked maç yok.</p></div>
+        </div>
+        <button class="btn full-btn" id="logoutBtn" type="button">Çıkış Yap</button>
+        <div class="delete-account-wrap">
+          <button class="btn danger" id="deleteAccountBtn" type="button">Hesabımı ve Tüm Verilerimi Sil</button>
+          <p class="form-status" id="deleteAccountStatus" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="feature-dialog wide" id="leaderboardDialog" aria-labelledby="leaderboardTitle">
+    <div class="feature-modal">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Rekabetçi</span><h2 id="leaderboardTitle">ELO Sıralaması</h2><p class="feature-copy">En yüksek ELO puanına sahip oyuncular.</p></div>
+        <button class="close" id="leaderboardCloseBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="leaderboard-table-wrap">
+        <table class="leaderboard-table">
+          <thead><tr><th>#</th><th>Oyuncu</th><th>ELO</th><th>G / M</th></tr></thead>
+          <tbody id="leaderboardBody"><tr><td class="leaderboard-empty" colspan="4">Sıralama yükleniyor…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="form-status" id="leaderboardStatus" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <dialog class="legal-dialog" id="termsDialog" aria-labelledby="termsTitle">
+    <div class="legal-modal">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Yasal Metin</span><h2 id="termsTitle">Kullanıcı Sözleşmesi</h2></div>
+        <button class="close" type="button" data-legal-close aria-label="Kapat">✕</button>
+      </div>
+      <div class="legal-scroll" tabindex="0">
+        <p class="legal-version">Sürüm: 25.08.2026 · Son güncelleme: 25 Ağustos 2026</p>
+        <h3>1. Kapsam ve kabul</h3>
+        <p>Bu sözleşme, HatTriko futbol bilgi oyununun kullanımıyla ilgili temel kuralları düzenler. Hesap oluşturmak için 13 yaşından büyük olmanız ve bu sözleşmeyle Gizlilik &amp; KVKK metnini kabul etmeniz gerekir. Misafir kullanımında da oyunun adil kullanım ve fikrî hak kuralları geçerlidir.</p>
+        <h3>2. Hesap ve güvenlik</h3>
+        <p>Kullanıcı, verdiği bilgilerin doğru olmasından ve hesabının güvenliğinden sorumludur. Başkasının hesabını kullanmak, otomatik isteklerle sistemi zorlamak, hile yapmak, hizmeti bozmak veya hukuka aykırı içerik göndermek yasaktır. Şüpheli ya da kötüye kullanılan hesaplar sınırlandırılabilir.</p>
+        <h3>3. Oyun ve puanlama</h3>
+        <p>Oyun sonuçları, ELO puanı, oda bağlantıları ve çevrimiçi hamleler teknik gerekliliklere göre işlenebilir. Kesinti, veri hatası veya kötüye kullanım şüphesinde maç ve puan sonuçları düzeltilebilir ya da iptal edilebilir. Hizmetin kesintisiz ve hatasız çalışacağı garanti edilmez.</p>
+        <h3>4. Fikrî mülkiyet ve üçüncü taraf hakları</h3>
+        <p>HatTriko bağımsız ve resmî olmayan bir hayran projesidir. Kulüp adları, armaları, futbolcu adları ve diğer ayırt edici unsurlar ilgili hak sahiplerine aittir; bunların kullanılması bir sponsorluk, ortaklık veya onay ilişkisi anlamına gelmez. HatTriko'ya ait özgün arayüz ve yazılım izinsiz şekilde kopyalanamaz.</p>
+        <h3>5. Sorumluluğun sınırı</h3>
+        <p>Oyuncu ve kulüp bilgileri bilgilendirme ve eğlence amacıyla sunulur; eksiksizlik veya güncellik garantisi verilmez. Emredici mevzuattan doğan sorumluluklar saklı kalmak üzere, hizmetin kullanımından kaynaklanan dolaylı zararlardan sorumluluk kabul edilmez.</p>
+        <h3>6. Değişiklikler ve iletişim</h3>
+        <p>Metin önemli ölçüde değişirse kayıtlı kullanıcılara uygun bir yöntemle bilgi verilir ve gerektiğinde yeniden onay alınır. Sorularınız ve hesap talepleriniz için <a href="mailto:ecansiz6155@gmail.com">ecansiz6155@gmail.com</a> adresine ulaşabilirsiniz.</p>
+      </div>
+      <button class="btn primary legal-close-action" type="button" data-legal-close>Tamam</button>
+    </div>
+  </dialog>
+
+  <dialog class="legal-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="legal-modal">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Gizlilik</span><h2 id="privacyTitle">KVKK / Gizlilik Politikası</h2></div>
+        <button class="close" type="button" data-legal-close aria-label="Kapat">✕</button>
+      </div>
+      <div class="legal-scroll" tabindex="0">
+        <p class="legal-version">Sürüm: 25.08.2026 · Son güncelleme: 25 Ağustos 2026</p>
+        <h3>1. Veri sorumlusu ve iletişim</h3>
+        <p>HatTriko kapsamında işlenen kişisel veriler bakımından veri sorumlusu HatTriko proje yöneticisidir. Gizlilik, hesap silme ve kişisel veri başvuruları için <a href="mailto:ecansiz6155@gmail.com">ecansiz6155@gmail.com</a> adresi kullanılabilir.</p>
+        <h3>2. İşlenen veriler</h3>
+        <ul>
+          <li>Hesap bilgileri: kullanıcı adı, e-posta adresi, kullanıcı kimliği ve hesap oluşturma zamanı.</li>
+          <li>Oyun bilgileri: ELO puanı, maç sonucu ve çevrimiçi oyun sırasında gerekli oda/hamle verileri.</li>
+          <li>Teknik bilgiler: oturumun güvenli biçimde sürdürülmesi için gereken sınırlı tarayıcı ve oturum verileri.</li>
+        </ul>
+        <p>Şifreler uygulama veri tabanında açık metin olarak tutulmaz; kimlik doğrulama Supabase Auth altyapısı üzerinden gerçekleştirilir.</p>
+        <h3>3. Amaç ve hukuki sebep</h3>
+        <p>Veriler; hesap oluşturmak, giriş işlemini yürütmek, oyun skorlarını ve ELO puanını kaydetmek, çevrimiçi maçları çalıştırmak, güvenliği sağlamak ve destek taleplerini yanıtlamak amacıyla işlenir. İşleme; sözleşmenin kurulması veya ifası, hukuki yükümlülükler ve hizmet güvenliğine ilişkin meşru menfaat sebeplerine dayanır.</p>
+        <h3>4. Aktarım ve hizmet sağlayıcılar</h3>
+        <p>Kişisel veriler satılmaz ve reklam amacıyla üçüncü kişilere verilmez. Hesap, veri tabanı ve canlı oyun özelliklerinin işletilmesi için Supabase teknik hizmet sağlayıcı olarak verileri işleyebilir. Kanunen yetkili kurumlara yapılması zorunlu aktarımlar saklıdır. Sunucu bölgesi yurt dışındaysa aktarım, yürürlükteki KVKK kuralları ve gerekli güvenceler çerçevesinde gerçekleştirilmelidir.</p>
+        <h3>5. Saklama ve silme</h3>
+        <p>Hesap verileri, hesap aktif olduğu ve hizmet için gerekli bulunduğu sürece; zorunlu kayıtlar ise ilgili yasal süre boyunca saklanır. Profil ekranındaki “Hesabımı ve Tüm Verilerimi Sil” seçeneğini kullanarak veya iletişim adresine e-posta göndererek silme talebinde bulunabilirsiniz. Yasal zorunluluk bulunan kayıtlar zorunlu sürenin sonunda silinir veya anonimleştirilir.</p>
+        <h3>6. Çerezler ve yerel depolama</h3>
+        <p>Oturumu açık tutmak, güvenli giriş sağlamak ve oyun tercihlerini hatırlamak için zorunlu tarayıcı depolama teknolojileri kullanılabilir. Reklam veya davranışsal profilleme amacıyla çerez kullanılmaz.</p>
+        <h3>7. KVKK kapsamındaki haklarınız</h3>
+        <p>6698 sayılı Kanun'un 11. maddesi kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarılan tarafları bilme, düzeltme, silme/yok etme, bu işlemlerin aktarılan taraflara bildirilmesini isteme, otomatik analiz sonucuna itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı yukarıdaki e-posta adresine iletebilirsiniz.</p>
+      </div>
+      <button class="btn primary legal-close-action" type="button" data-legal-close>Tamam</button>
+    </div>
+  </dialog>
+
+  <dialog class="legal-dialog" id="copyrightDialog" aria-labelledby="copyrightTitle">
+    <div class="legal-modal">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Hak Sahipleri</span><h2 id="copyrightTitle">Telif / İletişim</h2></div>
+        <button class="close" type="button" data-legal-close aria-label="Kapat">✕</button>
+      </div>
+      <div class="legal-scroll" tabindex="0">
+        <h3>Bağımsız hayran projesi bildirimi</h3>
+        <p>Bu sitede kullanılan kulüp logoları ve futbolcu adları ilgili hak sahiplerine ve kulüplere aittir. HatTriko; kulüpler, ligler, federasyonlar veya futbolcularla resmî bir bağlantı ya da sponsorluk ilişkisi bulunduğu iddiasında değildir. Proje eğlence ve eğitim odaklı bağımsız bir hayran projesidir.</p>
+        <h3>Hak sahibi başvuruları</h3>
+        <p>Hak sahibiyseniz ve size ait bir içerik veya işaretin kullanımına ilişkin düzeltme, kaynak gösterme ya da kaldırma talebiniz varsa; hak sahipliğini ve ilgili içeriği belirten bilgilerle <a href="mailto:ecansiz6155@gmail.com">ecansiz6155@gmail.com</a> adresinden iletişime geçebilirsiniz. Başvurular makul süre içinde incelenecektir.</p>
+        <p class="legal-version">Bu bildirim, üçüncü taraf içerikleri için lisans veya izin bulunduğu anlamına gelmez ve hak sahiplerinin yasal haklarını sınırlandırmaz.</p>
+      </div>
+      <button class="btn primary legal-close-action" type="button" data-legal-close>Tamam</button>
+    </div>
+  </dialog>
+
+  <dialog class="feature-dialog" id="durationDialog" aria-labelledby="durationTitle">
+    <div class="feature-modal">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Maç Ayarları</span><h2 id="durationTitle">Süre Seçimi</h2><p class="feature-copy" id="durationLead">Her tur için kullanacağın süreyi seç.</p></div>
+        <button class="close" id="durationCloseBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="choice-grid" id="durationChoices">
+        <button class="choice-btn" type="button" data-duration="15">15 Saniye</button>
+        <button class="choice-btn selected" type="button" data-duration="30">30 Saniye</button>
+        <button class="choice-btn" type="button" data-duration="60">1 Dakika</button>
+        <button class="choice-btn" type="button" data-duration="0">Sınırsız</button>
+      </div>
+      <div class="difficulty-wrap" id="difficultyWrap" hidden>
+        <label>Bot Zorluğu</label>
+        <div class="difficulty-grid" id="difficultyChoices">
+          <button class="choice-btn" type="button" data-difficulty="easy">Kolay<small>%33,3 doğru</small></button>
+          <button class="choice-btn selected" type="button" data-difficulty="medium">Orta<small>%50 doğru</small></button>
+          <button class="choice-btn" type="button" data-difficulty="hard">Zor<small>%80 doğru</small></button>
+        </div>
+      </div>
+      <button class="btn primary full-btn" id="startModeBtn" type="button">Maçı Başlat</button>
+    </div>
+  </dialog>
+
+  <dialog class="feature-dialog" id="roomDialog" aria-labelledby="roomTitle">
+    <div class="feature-modal">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Özel Oda</span><h2 id="roomTitle">Arkadaşını Davet Et</h2><p class="feature-copy">Bağlantı güvenlik için ilk açılışta gizlenir.</p></div>
+        <button class="close" id="roomCloseBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="room-status" id="roomStatus">Oda oluşturuluyor…</div>
+      <div class="room-link-row">
+        <div class="room-link" id="roomLink" aria-label="Maskeli davet bağlantısı">••••••••</div>
+        <button class="icon-btn" id="toggleRoomLinkBtn" type="button" aria-label="Bağlantıyı göster" title="Bağlantıyı göster">◉</button>
+        <button class="btn primary copy-btn" id="copyRoomLinkBtn" type="button">Kopyala</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="feature-dialog" id="queueDialog" aria-labelledby="queueTitle">
+    <div class="feature-modal">
+      <div class="queue-body">
+        <div class="queue-spinner" aria-hidden="true"></div>
+        <h3 id="queueTitle">Rakip Aranıyor</h3>
+        <p id="queueText">Önce ±100 ELO aralığında bir oyuncu aranır; 10 saniye sonra arama genişler. Rekabetçi maçlarda tur süresi 15 saniyedir.</p>
+        <button class="btn" id="cancelQueueBtn" type="button">Aramayı İptal Et</button>
+      </div>
+    </div>
+  </dialog>
+
+  <aside class="cookie-banner" id="cookieBanner" aria-label="Çerez bildirimi" aria-live="polite" hidden>
+    <p class="cookie-copy">Bu site, oturum yönetimi ve oyun deneyimini geliştirmek için çerezleri (cookies) kullanır. <a class="legal-link" href="#gizlilik-kvkk" data-legal-open="privacyDialog">Ayrıntılar</a></p>
+    <button class="btn primary" id="acceptCookieBtn" type="button">Kabul Et</button>
+  </aside>
+
+  <div class="toast-area" id="toastArea" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"
+    integrity="sha384-AkNSQdptcXlJ0/NBZc4qGk86cDVXcCevwoWgEKIpHOEfbvlXGLlIkimQtONt8KNf"
+    crossorigin="anonymous"></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

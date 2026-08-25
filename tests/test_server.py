@@ -1,0 +1,203 @@
+from __future__ import annotations
+
+import unittest
+from unittest.mock import patch
+from pathlib import Path
+import tempfile
+
+from fastapi.testclient import TestClient
+
+import server
+
+
+class DummySocket:
+    def __init__(self) -> None:
+        self.messages: list[dict] = []
+        self.closed = False
+
+    async def send_json(self, payload: dict) -> None:
+        self.messages.append(payload)
+
+    async def close(self, code: int = 1000, reason: str | None = None) -> None:
+        self.closed = True
+
+
+class EloTests(unittest.TestCase):
+    def test_equal_ratings_keep_base_changes(self) -> None:
+        self.assertEqual(server.ranked_elo_changes(1000, 1000, 20, 20), (20, -20))
+
+    def test_favorite_gets_ten_percent_less_for_expected_win(self) -> None:
+        self.assertEqual(server.ranked_elo_changes(1400, 1000, 20, 20), (18, -18))
+
+    def test_underdog_gets_ten_percent_more_for_upset(self) -> None:
+        self.assertEqual(server.ranked_elo_changes(1000, 1400, 20, 20), (22, -22))
+
+    def test_rating_effect_is_capped(self) -> None:
+        self.assertEqual(server.ranked_elo_changes(3000, 100, 20, 20), (18, -18))
+        self.assertEqual(server.ranked_elo_changes(100, 3000, 20, 20), (22, -22))
+
+
+class MatchmakingTests(unittest.TestCase):
+    def setUp(self) -> None:
+        server.clients.clear()
+        server.ranked_queue.clear()
+        server.active_matches.clear()
+
+    def tearDown(self) -> None:
+        server.clients.clear()
+        server.ranked_queue.clear()
+        server.active_matches.clear()
+
+    def make_client(self, client_id: str, user_id: str, mmr: int, mode: str = "all") -> server.SocketClient:
+        return server.SocketClient(
+            client_id,
+            DummySocket(),
+            user_id,
+            client_id,
+            mmr,
+            "supabase",
+            queue_mode=mode,
+            queue_started_at=1_000.0,
+        )
+
+    def test_closest_eligible_rating_is_preferred(self) -> None:
+        me = self.make_client("me", "u1", 1000)
+        far = self.make_client("far", "u2", 1300)
+        close = self.make_client("close", "u3", 1040)
+        wrong_mode = self.make_client("wrong", "u4", 1001, "super")
+        server.clients.update({item.id: item for item in (me, far, close, wrong_mode)})
+        server.ranked_queue[:] = [item.id for item in (me, far, close, wrong_mode)]
+        self.assertEqual(server.choose_ranked_opponent(me, 1001.0), "close")
+
+    def test_far_opponent_waits_then_uses_random_fallback(self) -> None:
+        me = self.make_client("me", "u1", 1000)
+        far = self.make_client("far", "u2", 1500)
+        server.clients.update({item.id: item for item in (me, far)})
+        server.ranked_queue[:] = ["me", "far"]
+        self.assertIsNone(server.choose_ranked_opponent(me, 1009.9))
+        with patch("server.random.choice", side_effect=lambda values: values[0]):
+            self.assertEqual(server.choose_ranked_opponent(me, 1010.0), "far")
+
+    def test_cross_mode_opponent_never_matches(self) -> None:
+        me = self.make_client("me", "u1", 1000, "all")
+        cross_mode = self.make_client("cross", "u2", 1040, "super")
+        server.clients.update({item.id: item for item in (me, cross_mode)})
+        server.ranked_queue[:] = ["me", "cross"]
+        self.assertIsNone(server.choose_ranked_opponent(me, 1001.0))
+        self.assertIsNone(server.choose_ranked_opponent(me, 2000.0))
+
+
+class RankedSessionTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self) -> None:
+        server.clients.clear()
+        server.ranked_queue.clear()
+        server.active_matches.clear()
+
+    async def asyncTearDown(self) -> None:
+        server.clients.clear()
+        server.ranked_queue.clear()
+        server.active_matches.clear()
+        with server.db() as connection:
+            connection.execute("DELETE FROM ranked_match_snapshots WHERE id LIKE 'test-%'")
+
+    async def test_same_account_cannot_queue_from_second_tab(self) -> None:
+        first = server.SocketClient("first", DummySocket(), "user-1", "Bir", 1000, "supabase", match_id="match")
+        second = server.SocketClient("second", DummySocket(), "user-1", "Bir", 1000, "supabase")
+        server.clients.update(first=first, second=second)
+        server.active_matches["match"] = {"settled": False}
+        with patch.object(server, "SUPABASE_RANKED_SCHEMA_READY", True):
+            await server.queue_ranked(second, "all")
+        self.assertEqual(second.socket.messages[-1]["code"], "RANKED_SESSION_ALREADY_ACTIVE")
+        self.assertNotIn(second.id, server.ranked_queue)
+
+    async def test_ranked_match_can_move_to_reconnected_socket(self) -> None:
+        match_id = "test-match-resume"
+        old = server.SocketClient("old", DummySocket(), "user-1", "Bir", 1000, "supabase", match_id=match_id, connected=False)
+        opponent = server.SocketClient("opponent", DummySocket(), "user-2", "İki", 1100, "supabase", match_id=match_id)
+        current = server.SocketClient("current", DummySocket(), "user-1", "Bir", 1000, "supabase")
+        server.clients.update(old=old, opponent=opponent, current=current)
+        server.active_matches[match_id] = {
+            "players": ["old", "opponent"],
+            "marks": {"old": "X", "opponent": "O"},
+            "board": {"rows": ["A", "B", "C"], "cols": ["D", "E", "F"], "round": 1},
+            "cells": [None] * 9,
+            "current": "X",
+            "turn_version": 1,
+            "turn_deadline": 123,
+            "room_id": match_id,
+            "realtime_private": True,
+            "settled": False,
+        }
+        payload = await server.resume_ranked_session(
+            current,
+            {"id": "user-1", "auth_source": "supabase"},
+            match_id,
+        )
+        self.assertIsNotNone(payload)
+        self.assertEqual(payload["type"], "match_resumed")
+        self.assertEqual(current.match_id, match_id)
+        self.assertEqual(server.active_matches[match_id]["marks"]["current"], "X")
+        self.assertNotIn("old", server.clients)
+
+    async def test_ranked_snapshot_survives_process_memory_reset(self) -> None:
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            server, "DB_PATH", Path(directory) / "test.sqlite"
+        ):
+            server.init_db()
+            first = server.SocketClient("first", DummySocket(), "user-1", "Bir", 1000, "supabase", match_id="test-persist")
+            second = server.SocketClient("second", DummySocket(), "user-2", "İki", 1100, "supabase", match_id="test-persist")
+            server.clients.update(first=first, second=second)
+            server.active_matches["test-persist"] = {
+                "players": ["first", "second"],
+                "marks": {"first": "X", "second": "O"},
+                "board": {"rows": ["A", "B", "C"], "cols": ["D", "E", "F"], "round": 1},
+                "cells": [{"mark": "X", "player": "Test"}] + [None] * 8,
+                "current": "O",
+                "turn_version": 2,
+                "turn_deadline": 123,
+                "room_id": "test-persist",
+                "realtime_private": True,
+                "league_mode": "all",
+                "settled": False,
+            }
+            server.persist_ranked_match("test-persist")
+            server.clients.clear()
+            server.active_matches.clear()
+            self.assertEqual(server.restore_ranked_match_snapshots(), ["test-persist"])
+            restored = server.active_matches["test-persist"]
+            self.assertEqual(restored["cells"][0]["player"], "Test")
+            self.assertEqual(restored["current"], "O")
+
+
+class HttpTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.client = TestClient(server.app)
+
+    def test_health_and_security_headers(self) -> None:
+        response = self.client.get("/api/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["x-content-type-options"], "nosniff")
+        self.assertEqual(response.headers["x-frame-options"], "DENY")
+        self.assertIn("frame-ancestors 'none'", response.headers["content-security-policy"])
+        self.assertNotIn("script-src 'self' 'unsafe-inline'", response.headers["content-security-policy"])
+
+    def test_large_player_payload_is_compressed_and_cacheable(self) -> None:
+        response = self.client.get("/players.json", headers={"Accept-Encoding": "gzip"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers.get("content-encoding"), "gzip")
+        self.assertIn("max-age=3600", response.headers["cache-control"])
+
+    def test_legacy_login_rate_limit(self) -> None:
+        server.http_rate_buckets.clear()
+        payload = {"identifier": "test-user", "password": "password123"}
+        for _ in range(10):
+            self.client.post("/api/auth/login", json=payload)
+        limited = self.client.post("/api/auth/login", json=payload)
+        self.assertEqual(limited.status_code, 429)
+        self.assertIn("Retry-After", limited.headers)
+        server.http_rate_buckets.clear()
+
+
+if __name__ == "__main__":
+    unittest.main()

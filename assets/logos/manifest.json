@@ -1,0 +1,1958 @@
+{
+  "source_archive": "C:\\Users\\Win11\\Downloads\\football-logos-master.zip",
+  "matched": 166,
+  "unmatched": 55,
+  "methods": {
+    "exact": 147,
+    "reviewed_alias": 11,
+    "core": 6,
+    "manual": 2
+  },
+  "leagues": {
+    "ES1": 28,
+    "FR1": 25,
+    "GB1": 28,
+    "IT1": 27,
+    "L1": 26,
+    "TR1": 32
+  },
+  "logos": [
+    {
+      "team_id": "621",
+      "team_name": "Athletic Bilbao",
+      "league": "ES1",
+      "file": "assets/logos/621.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Athletic Bilbao.png",
+      "match": "exact",
+      "bytes": 17513,
+      "sha256": "1b14204cc3afd47bea3f1588e5b26594cfd8395c628e61cdd537825188b1b57c"
+    },
+    {
+      "team_id": "13",
+      "team_name": "Atlético Madrid",
+      "league": "ES1",
+      "file": "assets/logos/13.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Atlético de Madrid.png",
+      "match": "reviewed_alias",
+      "bytes": 19328,
+      "sha256": "a111593f6c1570ce496624628233e84568741397d6d9764cc089f4fc1074b696"
+    },
+    {
+      "team_id": "131",
+      "team_name": "Barcelona",
+      "league": "ES1",
+      "file": "assets/logos/131.png",
+      "source": "football-logos-master/history/2021-22/Spain - LaLiga/Barcelona.png",
+      "match": "exact",
+      "bytes": 16512,
+      "sha256": "115bad573e66f5c9b2e326a3ed6979c5fec2559c40d5ee2ef02a8e9774d24dc0"
+    },
+    {
+      "team_id": "331",
+      "team_name": "CA Osasuna",
+      "league": "ES1",
+      "file": "assets/logos/331.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/CA Osasuna.png",
+      "match": "exact",
+      "bytes": 21727,
+      "sha256": "dfb35b76146380f642c9f7c5d95474711a2901eb5cc8157a9bf3dea418a49239"
+    },
+    {
+      "team_id": "1244",
+      "team_name": "CD Leganés",
+      "league": "ES1",
+      "file": "assets/logos/1244.png",
+      "source": "football-logos-master/history/2024-25/Spain - LaLiga/CD Leganés.png",
+      "match": "exact",
+      "bytes": 30363,
+      "sha256": "5c4282e086cc2ef640913d1d7c261d29030fa335bdbff0d5d708c30cc5ba0c79"
+    },
+    {
+      "team_id": "940",
+      "team_name": "Celta de Vigo",
+      "league": "ES1",
+      "file": "assets/logos/940.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Celta de Vigo.png",
+      "match": "exact",
+      "bytes": 12178,
+      "sha256": "f357757a53ab9f9c4deac5e0a38d4764be3b214f961c17910bc93dea6067366d"
+    },
+    {
+      "team_id": "2687",
+      "team_name": "Cádiz CF",
+      "league": "ES1",
+      "file": "assets/logos/2687.png",
+      "source": "football-logos-master/history/2023-24/Spain - LaLiga/Cádiz CF.png",
+      "match": "exact",
+      "bytes": 23489,
+      "sha256": "522657ec2560999e635889189706fa9b21db7d4cd31a3afd52a3257612a52ca3"
+    },
+    {
+      "team_id": "1108",
+      "team_name": "Deportivo Alavés",
+      "league": "ES1",
+      "file": "assets/logos/1108.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Deportivo Alavés.png",
+      "match": "exact",
+      "bytes": 31032,
+      "sha256": "cdb3725c224c1bd5742f084845ed6a14f407aac37807758191f225146dd47378"
+    },
+    {
+      "team_id": "897",
+      "team_name": "Deportivo de La Coruña",
+      "league": "ES1",
+      "file": "assets/logos/897.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Deportivo A Coruña.png",
+      "match": "reviewed_alias",
+      "bytes": 20249,
+      "sha256": "22ee580495bf3be69dd5110f872506cdd7330754ba207017025489ac364a5a23"
+    },
+    {
+      "team_id": "1531",
+      "team_name": "Elche CF",
+      "league": "ES1",
+      "file": "assets/logos/1531.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Elche CF.png",
+      "match": "exact",
+      "bytes": 25343,
+      "sha256": "b68b21d6583b6d791d02dba0263881516c1d9cb08c46dfd6605ad8097dfaa7c6"
+    },
+    {
+      "team_id": "3709",
+      "team_name": "Getafe CF",
+      "league": "ES1",
+      "file": "assets/logos/3709.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Getafe CF.png",
+      "match": "exact",
+      "bytes": 32235,
+      "sha256": "769ba589d7ef3ff337077d1c9304a11aba9d7a409d164f15953e2b2b7cb747b3"
+    },
+    {
+      "team_id": "12321",
+      "team_name": "Girona FC",
+      "league": "ES1",
+      "file": "assets/logos/12321.png",
+      "source": "football-logos-master/history/2025-26/Spain - LaLiga/Girona FC.png",
+      "match": "exact",
+      "bytes": 27140,
+      "sha256": "0c479a8b85defc39e179e223a3385d5db0daaeced250b004a08b452b6ff49047"
+    },
+    {
+      "team_id": "16795",
+      "team_name": "Granada CF",
+      "league": "ES1",
+      "file": "assets/logos/16795.png",
+      "source": "football-logos-master/history/2023-24/Spain - LaLiga/Granada CF.png",
+      "match": "exact",
+      "bytes": 14993,
+      "sha256": "023d2b876343fa2a9dce1c15195d43000e6718fff7b254fb8ff986aa64b0d156"
+    },
+    {
+      "team_id": "3368",
+      "team_name": "Levante UD",
+      "league": "ES1",
+      "file": "assets/logos/3368.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Levante UD.png",
+      "match": "exact",
+      "bytes": 22298,
+      "sha256": "9d752afe8575ec174b6e381e449bc21bf78981655eb23d0b6fc3d200e1ac1e35"
+    },
+    {
+      "team_id": "1084",
+      "team_name": "Málaga CF",
+      "league": "ES1",
+      "file": "assets/logos/1084.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Málaga CF.png",
+      "match": "exact",
+      "bytes": 32183,
+      "sha256": "27a8d41feb034d30f7131eaa6107a86a30d891b6aa0b7a698424009f4d73f7d4"
+    },
+    {
+      "team_id": "714",
+      "team_name": "RCD Espanyol Barcelona",
+      "league": "ES1",
+      "file": "assets/logos/714.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/RCD Espanyol Barcelona.png",
+      "match": "exact",
+      "bytes": 29805,
+      "sha256": "d49b8ba301783bd542a0eff399817e61b10681c71a9289a60fce50941a3fdc78"
+    },
+    {
+      "team_id": "237",
+      "team_name": "RCD Mallorca",
+      "league": "ES1",
+      "file": "assets/logos/237.png",
+      "source": "football-logos-master/history/2025-26/Spain - LaLiga/RCD Mallorca.png",
+      "match": "exact",
+      "bytes": 36130,
+      "sha256": "cb8173cb631569ecc548e7a93c3149b9e620e7cb9bd3d1f6c1fc7a9d0cfef214"
+    },
+    {
+      "team_id": "367",
+      "team_name": "Rayo Vallecano",
+      "league": "ES1",
+      "file": "assets/logos/367.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Rayo Vallecano.png",
+      "match": "exact",
+      "bytes": 21504,
+      "sha256": "76b7905594cf985cd131cfc5501cb268f6b83981c026f2092abcfca3d503b9f3"
+    },
+    {
+      "team_id": "150",
+      "team_name": "Real Betis Balompié",
+      "league": "ES1",
+      "file": "assets/logos/150.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Real Betis Balompié.png",
+      "match": "exact",
+      "bytes": 13390,
+      "sha256": "cacc73be2c05879f7d7bd063e1deb72cf3b48d01de2c3c4cddfb0aa6ef2d6e3b"
+    },
+    {
+      "team_id": "418",
+      "team_name": "Real Madrid",
+      "league": "ES1",
+      "file": "assets/logos/418.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Real Madrid.png",
+      "match": "exact",
+      "bytes": 36650,
+      "sha256": "64a3f808a067b89ad7aec392e100951a85189cc50688e11bd91d84e3f2967a1d"
+    },
+    {
+      "team_id": "2497",
+      "team_name": "Real Oviedo",
+      "league": "ES1",
+      "file": "assets/logos/2497.png",
+      "source": "football-logos-master/history/2025-26/Spain - LaLiga/Real Oviedo.png",
+      "match": "exact",
+      "bytes": 16103,
+      "sha256": "f42f8a06374792df11b30aa4d7d91e65dae097f082026ba23603abeb14476e52"
+    },
+    {
+      "team_id": "681",
+      "team_name": "Real Sociedad",
+      "league": "ES1",
+      "file": "assets/logos/681.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Real Sociedad.png",
+      "match": "exact",
+      "bytes": 26395,
+      "sha256": "bf13daf42bab04cb88c67d73a5c7ef044fecb8ee9f65490260d92c0c24217c28"
+    },
+    {
+      "team_id": "366",
+      "team_name": "Real Valladolid CF",
+      "league": "ES1",
+      "file": "assets/logos/366.png",
+      "source": "football-logos-master/history/2024-25/Spain - LaLiga/Real Valladolid CF.png",
+      "match": "exact",
+      "bytes": 41421,
+      "sha256": "94d2be30949ac450b6d4939c57a67d23f2c706bf9f07a6fbf04c3e4bba2fa39d"
+    },
+    {
+      "team_id": "368",
+      "team_name": "Sevilla FC",
+      "league": "ES1",
+      "file": "assets/logos/368.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Sevilla FC.png",
+      "match": "exact",
+      "bytes": 27453,
+      "sha256": "202dc4bc55bb7d7675d23ba69f67b753332cf6789311b8b15b0706167fe052f0"
+    },
+    {
+      "team_id": "3302",
+      "team_name": "UD Almería",
+      "league": "ES1",
+      "file": "assets/logos/3302.png",
+      "source": "football-logos-master/history/2023-24/Spain - LaLiga/UD Almería.png",
+      "match": "exact",
+      "bytes": 24630,
+      "sha256": "56dc18c3f208c26001abab96b21c67cbe1104617eab0e7eef181122fb746ab2e"
+    },
+    {
+      "team_id": "472",
+      "team_name": "UD Las Palmas",
+      "league": "ES1",
+      "file": "assets/logos/472.png",
+      "source": "football-logos-master/history/2024-25/Spain - LaLiga/UD Las Palmas.png",
+      "match": "exact",
+      "bytes": 31281,
+      "sha256": "6497c1be4922cc17f10abe45a91435f1dd9e47db20bf06a404b1fab9c53f42b8"
+    },
+    {
+      "team_id": "1049",
+      "team_name": "Valencia CF",
+      "league": "ES1",
+      "file": "assets/logos/1049.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Valencia CF.png",
+      "match": "exact",
+      "bytes": 21439,
+      "sha256": "280f4c7f1611c8332c3edd31403dc6542581b338cf4bf5093bfae8cd64c33008"
+    },
+    {
+      "team_id": "1050",
+      "team_name": "Villarreal CF",
+      "league": "ES1",
+      "file": "assets/logos/1050.png",
+      "source": "football-logos-master/logos/Spain - LaLiga/Villarreal CF.png",
+      "match": "exact",
+      "bytes": 30704,
+      "sha256": "14cfc14432a5c62050714be58fcf4a707849603acef9a579bfd7e274916a081e"
+    },
+    {
+      "team_id": "1147",
+      "team_name": "AC Ajaccio",
+      "league": "FR1",
+      "file": "assets/logos/1147.png",
+      "source": "football-logos-master/history/2022-23/France - Ligue 1/AC Ajaccio.png",
+      "match": "exact",
+      "bytes": 28808,
+      "sha256": "fa4065ade0ad9fe23e1271d98f776429266a1bdb676014010548f86703d4259c"
+    },
+    {
+      "team_id": "290",
+      "team_name": "AJ Auxerre",
+      "league": "FR1",
+      "file": "assets/logos/290.png",
+      "source": "football-logos-master/logos/France - Ligue 1/AJ Auxerre.png",
+      "match": "exact",
+      "bytes": 19770,
+      "sha256": "654383850f1e4588e04e96777d98bf7581ab1a5047108b6f8e587504e1b0fa79"
+    },
+    {
+      "team_id": "162",
+      "team_name": "AS Monaco",
+      "league": "FR1",
+      "file": "assets/logos/162.png",
+      "source": "football-logos-master/logos/France - Ligue 1/AS Monaco.png",
+      "match": "exact",
+      "bytes": 17992,
+      "sha256": "025b5a8e0004b79a0f30101a7cab4907a9632f42c2776d9fb167b949253cafad"
+    },
+    {
+      "team_id": "618",
+      "team_name": "AS Saint-Étienne",
+      "league": "FR1",
+      "file": "assets/logos/618.png",
+      "source": "football-logos-master/history/2024-25/France - Ligue 1/AS Saint-Étienne.png",
+      "match": "exact",
+      "bytes": 28283,
+      "sha256": "ea694ee1f44183d3d0afe58030690b533f827a6743931d4815c351f9c4baa07e"
+    },
+    {
+      "team_id": "1420",
+      "team_name": "Angers SCO",
+      "league": "FR1",
+      "file": "assets/logos/1420.png",
+      "source": "football-logos-master/logos/France - Ligue 1/Angers SCO.png",
+      "match": "exact",
+      "bytes": 20322,
+      "sha256": "24592af2138101823c25159864434880a2cdc438453c69fe893b10f4c19859d8"
+    },
+    {
+      "team_id": "3524",
+      "team_name": "Clermont Foot 63",
+      "league": "FR1",
+      "file": "assets/logos/3524.png",
+      "source": "football-logos-master/history/2023-24/France - Ligue 1/Clermont Foot 63.png",
+      "match": "exact",
+      "bytes": 17427,
+      "sha256": "9d0f58f97c9988d36a969e8f3b300ed3cf97a028bec6aef559ed1c25bbb16320"
+    },
+    {
+      "team_id": "1095",
+      "team_name": "ESTAC Troyes",
+      "league": "FR1",
+      "file": "assets/logos/1095.png",
+      "source": "football-logos-master/logos/France - Ligue 1/ESTAC Troyes.png",
+      "match": "exact",
+      "bytes": 34571,
+      "sha256": "76350608a08b02cf5d1818734cc8df36237aaba2fb00a37410ae9d42bea3698b"
+    },
+    {
+      "team_id": "40",
+      "team_name": "FC Girondins Bordeaux",
+      "league": "FR1",
+      "file": "assets/logos/40.png",
+      "source": "football-logos-master/history/2021-22/France - Ligue 1/G. Bordeaux.png",
+      "match": "reviewed_alias",
+      "bytes": 27568,
+      "sha256": "839ad374c723b67269e3d26dbc2c6598942603741c63ca4a09357702d4b00247"
+    },
+    {
+      "team_id": "1158",
+      "team_name": "FC Lorient",
+      "league": "FR1",
+      "file": "assets/logos/1158.png",
+      "source": "football-logos-master/logos/France - Ligue 1/FC Lorient.png",
+      "match": "exact",
+      "bytes": 26425,
+      "sha256": "2ce56ed7283d96b082f357e777e8d0cd957c3e32b1767afd42242a7e4cfa3d0a"
+    },
+    {
+      "team_id": "347",
+      "team_name": "FC Metz",
+      "league": "FR1",
+      "file": "assets/logos/347.png",
+      "source": "football-logos-master/history/2025-26/France - Ligue 1/FC Metz.png",
+      "match": "exact",
+      "bytes": 10028,
+      "sha256": "c9abcebcc71f5d065e868089dfdff370b003d1fafa3a2d2446b53550115396d5"
+    },
+    {
+      "team_id": "995",
+      "team_name": "FC Nantes",
+      "league": "FR1",
+      "file": "assets/logos/995.png",
+      "source": "football-logos-master/history/2025-26/France - Ligue 1/FC Nantes.png",
+      "match": "exact",
+      "bytes": 14752,
+      "sha256": "a4b0a5db1fdf1764a8591895b3b0d825ac7feee21fb412b976b2dc3c59742c6e"
+    },
+    {
+      "team_id": "415",
+      "team_name": "FC Toulouse",
+      "league": "FR1",
+      "file": "assets/logos/415.png",
+      "source": "football-logos-master/logos/France - Ligue 1/FC Toulouse.png",
+      "match": "exact",
+      "bytes": 30735,
+      "sha256": "7a11e170d417c190a0ec4d361ae5901bb32a6302ab4d35af02972b1a8a3cf5d0"
+    },
+    {
+      "team_id": "1082",
+      "team_name": "LOSC Lille",
+      "league": "FR1",
+      "file": "assets/logos/1082.png",
+      "source": "football-logos-master/logos/France - Ligue 1/LOSC Lille.png",
+      "match": "exact",
+      "bytes": 18715,
+      "sha256": "634ff3ad567a7ec16a3f455d5bfff3d6a3a2947ec3dc55a71e037e7fa27e059c"
+    },
+    {
+      "team_id": "738",
+      "team_name": "Le Havre AC",
+      "league": "FR1",
+      "file": "assets/logos/738.png",
+      "source": "football-logos-master/logos/France - Ligue 1/Le Havre AC.png",
+      "match": "exact",
+      "bytes": 24840,
+      "sha256": "c8a11d488236257c59ae1423cb3ae03bbf12443b169ab4741cc36c0132b8a3cb"
+    },
+    {
+      "team_id": "1041",
+      "team_name": "Lyon",
+      "league": "FR1",
+      "file": "assets/logos/1041.png",
+      "source": "football-logos-master/logos/France - Ligue 1/Olympique Lyon.png",
+      "match": "reviewed_alias",
+      "bytes": 17832,
+      "sha256": "522c5387aaabd66f130c70c710c92a0e8bfe634c40ac64bdd1e31a406dc54b00"
+    },
+    {
+      "team_id": "969",
+      "team_name": "Montpellier HSC",
+      "league": "FR1",
+      "file": "assets/logos/969.png",
+      "source": "football-logos-master/history/2024-25/France - Ligue 1/Montpellier HSC.png",
+      "match": "exact",
+      "bytes": 25740,
+      "sha256": "42c8bc5067419124a0a13a21ff7615a0ee973e6b7b724b67cfbaa5b0823367ae"
+    },
+    {
+      "team_id": "417",
+      "team_name": "OGC Nice",
+      "league": "FR1",
+      "file": "assets/logos/417.png",
+      "source": "football-logos-master/logos/France - Ligue 1/OGC Nice.png",
+      "match": "exact",
+      "bytes": 42256,
+      "sha256": "5e72474f0bc715de8d9cb7f32259c66b62f9e36c34fc7c6bc2e955431f999ec7"
+    },
+    {
+      "team_id": "244",
+      "team_name": "Olympique Marseille",
+      "league": "FR1",
+      "file": "assets/logos/244.png",
+      "source": "football-logos-master/logos/France - Ligue 1/Olympique Marseille.png",
+      "match": "exact",
+      "bytes": 23256,
+      "sha256": "11b088a814fa0926dcce6d8c6111ed3e4cea33c0838aac1200368abf6dfc5e43"
+    },
+    {
+      "team_id": "10004",
+      "team_name": "Paris FC",
+      "league": "FR1",
+      "file": "assets/logos/10004.png",
+      "source": "football-logos-master/logos/France - Ligue 1/Paris FC.png",
+      "match": "exact",
+      "bytes": 24851,
+      "sha256": "69ee6c0e17f6bcdf98c4960f71469de3fba5f8d03f9d64cf476f8ceebca64c0e"
+    },
+    {
+      "team_id": "583",
+      "team_name": "Paris Saint-Germain",
+      "league": "FR1",
+      "file": "assets/logos/583.png",
+      "source": "football-logos-master/logos/France - Ligue 1/Paris Saint-Germain.png",
+      "match": "exact",
+      "bytes": 22525,
+      "sha256": "deebaddea8388e3e7a356afcc4ee56078456d45c0644118c17c270029f1488f1"
+    },
+    {
+      "team_id": "826",
+      "team_name": "RC Lens",
+      "league": "FR1",
+      "file": "assets/logos/826.png",
+      "source": "football-logos-master/logos/France - Ligue 1/RC Lens.png",
+      "match": "exact",
+      "bytes": 23826,
+      "sha256": "7687ad7637a9a65785dad69b247d5c1aba0747efad732702e350c67d03639496"
+    },
+    {
+      "team_id": "667",
+      "team_name": "RC Strasbourg Alsace",
+      "league": "FR1",
+      "file": "assets/logos/667.png",
+      "source": "football-logos-master/logos/France - Ligue 1/RC Strasbourg Alsace.png",
+      "match": "exact",
+      "bytes": 25057,
+      "sha256": "8f8568262700ae60e466c1e034ea008806038fce76b2c82d33e2b80510d61b21"
+    },
+    {
+      "team_id": "3911",
+      "team_name": "Stade Brestois 29",
+      "league": "FR1",
+      "file": "assets/logos/3911.png",
+      "source": "football-logos-master/logos/France - Ligue 1/Stade Brestois 29.png",
+      "match": "exact",
+      "bytes": 29274,
+      "sha256": "4a93ab132a42cb49dbe633259f20a3c96fc5a4b01433a642f3085ad451f55ba1"
+    },
+    {
+      "team_id": "1421",
+      "team_name": "Stade Reims",
+      "league": "FR1",
+      "file": "assets/logos/1421.png",
+      "source": "football-logos-master/history/2024-25/France - Ligue 1/Stade Reims.png",
+      "match": "exact",
+      "bytes": 9796,
+      "sha256": "af21c9165a807c06c561d5cb77e7533c371d2d177f9435c0b510588723bff6c2"
+    },
+    {
+      "team_id": "273",
+      "team_name": "Stade Rennais FC",
+      "league": "FR1",
+      "file": "assets/logos/273.png",
+      "source": "football-logos-master/logos/France - Ligue 1/Stade Rennais FC.png",
+      "match": "exact",
+      "bytes": 21365,
+      "sha256": "4a2d2d7ce2ef7e8ffd99c4ac634ebc9e6fcc37a9cfedd9b58eb77653ce1c2370"
+    },
+    {
+      "team_id": "989",
+      "team_name": "AFC Bournemouth",
+      "league": "GB1",
+      "file": "assets/logos/989.png",
+      "source": "football-logos-master/logos/England - Premier League/AFC Bournemouth.png",
+      "match": "exact",
+      "bytes": 26146,
+      "sha256": "657f52dfba612dfaa8523f5da73ae67034c109301d65d1c144502acac87d7522"
+    },
+    {
+      "team_id": "11",
+      "team_name": "Arsenal",
+      "league": "GB1",
+      "file": "assets/logos/11.png",
+      "source": "football-logos-master/history/2021-22/England - Premier League/Arsenal.png",
+      "match": "exact",
+      "bytes": 28744,
+      "sha256": "a3ad4f044686b6292b8f9b8f2eae65109e3f1bf4b7677ce07be66c9927297c5f"
+    },
+    {
+      "team_id": "405",
+      "team_name": "Aston Villa",
+      "league": "GB1",
+      "file": "assets/logos/405.png",
+      "source": "football-logos-master/logos/England - Premier League/Aston Villa.png",
+      "match": "exact",
+      "bytes": 29845,
+      "sha256": "00e19d2343f80ab3d1bc880eaf6dec2a1e2cba328112cda2b36f74e0d517d979"
+    },
+    {
+      "team_id": "1148",
+      "team_name": "Brentford FC",
+      "league": "GB1",
+      "file": "assets/logos/1148.png",
+      "source": "football-logos-master/logos/England - Premier League/Brentford FC.png",
+      "match": "exact",
+      "bytes": 29398,
+      "sha256": "04be6116091082ae1354a645202d91394a0e0e9f36cedef4961b643c40b49749"
+    },
+    {
+      "team_id": "1237",
+      "team_name": "Brighton & Hove Albion",
+      "league": "GB1",
+      "file": "assets/logos/1237.png",
+      "source": "football-logos-master/logos/England - Premier League/Brighton & Hove Albion.png",
+      "match": "exact",
+      "bytes": 24561,
+      "sha256": "bb32a56a98c55d52b3412e24bdb8f3c067bb93fe7d51f1e0178f530f268885ac"
+    },
+    {
+      "team_id": "1132",
+      "team_name": "Burnley FC",
+      "league": "GB1",
+      "file": "assets/logos/1132.png",
+      "source": "football-logos-master/history/2025-26/England - Premier League/Burnley FC.png",
+      "match": "exact",
+      "bytes": 22449,
+      "sha256": "b1706e95dd839ef0d4bffa7d9cbb35e7459c4276a8f07e0ed7ba3438495ab05d"
+    },
+    {
+      "team_id": "631",
+      "team_name": "Chelsea",
+      "league": "GB1",
+      "file": "assets/logos/631.png",
+      "source": "football-logos-master/history/2021-22/England - Premier League/Chelsea.png",
+      "match": "exact",
+      "bytes": 30902,
+      "sha256": "5db24d2d45edc86d35c7f1067eb4b54f8960a34294f49de1c3daa8cf31a598fe"
+    },
+    {
+      "team_id": "873",
+      "team_name": "Crystal Palace",
+      "league": "GB1",
+      "file": "assets/logos/873.png",
+      "source": "football-logos-master/logos/England - Premier League/Crystal Palace.png",
+      "match": "exact",
+      "bytes": 34635,
+      "sha256": "2cfc4952b29b007eeacca2324e94546c4c6257776a565733d17a66f5dd436e61"
+    },
+    {
+      "team_id": "29",
+      "team_name": "Everton FC",
+      "league": "GB1",
+      "file": "assets/logos/29.png",
+      "source": "football-logos-master/logos/England - Premier League/Everton FC.png",
+      "match": "exact",
+      "bytes": 28489,
+      "sha256": "0ed1e5572f1feaa2a2da0e6c6df1265129a2d09de44f9c7367e11c0ee8b3479b"
+    },
+    {
+      "team_id": "931",
+      "team_name": "Fulham FC",
+      "league": "GB1",
+      "file": "assets/logos/931.png",
+      "source": "football-logos-master/logos/England - Premier League/Fulham FC.png",
+      "match": "exact",
+      "bytes": 12525,
+      "sha256": "59c7c54d578e6dbc4fde4eaae88b6312f1b899da4542f86705b2b9f15917658d"
+    },
+    {
+      "team_id": "3008",
+      "team_name": "Hull City",
+      "league": "GB1",
+      "file": "assets/logos/3008.png",
+      "source": "football-logos-master/logos/England - Premier League/Hull City.png",
+      "match": "exact",
+      "bytes": 36190,
+      "sha256": "581f82057f8732388be5f8f3c59cf151e9530c25c1a0960315920e26b5e357c7"
+    },
+    {
+      "team_id": "677",
+      "team_name": "Ipswich Town",
+      "league": "GB1",
+      "file": "assets/logos/677.png",
+      "source": "football-logos-master/logos/England - Premier League/Ipswich Town.png",
+      "match": "exact",
+      "bytes": 29373,
+      "sha256": "63d763119728296c3eea019d60386f9441e66f15ba71eb32183037a394ca2563"
+    },
+    {
+      "team_id": "399",
+      "team_name": "Leeds United",
+      "league": "GB1",
+      "file": "assets/logos/399.png",
+      "source": "football-logos-master/logos/England - Premier League/Leeds United.png",
+      "match": "exact",
+      "bytes": 29564,
+      "sha256": "2c45671a5212b74e47f7a87635e1121c84ad3971c2a700b0f925b9bb0c8bf08f"
+    },
+    {
+      "team_id": "1003",
+      "team_name": "Leicester City",
+      "league": "GB1",
+      "file": "assets/logos/1003.png",
+      "source": "football-logos-master/history/2024-25/England - Premier League/Leicester City.png",
+      "match": "exact",
+      "bytes": 42155,
+      "sha256": "ee0f18c61dff477ae477f17719abc0a81e610d7ccf2a866779cc14b07484a577"
+    },
+    {
+      "team_id": "31",
+      "team_name": "Liverpool",
+      "league": "GB1",
+      "file": "assets/logos/31.png",
+      "source": "football-logos-master/logos/England - Premier League/Liverpool FC.png",
+      "match": "core",
+      "bytes": 15244,
+      "sha256": "bc0cdab4ad7fca467fbaf3c5b5280c92fc517ed5ee7392595286b89e64f2e91a"
+    },
+    {
+      "team_id": "1031",
+      "team_name": "Luton Town",
+      "league": "GB1",
+      "file": "assets/logos/1031.png",
+      "source": "football-logos-master/history/2023-24/England - Premier League/Luton Town.png",
+      "match": "exact",
+      "bytes": 26486,
+      "sha256": "076d9bc694b142e9e2b78e491514171953588149442f7bdf1be1fadbd6b88964"
+    },
+    {
+      "team_id": "281",
+      "team_name": "Manchester City",
+      "league": "GB1",
+      "file": "assets/logos/281.png",
+      "source": "football-logos-master/logos/England - Premier League/Manchester City.png",
+      "match": "exact",
+      "bytes": 30312,
+      "sha256": "cc469bbafdbb900947d36d0790713b31c6527f9c298770d39848aab5fa6ff3f2"
+    },
+    {
+      "team_id": "985",
+      "team_name": "Manchester United",
+      "league": "GB1",
+      "file": "assets/logos/985.png",
+      "source": "football-logos-master/logos/England - Premier League/Manchester United.png",
+      "match": "exact",
+      "bytes": 26455,
+      "sha256": "9bfee26db13a48f5bff3e6d84fd5fc8438ad7db893b2d5f0c33e0779160d669c"
+    },
+    {
+      "team_id": "762",
+      "team_name": "Newcastle United",
+      "league": "GB1",
+      "file": "assets/logos/762.png",
+      "source": "football-logos-master/logos/England - Premier League/Newcastle United.png",
+      "match": "exact",
+      "bytes": 30961,
+      "sha256": "8285f36ea4c9de20cd08d568222e2c74941b1f5a01d093c4853c44abfc5a3dd7"
+    },
+    {
+      "team_id": "1123",
+      "team_name": "Norwich City",
+      "league": "GB1",
+      "file": "assets/logos/1123.png",
+      "source": "football-logos-master/history/2021-22/England - Premier League/Norwich.png",
+      "match": "reviewed_alias",
+      "bytes": 24260,
+      "sha256": "e610cba76336a17343c6ab0639d5fccb53dea2848d344cf7362eaa54bb416cea"
+    },
+    {
+      "team_id": "703",
+      "team_name": "Nottingham Forest",
+      "league": "GB1",
+      "file": "assets/logos/703.png",
+      "source": "football-logos-master/logos/England - Premier League/Nottingham Forest.png",
+      "match": "exact",
+      "bytes": 9995,
+      "sha256": "9e3dd7742337dad9922bacf188f2f93ed1ac188e280a883dc1306a19d9f955e7"
+    },
+    {
+      "team_id": "350",
+      "team_name": "Sheffield United",
+      "league": "GB1",
+      "file": "assets/logos/350.png",
+      "source": "football-logos-master/history/2023-24/England - Premier League/Sheffield United.png",
+      "match": "exact",
+      "bytes": 27116,
+      "sha256": "6a4b4ce92fa8129b33f1346f06371d93b1fb34a82c3f72fed117a6aebe18e07f"
+    },
+    {
+      "team_id": "180",
+      "team_name": "Southampton FC",
+      "league": "GB1",
+      "file": "assets/logos/180.png",
+      "source": "football-logos-master/history/2024-25/England - Premier League/Southampton FC.png",
+      "match": "exact",
+      "bytes": 30328,
+      "sha256": "9da247339689a823833c5adecafcf738a0827f929828bc981e3593cf4b81aace"
+    },
+    {
+      "team_id": "289",
+      "team_name": "Sunderland AFC",
+      "league": "GB1",
+      "file": "assets/logos/289.png",
+      "source": "football-logos-master/logos/England - Premier League/Sunderland AFC.png",
+      "match": "exact",
+      "bytes": 20952,
+      "sha256": "81e31932e3b05179fd9c78d6b86ce804147a945cbe4a8bc4e83842d81b8cbd62"
+    },
+    {
+      "team_id": "148",
+      "team_name": "Tottenham Hotspur",
+      "league": "GB1",
+      "file": "assets/logos/148.png",
+      "source": "football-logos-master/logos/England - Premier League/Tottenham Hotspur.png",
+      "match": "exact",
+      "bytes": 7692,
+      "sha256": "33b6b4f1baafcecd88f8499b250fe28ee55eaf60f67020c716b12418d4b6f555"
+    },
+    {
+      "team_id": "1010",
+      "team_name": "Watford FC",
+      "league": "GB1",
+      "file": "assets/logos/1010.png",
+      "source": "football-logos-master/history/2021-22/England - Premier League/Watford FC.png",
+      "match": "exact",
+      "bytes": 20772,
+      "sha256": "ed52881e114a012c7a4d68abbcb1eca87739294a09e1766efb4027c21425b4fb"
+    },
+    {
+      "team_id": "379",
+      "team_name": "West Ham United",
+      "league": "GB1",
+      "file": "assets/logos/379.png",
+      "source": "football-logos-master/history/2025-26/England - Premier League/West Ham United.png",
+      "match": "exact",
+      "bytes": 21858,
+      "sha256": "7f5ba79d1baa86d073a9c1852526efed7602f58f7aea790ffd98b10d9d29eeb1"
+    },
+    {
+      "team_id": "543",
+      "team_name": "Wolverhampton Wanderers",
+      "league": "GB1",
+      "file": "assets/logos/543.png",
+      "source": "football-logos-master/history/2025-26/England - Premier League/Wolverhampton Wanderers.png",
+      "match": "exact",
+      "bytes": 12076,
+      "sha256": "93e7ebb3d6e1812a88fd8c79ca35519c22b1ab1f35b437c2461c86ece590bbf2"
+    },
+    {
+      "team_id": "5",
+      "team_name": "AC Milan",
+      "league": "IT1",
+      "file": "assets/logos/5.png",
+      "source": "football-logos-master/logos/Italy - Serie A/AC Milan.png",
+      "match": "exact",
+      "bytes": 24439,
+      "sha256": "2dbf7c00965ede1ba39186bfc2d90e90cca069fe1129dc8f41f26b7d60a5f416"
+    },
+    {
+      "team_id": "2919",
+      "team_name": "AC Monza",
+      "league": "IT1",
+      "file": "assets/logos/2919.png",
+      "source": "football-logos-master/logos/Italy - Serie A/AC Monza.png",
+      "match": "exact",
+      "bytes": 20888,
+      "sha256": "bdc83a6328cead062473b161e4318b8e272ad9c664f3183da6c390c86443f8a2"
+    },
+    {
+      "team_id": "800",
+      "team_name": "Atalanta",
+      "league": "IT1",
+      "file": "assets/logos/800.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Atalanta BC.png",
+      "match": "core",
+      "bytes": 18571,
+      "sha256": "4c349dfb0de734061a42cbcd220235ede0f28fc3d738aa9312cb0faf692cec15"
+    },
+    {
+      "team_id": "1025",
+      "team_name": "Bologna",
+      "league": "IT1",
+      "file": "assets/logos/1025.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Bologna FC 1909.png",
+      "match": "core",
+      "bytes": 18922,
+      "sha256": "b467aaf0a4a898996d961e973cbfdf56c6b63fa50f0f973fd19131a6a734a93b"
+    },
+    {
+      "team_id": "1390",
+      "team_name": "Cagliari Calcio",
+      "league": "IT1",
+      "file": "assets/logos/1390.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Cagliari Calcio.png",
+      "match": "exact",
+      "bytes": 30733,
+      "sha256": "b22ce1ef7507ac5c325557c441672343a46ae25e98ee14e791e99f601e1709cd"
+    },
+    {
+      "team_id": "1047",
+      "team_name": "Como 1907",
+      "league": "IT1",
+      "file": "assets/logos/1047.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Como 1907.png",
+      "match": "exact",
+      "bytes": 20047,
+      "sha256": "2392352fa7e7bbde03e598bbe6e9b527dcecff64b46513dbeaaccdb72d083b61"
+    },
+    {
+      "team_id": "749",
+      "team_name": "FC Empoli",
+      "league": "IT1",
+      "file": "assets/logos/749.png",
+      "source": "football-logos-master/history/2024-25/Italy - Serie A/FC Empoli.png",
+      "match": "exact",
+      "bytes": 31448,
+      "sha256": "53ed81e473c9cf9241f33250b2f9180ad00f7d4b14bef2eaea4152820f7f37bc"
+    },
+    {
+      "team_id": "430",
+      "team_name": "Fiorentina",
+      "league": "IT1",
+      "file": "assets/logos/430.png",
+      "source": "football-logos-master/logos/Italy - Serie A/ACF Fiorentina.png",
+      "match": "reviewed_alias",
+      "bytes": 19091,
+      "sha256": "b1c2b9cc12b26e6187dbe761c9cb6c3cd8a07ec88ece0533e847de29f0c3f9e2"
+    },
+    {
+      "team_id": "8970",
+      "team_name": "Frosinone Calcio",
+      "league": "IT1",
+      "file": "assets/logos/8970.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Frosinone Calcio.png",
+      "match": "exact",
+      "bytes": 25796,
+      "sha256": "2ea743ce8a708e5c15fc9b0c9893787dfaf19ce2f3bec83510bee9342ec0013a"
+    },
+    {
+      "team_id": "252",
+      "team_name": "Genoa CFC",
+      "league": "IT1",
+      "file": "assets/logos/252.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Genoa CFC.png",
+      "match": "exact",
+      "bytes": 15917,
+      "sha256": "9c61641924d84cd845beee535f83ab453f9186a6d4b7200cf5570279f761cd5b"
+    },
+    {
+      "team_id": "276",
+      "team_name": "Hellas Verona",
+      "league": "IT1",
+      "file": "assets/logos/276.png",
+      "source": "football-logos-master/history/2025-26/Italy - Serie A/Hellas Verona.png",
+      "match": "exact",
+      "bytes": 11751,
+      "sha256": "b1181f0441cb6070c3b7417ba5c6fb90a052fdfc0ae99f28d63028e7c827c2a1"
+    },
+    {
+      "team_id": "46",
+      "team_name": "Inter",
+      "league": "IT1",
+      "file": "assets/logos/46.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Inter Milan.png",
+      "match": "reviewed_alias",
+      "bytes": 13799,
+      "sha256": "0a7c7da7598737572dd20295b7232ef59fc9e2d8d9454534aafef0303bdf5db5"
+    },
+    {
+      "team_id": "506",
+      "team_name": "Juventus",
+      "league": "IT1",
+      "file": "assets/logos/506.png",
+      "source": "football-logos-master/history/2021-22/Italy - Serie A/Juventus.png",
+      "match": "exact",
+      "bytes": 3955,
+      "sha256": "145a255a90898096f04a4152ebc3f9799ce0b676cf0dbcf72037dcdeb9129e17"
+    },
+    {
+      "team_id": "398",
+      "team_name": "Lazio",
+      "league": "IT1",
+      "file": "assets/logos/398.png",
+      "source": "football-logos-master/history/2021-22/Italy - Serie A/Lazio.png",
+      "match": "exact",
+      "bytes": 10087,
+      "sha256": "eb3114c7f704cda4f726d9f6d9840946ef7778cb65eb33e6a4a25ad114bdf94a"
+    },
+    {
+      "team_id": "6195",
+      "team_name": "Napoli",
+      "league": "IT1",
+      "file": "assets/logos/6195.png",
+      "source": "football-logos-master/logos/Italy - Serie A/SSC Napoli.png",
+      "match": "core",
+      "bytes": 15716,
+      "sha256": "7382d0fa4e186d4592c8ad9ac6fdc0973ea2f93c431fa65d5c5dbf2f1ab5eec7"
+    },
+    {
+      "team_id": "130",
+      "team_name": "Parma Calcio 1913",
+      "league": "IT1",
+      "file": "assets/logos/130.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Parma Calcio 1913.png",
+      "match": "exact",
+      "bytes": 17161,
+      "sha256": "a2997db4c885d5656f1a267226a2aa9e567ad836c3b8a184f6b21267c41958b9"
+    },
+    {
+      "team_id": "4172",
+      "team_name": "Pisa Sporting Club",
+      "league": "IT1",
+      "file": "assets/logos/4172.png",
+      "source": "football-logos-master/history/2025-26/Italy - Serie A/Pisa Sporting Club.png",
+      "match": "exact",
+      "bytes": 24717,
+      "sha256": "742cb31278fbe7147d936c2978ccc3628b19e71cacde142a731983b8e933300e"
+    },
+    {
+      "team_id": "12",
+      "team_name": "Roma",
+      "league": "IT1",
+      "file": "assets/logos/12.png",
+      "source": "football-logos-master/logos/Italy - Serie A/AS Roma.png",
+      "match": "core",
+      "bytes": 27674,
+      "sha256": "56b4077591336f465e9aefb0182a0627c2f17eb951559e8a34e7203af80d5d9a"
+    },
+    {
+      "team_id": "3522",
+      "team_name": "Spezia Calcio",
+      "league": "IT1",
+      "file": "assets/logos/3522.png",
+      "source": "football-logos-master/history/2022-23/Italy - Serie A/Spezia Calcio.png",
+      "match": "exact",
+      "bytes": 21821,
+      "sha256": "95a1057403283ef95337b0700dd4a382c88de9b4ed109104318dc74aab6d4df5"
+    },
+    {
+      "team_id": "416",
+      "team_name": "Torino FC",
+      "league": "IT1",
+      "file": "assets/logos/416.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Torino FC.png",
+      "match": "exact",
+      "bytes": 27264,
+      "sha256": "5f3e8d1fec7fa15e12231d6889b778ad7fc95da9b30d89b2b44103b18fb679bd"
+    },
+    {
+      "team_id": "1038",
+      "team_name": "UC Sampdoria",
+      "league": "IT1",
+      "file": "assets/logos/1038.png",
+      "source": "football-logos-master/history/2022-23/Italy - Serie A/UC Sampdoria.png",
+      "match": "exact",
+      "bytes": 19299,
+      "sha256": "97784064411ace94a7d6bc868416c77936b0f7a8ccc20d0ee4ceac23c1d8c470"
+    },
+    {
+      "team_id": "2239",
+      "team_name": "US Cremonese",
+      "league": "IT1",
+      "file": "assets/logos/2239.png",
+      "source": "football-logos-master/history/2025-26/Italy - Serie A/US Cremonese.png",
+      "match": "exact",
+      "bytes": 16055,
+      "sha256": "53642697b6db8181103c9c10fafa19755f25daac7cbe37b837398ab4e21bbf04"
+    },
+    {
+      "team_id": "1005",
+      "team_name": "US Lecce",
+      "league": "IT1",
+      "file": "assets/logos/1005.png",
+      "source": "football-logos-master/logos/Italy - Serie A/US Lecce.png",
+      "match": "exact",
+      "bytes": 26965,
+      "sha256": "03a7d871273c0a92acc4f870d1c2ef4d2bff2c0597949cfe17d4befc67a7da6b"
+    },
+    {
+      "team_id": "380",
+      "team_name": "US Salernitana 1919",
+      "league": "IT1",
+      "file": "assets/logos/380.png",
+      "source": "football-logos-master/history/2023-24/Italy - Serie A/US Salernitana 1919.png",
+      "match": "exact",
+      "bytes": 20573,
+      "sha256": "50f12a9cb5e65db1070e8315bd731ae78a91f66e65c8e1ce20b980e329bbd146"
+    },
+    {
+      "team_id": "6574",
+      "team_name": "US Sassuolo",
+      "league": "IT1",
+      "file": "assets/logos/6574.png",
+      "source": "football-logos-master/logos/Italy - Serie A/US Sassuolo.png",
+      "match": "exact",
+      "bytes": 22569,
+      "sha256": "af2818ffebbfc0fd6e024971599df3426991a3d7fa50573539e8a37a9609f5dc"
+    },
+    {
+      "team_id": "410",
+      "team_name": "Udinese Calcio",
+      "league": "IT1",
+      "file": "assets/logos/410.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Udinese Calcio.png",
+      "match": "exact",
+      "bytes": 23784,
+      "sha256": "224904b9168115284cc74aa6c6c4de71ff797eec93718dfe9601fd841d0a4281"
+    },
+    {
+      "team_id": "607",
+      "team_name": "Venezia FC",
+      "league": "IT1",
+      "file": "assets/logos/607.png",
+      "source": "football-logos-master/logos/Italy - Serie A/Venezia FC.png",
+      "match": "exact",
+      "bytes": 5749,
+      "sha256": "143991066aa669cf5e44bcf339c9216e62af75a0b454e5bd53f76156f5cf8911"
+    },
+    {
+      "team_id": "2036",
+      "team_name": "1. Fußballclub Heidenheim 1846",
+      "league": "L1",
+      "file": "assets/logos/2036.png",
+      "source": "football-logos-master/history/2025-26/Germany - Bundesliga/1.FC Heidenheim 1846.png",
+      "match": "reviewed_alias",
+      "bytes": 24075,
+      "sha256": "31adda21354630490a1213a4dd6ee6ba6a86aeaeb0a97af117edb657282f5dcd"
+    },
+    {
+      "team_id": "3",
+      "team_name": "1.FC Köln",
+      "league": "L1",
+      "file": "assets/logos/3.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/1.FC Köln.png",
+      "match": "exact",
+      "bytes": 24913,
+      "sha256": "524dda6b95899ca20ffd70367fe69dee94b56aadba6c6920c9759d134aa97fb0"
+    },
+    {
+      "team_id": "89",
+      "team_name": "1.FC Union Berlin",
+      "league": "L1",
+      "file": "assets/logos/89.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/1.FC Union Berlin.png",
+      "match": "exact",
+      "bytes": 9510,
+      "sha256": "feae734c99d0c15d9d6eaf146914bc09650715130ff04faa91bbfbc82efdde95"
+    },
+    {
+      "team_id": "39",
+      "team_name": "1.FSV Mainz 05",
+      "league": "L1",
+      "file": "assets/logos/39.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/1.FSV Mainz 05.png",
+      "match": "exact",
+      "bytes": 18851,
+      "sha256": "3b7bc54f1a701f3c17d64084ca4d34634da48c7fb6781bfed4409f101f74a838"
+    },
+    {
+      "team_id": "10",
+      "team_name": "Arminia Bielefeld",
+      "league": "L1",
+      "file": "assets/logos/10.png",
+      "source": "football-logos-master/history/2021-22/Germany - Bundesliga/Arminia Bielefeld.png",
+      "match": "exact",
+      "bytes": 25162,
+      "sha256": "a043bae9797537037ea13f95cd8d7939bac943d5cfdeb9da66f769cf7c789a7c"
+    },
+    {
+      "team_id": "15",
+      "team_name": "Bayer 04 Leverkusen",
+      "league": "L1",
+      "file": "assets/logos/15.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/Bayer 04 Leverkusen.png",
+      "match": "exact",
+      "bytes": 20552,
+      "sha256": "ae01f5b056005b708bfc6ec54710984ec1536520a0a0c4c1954462db69273398"
+    },
+    {
+      "team_id": "27",
+      "team_name": "Bayern Munich",
+      "league": "L1",
+      "file": "assets/logos/27.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/Bayern Munich.png",
+      "match": "exact",
+      "bytes": 24597,
+      "sha256": "725c7d59e4bb089a3297fb8299ebe926f9c6bb1af46c2b45945698da9380a13d"
+    },
+    {
+      "team_id": "16",
+      "team_name": "Borussia Dortmund",
+      "league": "L1",
+      "file": "assets/logos/16.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/Borussia Dortmund.png",
+      "match": "exact",
+      "bytes": 16017,
+      "sha256": "6224c00dc0376cf74d96d15ff04de65d35c729da8b0870276a54f02a7ce7729b"
+    },
+    {
+      "team_id": "18",
+      "team_name": "Borussia Mönchengladbach",
+      "league": "L1",
+      "file": "assets/logos/18.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/Borussia Mönchengladbach.png",
+      "match": "exact",
+      "bytes": 9887,
+      "sha256": "3f6c21f0df011c65f54df1eccfd4e6edc336f4ff897e05961034f98231efd925"
+    },
+    {
+      "team_id": "24",
+      "team_name": "Eintracht Frankfurt",
+      "league": "L1",
+      "file": "assets/logos/24.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/Eintracht Frankfurt.png",
+      "match": "exact",
+      "bytes": 21922,
+      "sha256": "66f935b1709bb9ad9b04c2a3d54c1fc98e8faa513a8c187022a996a0f11ac407"
+    },
+    {
+      "team_id": "167",
+      "team_name": "FC Augsburg",
+      "league": "L1",
+      "file": "assets/logos/167.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/FC Augsburg.png",
+      "match": "exact",
+      "bytes": 22691,
+      "sha256": "4518b403505b7d71624f5a73538cefaa3c839f848df87cf4bd4e6dcb351c5f32"
+    },
+    {
+      "team_id": "33",
+      "team_name": "FC Schalke 04",
+      "league": "L1",
+      "file": "assets/logos/33.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/FC Schalke 04.png",
+      "match": "exact",
+      "bytes": 14704,
+      "sha256": "eaf1163ccdf2b17f38a96e6b5be5ad7f7df7e5d3345efda1c950b93251dcc58c"
+    },
+    {
+      "team_id": "35",
+      "team_name": "FC St. Pauli",
+      "league": "L1",
+      "file": "assets/logos/35.png",
+      "source": "football-logos-master/history/2025-26/Germany - Bundesliga/FC St. Pauli.png",
+      "match": "exact",
+      "bytes": 22390,
+      "sha256": "a5a07e5cdc6101d8d01c02fbbddac51887ae014aad444dae633f67e5a2de9809"
+    },
+    {
+      "team_id": "41",
+      "team_name": "Hamburger SV",
+      "league": "L1",
+      "file": "assets/logos/41.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/Hamburger SV.png",
+      "match": "exact",
+      "bytes": 11028,
+      "sha256": "7fde65e3c32c050041f0442649e9e8230692c252ea5e72f48590db5b89366b80"
+    },
+    {
+      "team_id": "44",
+      "team_name": "Hertha BSC",
+      "league": "L1",
+      "file": "assets/logos/44.png",
+      "source": "football-logos-master/history/2022-23/Germany - Bundesliga/Hertha BSC.png",
+      "match": "exact",
+      "bytes": 14444,
+      "sha256": "cb0c13f67ed18183a5b6c011284b602c13031c4f2af565e0f8e64a26438eb7fa"
+    },
+    {
+      "team_id": "269",
+      "team_name": "Holstein Kiel",
+      "league": "L1",
+      "file": "assets/logos/269.png",
+      "source": "football-logos-master/history/2024-25/Germany - Bundesliga/Holstein Kiel.png",
+      "match": "exact",
+      "bytes": 29270,
+      "sha256": "6babd29481d7f2743ba79207079718015c0e91f4dbe2ea5708b4b764cba1b743"
+    },
+    {
+      "team_id": "23826",
+      "team_name": "RB Leipzig",
+      "league": "L1",
+      "file": "assets/logos/23826.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/RB Leipzig.png",
+      "match": "exact",
+      "bytes": 14090,
+      "sha256": "d7aff81d6e7f491547f2a2fb48b19f548b8d8ddd374bbb757798d34133546e3d"
+    },
+    {
+      "team_id": "60",
+      "team_name": "SC Freiburg",
+      "league": "L1",
+      "file": "assets/logos/60.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/SC Freiburg.png",
+      "match": "exact",
+      "bytes": 18342,
+      "sha256": "ff998a845de9f53ad21f33326d125717bb018a2a69c26678f533e28ff357f346"
+    },
+    {
+      "team_id": "127",
+      "team_name": "SC Paderborn 07",
+      "league": "L1",
+      "file": "assets/logos/127.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/SC Paderborn 07.png",
+      "match": "exact",
+      "bytes": 10378,
+      "sha256": "07a80ece1364af5ed0bbc750e14c3c67951d14e7400bddc0bf89e34fe3642d99"
+    },
+    {
+      "team_id": "105",
+      "team_name": "SV Darmstadt 98",
+      "league": "L1",
+      "file": "assets/logos/105.png",
+      "source": "football-logos-master/history/2023-24/Germany - Bundesliga/SV Darmstadt 98.png",
+      "match": "exact",
+      "bytes": 32437,
+      "sha256": "3a9cd2ddd90fd69ee1d10f8dec1d1e27a038d4a2abc0d5ec1f2ec4f1ff3e2049"
+    },
+    {
+      "team_id": "86",
+      "team_name": "SV Werder Bremen",
+      "league": "L1",
+      "file": "assets/logos/86.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/SV Werder Bremen.png",
+      "match": "exact",
+      "bytes": 20811,
+      "sha256": "76754f64c85552f78846117ddf82a29993f7d529edf180aa2828615aced21812"
+    },
+    {
+      "team_id": "65",
+      "team_name": "SpVgg Greuther Fürth",
+      "league": "L1",
+      "file": "assets/logos/65.png",
+      "source": "football-logos-master/history/2021-22/Germany - Bundesliga/Greuther Fürth.png",
+      "match": "reviewed_alias",
+      "bytes": 14250,
+      "sha256": "f49c192e75427e5eafdbd590f9c72fa4fc0f22b30bcc360a90e9fdc340515541"
+    },
+    {
+      "team_id": "533",
+      "team_name": "TSG 1899 Hoffenheim",
+      "league": "L1",
+      "file": "assets/logos/533.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/TSG 1899 Hoffenheim.png",
+      "match": "exact",
+      "bytes": 24296,
+      "sha256": "44664799e2df09cb8413e9f6b773435f1f16b926b02c322cf3f40c470da47204"
+    },
+    {
+      "team_id": "79",
+      "team_name": "VfB Stuttgart",
+      "league": "L1",
+      "file": "assets/logos/79.png",
+      "source": "football-logos-master/logos/Germany - Bundesliga/VfB Stuttgart.png",
+      "match": "exact",
+      "bytes": 26905,
+      "sha256": "76d2aa9cc7fe9272c175d8c6a37bc588808d48fcebefe29375c8f7acf64ea0cb"
+    },
+    {
+      "team_id": "80",
+      "team_name": "VfL Bochum",
+      "league": "L1",
+      "file": "assets/logos/80.png",
+      "source": "football-logos-master/history/2024-25/Germany - Bundesliga/VfL Bochum.png",
+      "match": "exact",
+      "bytes": 18829,
+      "sha256": "59a785a8a718cfd7a1f793e5d0f6c2293dcf6ac23e8045aa3e5b295ded3b93fd"
+    },
+    {
+      "team_id": "82",
+      "team_name": "VfL Wolfsburg",
+      "league": "L1",
+      "file": "assets/logos/82.png",
+      "source": "football-logos-master/history/2025-26/Germany - Bundesliga/VfL Wolfsburg.png",
+      "match": "exact",
+      "bytes": 13763,
+      "sha256": "fcfb12c5ecc003da1e2d67414ca8dba961b6bee093ae31f8c4d8429e9b2b73ae"
+    },
+    {
+      "team_id": "3840",
+      "team_name": "Adana Demirspor",
+      "league": "TR1",
+      "file": "assets/logos/3840.png",
+      "source": "football-logos-master/history/2024-25/Türkiye - Süper Lig/Adana Demirspor.png",
+      "match": "exact",
+      "bytes": 20277,
+      "sha256": "d7be596ab70a2b579d1f2fd3f487c0c909907c3d1f4a0cc02d08ec53c33f0420"
+    },
+    {
+      "team_id": "11282",
+      "team_name": "Alanyaspor",
+      "league": "TR1",
+      "file": "assets/logos/11282.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Alanyaspor.png",
+      "match": "exact",
+      "bytes": 23546,
+      "sha256": "540d502d4bb9a99b0bd0a0870948602c7b3187f9c44382aa847b565f78de4d99"
+    },
+    {
+      "team_id": "2375",
+      "team_name": "Altay SK",
+      "league": "TR1",
+      "file": "assets/logos/2375.png",
+      "source": "football-logos-master/history/2021-22/Türkiye - Süper Lig/Altay SK.png",
+      "match": "exact",
+      "bytes": 12258,
+      "sha256": "a4dfb91de16910a27331b133e9f41fc7b65dbeeba58be23e2076c84bb831d3a5"
+    },
+    {
+      "team_id": "12382",
+      "team_name": "Amed SK",
+      "league": "TR1",
+      "file": "assets/logos/12382.jpg",
+      "source": "C:\\Users\\Win11\\Downloads\\images.jpg",
+      "match": "manual",
+      "bytes": 18671,
+      "sha256": "3f2881edac2a1b216488240e2abe239eff298f8e6a0d1fe3594596d859ba76e7"
+    },
+    {
+      "team_id": "589",
+      "team_name": "Antalyaspor",
+      "league": "TR1",
+      "file": "assets/logos/589.png",
+      "source": "football-logos-master/history/2025-26/Türkiye - Süper Lig/Antalyaspor.png",
+      "match": "exact",
+      "bytes": 19601,
+      "sha256": "82dc7c7b7030424481fec21767b2be4b30a9b282a9d54cfb89a51cab10d663e9"
+    },
+    {
+      "team_id": "114",
+      "team_name": "Beşiktaş",
+      "league": "TR1",
+      "file": "assets/logos/114.png",
+      "source": "football-logos-master/history/2021-22/Türkiye - Süper Lig/Besiktas.png",
+      "match": "exact",
+      "bytes": 14977,
+      "sha256": "69802819c4b5b6f0aae4e420821b34cdd88f440d0e4485440339a0ec40416eb4"
+    },
+    {
+      "team_id": "44006",
+      "team_name": "Bodrum FK",
+      "league": "TR1",
+      "file": "assets/logos/44006.png",
+      "source": "football-logos-master/history/2024-25/Türkiye - Süper Lig/Bodrum FK.png",
+      "match": "exact",
+      "bytes": 23695,
+      "sha256": "d31ebb839474f860ab0c0e5ab749f4ed330dc00c31ecfd1a8956e4f129160e26"
+    },
+    {
+      "team_id": "39722",
+      "team_name": "Erzurumspor FK",
+      "league": "TR1",
+      "file": "assets/logos/39722.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Erzurumspor FK.png",
+      "match": "exact",
+      "bytes": 24722,
+      "sha256": "2e9a4d22e3a92889f07e3719055514e1b04b7710b45e249a434b0f22ff6e3960"
+    },
+    {
+      "team_id": "7160",
+      "team_name": "Eyüpspor",
+      "league": "TR1",
+      "file": "assets/logos/7160.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Eyüpspor.png",
+      "match": "exact",
+      "bytes": 22316,
+      "sha256": "14fcf80d6da1e9aa287235dbbd1795cbc33fed7d6eacd616450e88b34b10f311"
+    },
+    {
+      "team_id": "6646",
+      "team_name": "Fatih Karagümrük",
+      "league": "TR1",
+      "file": "assets/logos/6646.png",
+      "source": "football-logos-master/history/2025-26/Türkiye - Süper Lig/Fatih Karagümrük.png",
+      "match": "exact",
+      "bytes": 26409,
+      "sha256": "a51ed8262536e9a0e1086c506d7524d823bccbbd053039d8f2c8a814537d2e82"
+    },
+    {
+      "team_id": "36",
+      "team_name": "Fenerbahçe",
+      "league": "TR1",
+      "file": "assets/logos/36.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Fenerbahce.png",
+      "match": "exact",
+      "bytes": 28640,
+      "sha256": "603127920d42244c44a78dbe5082ec832ec30fcdbcd5a0088fc5f5e52867ccde"
+    },
+    {
+      "team_id": "141",
+      "team_name": "Galatasaray",
+      "league": "TR1",
+      "file": "assets/logos/141.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Galatasaray.png",
+      "match": "exact",
+      "bytes": 25546,
+      "sha256": "e6674d79bab5db91179821486d3916992b54163c526f945002cce62598f3f86d"
+    },
+    {
+      "team_id": "2832",
+      "team_name": "Gaziantep FK",
+      "league": "TR1",
+      "file": "assets/logos/2832.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Gaziantep FK.png",
+      "match": "exact",
+      "bytes": 23014,
+      "sha256": "c1edca5556370965d41df96afacd923466441cf765e70e19e19b59d1404110af"
+    },
+    {
+      "team_id": "820",
+      "team_name": "Gençlerbirliği",
+      "league": "TR1",
+      "file": "assets/logos/820.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Genclerbirligi Ankara.png",
+      "match": "reviewed_alias",
+      "bytes": 27389,
+      "sha256": "bb4ae420b8c0578c02be0256ccddfe4ffc904040c44c77bf2acec4a3c9324144"
+    },
+    {
+      "team_id": "11688",
+      "team_name": "Giresunspor",
+      "league": "TR1",
+      "file": "assets/logos/11688.png",
+      "source": "football-logos-master/history/2022-23/Türkiye - Süper Lig/Giresunspor.png",
+      "match": "exact",
+      "bytes": 19105,
+      "sha256": "abd2ecc2e6973faacb51896c0e3340f0a2460ccb6a208b615d012d1f64ed364f"
+    },
+    {
+      "team_id": "1467",
+      "team_name": "Göztepe",
+      "league": "TR1",
+      "file": "assets/logos/1467.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Göztepe.png",
+      "match": "exact",
+      "bytes": 15086,
+      "sha256": "eb419b196d77b6b20d99dc38123561e5db788c270621fcf87793faef7c046993"
+    },
+    {
+      "team_id": "7775",
+      "team_name": "Hatayspor",
+      "league": "TR1",
+      "file": "assets/logos/7775.png",
+      "source": "football-logos-master/history/2024-25/Türkiye - Süper Lig/Hatayspor.png",
+      "match": "exact",
+      "bytes": 20402,
+      "sha256": "e1cdc3b20a81ccb5f2f6effd562e79e1bbe0bd5fb328744039a50af9c4b03313"
+    },
+    {
+      "team_id": "924",
+      "team_name": "Istanbulspor",
+      "league": "TR1",
+      "file": "assets/logos/924.png",
+      "source": "football-logos-master/history/2023-24/Türkiye - Süper Lig/Istanbulspor.png",
+      "match": "exact",
+      "bytes": 19219,
+      "sha256": "a78661a3c79d66286fd097a4cb545db9f81416ddaf00febbe1958c0ebd278892"
+    },
+    {
+      "team_id": "10484",
+      "team_name": "Kasımpaşa",
+      "league": "TR1",
+      "file": "assets/logos/10484.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Kasimpasa.png",
+      "match": "exact",
+      "bytes": 24122,
+      "sha256": "baf58f56d27173fed4367b623f16e54f944d69bc07c4f442885f4cd7ba669323"
+    },
+    {
+      "team_id": "3205",
+      "team_name": "Kayserispor",
+      "league": "TR1",
+      "file": "assets/logos/3205.png",
+      "source": "football-logos-master/history/2025-26/Türkiye - Süper Lig/Kayserispor.png",
+      "match": "exact",
+      "bytes": 27628,
+      "sha256": "cce1205d7cce835ef625c12b5391550938467a64117966a1464509cf5a1328bf"
+    },
+    {
+      "team_id": "120",
+      "team_name": "Kocaelispor",
+      "league": "TR1",
+      "file": "assets/logos/120.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Kocaelispor.png",
+      "match": "exact",
+      "bytes": 17077,
+      "sha256": "02c921854ef389bfb3ee80f8c069da120fc2bf92bd6e6b6e6888a5d6e586ad5f"
+    },
+    {
+      "team_id": "2293",
+      "team_name": "Konyaspor",
+      "league": "TR1",
+      "file": "assets/logos/2293.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Konyaspor.png",
+      "match": "exact",
+      "bytes": 27929,
+      "sha256": "5c25e9b6ad4503fae576d63fbfc6f6c50a68efdcf0eb332482af60211bf7b9d4"
+    },
+    {
+      "team_id": "868",
+      "team_name": "MKE Ankaragücü",
+      "league": "TR1",
+      "file": "assets/logos/868.png",
+      "source": "football-logos-master/history/2023-24/Türkiye - Süper Lig/MKE Ankaragücü.png",
+      "match": "exact",
+      "bytes": 20379,
+      "sha256": "53882020098b6eb2792c2b3b1ee7202aeffe2832a33c8db7644eb45de6c03208"
+    },
+    {
+      "team_id": "3209",
+      "team_name": "Pendikspor",
+      "league": "TR1",
+      "file": "assets/logos/3209.png",
+      "source": "football-logos-master/history/2023-24/Türkiye - Süper Lig/Pendikspor.png",
+      "match": "exact",
+      "bytes": 24480,
+      "sha256": "4dfca3d7c4c7fe4c6e6bc8d949e631157fa5f372fed74038f92f53203397b154"
+    },
+    {
+      "team_id": "152",
+      "team_name": "Samsunspor",
+      "league": "TR1",
+      "file": "assets/logos/152.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Samsunspor.png",
+      "match": "exact",
+      "bytes": 22232,
+      "sha256": "eb83654df3ea8ed93541c2e1b26e1ba2684645e01584a548824bf6481d22d75a"
+    },
+    {
+      "team_id": "2381",
+      "team_name": "Sivasspor",
+      "league": "TR1",
+      "file": "assets/logos/2381.png",
+      "source": "football-logos-master/history/2024-25/Türkiye - Süper Lig/Sivasspor.png",
+      "match": "exact",
+      "bytes": 27155,
+      "sha256": "d3c72685cb371f4a8abd6e42d956bd1a97035658102cf8cf2d4a08cef2b2d759"
+    },
+    {
+      "team_id": "449",
+      "team_name": "Trabzonspor",
+      "league": "TR1",
+      "file": "assets/logos/449.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Trabzonspor.png",
+      "match": "exact",
+      "bytes": 14931,
+      "sha256": "abbc30c9dd70520b5fdbbb5c45cf4756bbd0cab02278aac75d28eac88612a4ee"
+    },
+    {
+      "team_id": "19789",
+      "team_name": "Yeni Malatyaspor",
+      "league": "TR1",
+      "file": "assets/logos/19789.png",
+      "source": "football-logos-master/history/2021-22/Türkiye - Süper Lig/Y. Malatyaspor.png",
+      "match": "reviewed_alias",
+      "bytes": 31909,
+      "sha256": "838496cbdea6a312260b63fdcbc8bea25c47d10c4d7e4590e31e979ba0b2d7a8"
+    },
+    {
+      "team_id": "126",
+      "team_name": "Çaykur Rizespor",
+      "league": "TR1",
+      "file": "assets/logos/126.png",
+      "source": "football-logos-master/logos/Türkiye - Süper Lig/Caykur Rizespor.png",
+      "match": "exact",
+      "bytes": 30116,
+      "sha256": "6162b371bf8220e59db078afd79d87a7e13ff5feae12959d09cad29fad116cd0"
+    },
+    {
+      "team_id": "37951",
+      "team_name": "Çorum FK",
+      "league": "TR1",
+      "file": "assets/logos/37951.jpg",
+      "source": "C:\\Users\\Win11\\Downloads\\images (1).jpg",
+      "match": "manual",
+      "bytes": 25193,
+      "sha256": "a0dd8ed9e569478b2388dd229ed1a3fa8435c767da75198069b983a42ff87c1d"
+    },
+    {
+      "team_id": "24245",
+      "team_name": "Ümraniyespor",
+      "league": "TR1",
+      "file": "assets/logos/24245.png",
+      "source": "football-logos-master/history/2022-23/Türkiye - Süper Lig/Ümraniyespor.png",
+      "match": "exact",
+      "bytes": 24378,
+      "sha256": "8d5a85c8083a9fcf1ad2ab03d214b6871e644e78ebf7db7028fff5836264a1c6"
+    },
+    {
+      "team_id": "6890",
+      "team_name": "İstanbul Başakşehir",
+      "league": "TR1",
+      "file": "assets/logos/6890.png",
+      "source": "football-logos-master/history/2022-23/Türkiye - Süper Lig/Istanbul Basaksehir FK.png",
+      "match": "core",
+      "bytes": 31590,
+      "sha256": "ebdd164b4555803ae84a0042dcb595e8ce5c2cf6d83bc1a61451fb89527a73b0"
+    }
+  ],
+  "unmatched_teams": [
+    {
+      "id": "603",
+      "name": "Cardiff City",
+      "league": "GB1"
+    },
+    {
+      "id": "1110",
+      "name": "Huddersfield Town",
+      "league": "GB1"
+    },
+    {
+      "id": "641",
+      "name": "Middlesbrough FC",
+      "league": "GB1"
+    },
+    {
+      "id": "1039",
+      "name": "Queens Park Rangers",
+      "league": "GB1"
+    },
+    {
+      "id": "1032",
+      "name": "Reading FC",
+      "league": "GB1"
+    },
+    {
+      "id": "512",
+      "name": "Stoke City",
+      "league": "GB1"
+    },
+    {
+      "id": "2288",
+      "name": "Swansea City",
+      "league": "GB1"
+    },
+    {
+      "id": "984",
+      "name": "West Bromwich Albion",
+      "league": "GB1"
+    },
+    {
+      "id": "1071",
+      "name": "Wigan Athletic",
+      "league": "GB1"
+    },
+    {
+      "id": "993",
+      "name": "Córdoba CF",
+      "league": "ES1"
+    },
+    {
+      "id": "142",
+      "name": "Real Zaragoza",
+      "league": "ES1"
+    },
+    {
+      "id": "1533",
+      "name": "SD Eibar",
+      "league": "ES1"
+    },
+    {
+      "id": "5358",
+      "name": "SD Huesca",
+      "league": "ES1"
+    },
+    {
+      "id": "2448",
+      "name": "Sporting Gijón",
+      "league": "ES1"
+    },
+    {
+      "id": "4102",
+      "name": "AC Carpi",
+      "league": "IT1"
+    },
+    {
+      "id": "4171",
+      "name": "Benevento Calcio",
+      "league": "IT1"
+    },
+    {
+      "id": "19",
+      "name": "Brescia Calcio",
+      "league": "IT1"
+    },
+    {
+      "id": "1627",
+      "name": "Catania FC",
+      "league": "IT1"
+    },
+    {
+      "id": "1429",
+      "name": "Cesena FC",
+      "league": "IT1"
+    },
+    {
+      "id": "862",
+      "name": "Chievo Verona",
+      "league": "IT1"
+    },
+    {
+      "id": "2921",
+      "name": "Delfino Pescara 1936",
+      "league": "IT1"
+    },
+    {
+      "id": "4083",
+      "name": "FC Crotone",
+      "league": "IT1"
+    },
+    {
+      "id": "458",
+      "name": "Palermo FC",
+      "league": "IT1"
+    },
+    {
+      "id": "1387",
+      "name": "Siena FC",
+      "league": "IT1"
+    },
+    {
+      "id": "2722",
+      "name": "SPAL",
+      "league": "IT1"
+    },
+    {
+      "id": "1210",
+      "name": "US Livorno 1915",
+      "league": "IT1"
+    },
+    {
+      "id": "4",
+      "name": "1.FC Nuremberg",
+      "league": "L1"
+    },
+    {
+      "id": "23",
+      "name": "Eintracht Braunschweig",
+      "league": "L1"
+    },
+    {
+      "id": "4795",
+      "name": "FC Ingolstadt 04",
+      "league": "L1"
+    },
+    {
+      "id": "38",
+      "name": "Fortuna Düsseldorf",
+      "league": "L1"
+    },
+    {
+      "id": "42",
+      "name": "Hannover 96",
+      "league": "L1"
+    },
+    {
+      "id": "1416",
+      "name": "Amiens SC",
+      "league": "FR1"
+    },
+    {
+      "id": "1159",
+      "name": "AS Nancy-Lorraine",
+      "league": "FR1"
+    },
+    {
+      "id": "2969",
+      "name": "Dijon FCO",
+      "league": "FR1"
+    },
+    {
+      "id": "855",
+      "name": "EA Guingamp",
+      "league": "FR1"
+    },
+    {
+      "id": "750",
+      "name": "FC Sochaux-Montbéliard",
+      "league": "FR1"
+    },
+    {
+      "id": "3558",
+      "name": "GFC Ajaccio",
+      "league": "FR1"
+    },
+    {
+      "id": "1160",
+      "name": "Nîmes Olympique",
+      "league": "FR1"
+    },
+    {
+      "id": "595",
+      "name": "SC Bastia",
+      "league": "FR1"
+    },
+    {
+      "id": "1162",
+      "name": "SM Caen",
+      "league": "FR1"
+    },
+    {
+      "id": "14171",
+      "name": "Thonon Évian Grand Genève FC",
+      "league": "FR1"
+    },
+    {
+      "id": "1423",
+      "name": "Valenciennes FC",
+      "league": "FR1"
+    },
+    {
+      "id": "6",
+      "name": "Adanaspor",
+      "league": "TR1"
+    },
+    {
+      "id": "19771",
+      "name": "Akhisarspor",
+      "league": "TR1"
+    },
+    {
+      "id": "2944",
+      "name": "Ankaraspor",
+      "league": "TR1"
+    },
+    {
+      "id": "20698",
+      "name": "Balikesirspor",
+      "league": "TR1"
+    },
+    {
+      "id": "20",
+      "name": "Bursaspor",
+      "league": "TR1"
+    },
+    {
+      "id": "833",
+      "name": "Denizlispor",
+      "league": "TR1"
+    },
+    {
+      "id": "2292",
+      "name": "Elazigspor",
+      "league": "TR1"
+    },
+    {
+      "id": "825",
+      "name": "Eskisehirspor",
+      "league": "TR1"
+    },
+    {
+      "id": "524",
+      "name": "Gaziantepspor",
+      "league": "TR1"
+    },
+    {
+      "id": "1506",
+      "name": "Kardemir Karabükspor",
+      "league": "TR1"
+    },
+    {
+      "id": "6894",
+      "name": "Kayseri Erciyesspor",
+      "league": "TR1"
+    },
+    {
+      "id": "3216",
+      "name": "Mersin Talimyurdu SK",
+      "league": "TR1"
+    },
+    {
+      "id": "2323",
+      "name": "Orduspor",
+      "league": "TR1"
+    }
+  ]
+}

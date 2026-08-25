@@ -1,0 +1,104 @@
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+
+import pytest
+
+playwright = pytest.importorskip("playwright.sync_api")
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def available_port() -> int:
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        return int(probe.getsockname()[1])
+
+
+@pytest.fixture(scope="module")
+def live_server():
+    port = available_port()
+    environment = os.environ.copy()
+    environment["HATTRIKO_PUBLIC_URL"] = f"http://127.0.0.1:{port}"
+    process = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "server:app", "--host", "127.0.0.1", "--port", str(port)],
+        cwd=ROOT,
+        env=environment,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        try:
+            with urlopen(f"http://127.0.0.1:{port}/api/health", timeout=1) as response:
+                if response.status == 200:
+                    break
+        except OSError:
+            time.sleep(0.1)
+    else:
+        process.terminate()
+        raise RuntimeError("UI test sunucusu başlatılamadı.")
+    yield f"http://127.0.0.1:{port}"
+    process.terminate()
+    try:
+        process.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        process.kill()
+
+
+def browser_executable() -> str | None:
+    configured = os.getenv("HATTRIKO_TEST_BROWSER")
+    candidates = [
+        configured,
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    ]
+    return next((item for item in candidates if item and Path(item).exists()), None)
+
+
+def test_mobile_board_fits_and_bot_flow_works(live_server) -> None:
+    with playwright.sync_playwright() as runtime:
+        launch_options = {"headless": True}
+        executable = browser_executable()
+        if executable:
+            launch_options["executable_path"] = executable
+        browser = runtime.chromium.launch(**launch_options)
+        page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        page_errors: list[str] = []
+        page.on("pageerror", lambda error: page_errors.append(str(error)))
+        response = page.goto(live_server, wait_until="domcontentloaded")
+        assert response and response.status == 200
+        page.wait_for_selector(".square")
+        metrics = page.eval_on_selector(
+            ".board-scroll",
+            "element => ({clientWidth: element.clientWidth, scrollWidth: element.scrollWidth})",
+        )
+        assert metrics["scrollWidth"] == metrics["clientWidth"]
+        if page.locator("#acceptCookieBtn").is_visible():
+            page.click("#acceptCookieBtn")
+        page.click('[data-play-mode="bot"]')
+        assert page.locator("#durationDialog").evaluate("element => element.open")
+        page.click('[data-duration="0"]')
+        page.click('[data-difficulty="hard"]')
+        page.click("#startModeBtn")
+        assert "Zor" in page.locator("#sessionSummary").inner_text()
+        page.locator(".square:not(:disabled)").first.click()
+        assert page.locator("#dialog").evaluate("element => element.open")
+        page.click("#closeBtn")
+        page.click("#leaderboardBtn")
+        assert page.locator("#leaderboardDialog").evaluate("element => element.open")
+        assert page.locator("#leaderboardBody tr").count() >= 1
+        page.click("#leaderboardCloseBtn")
+        page.evaluate("document.querySelector('#resultDialog').showModal()")
+        assert page.locator("#resultMenuBtn").inner_text().strip().endswith("Ana Menüye Dön")
+        page.click("#resultMenuBtn")
+        assert not page.locator("#resultDialog").evaluate("element => element.open")
+        assert "Aynı Ekranda" in page.locator("#sessionSummary").inner_text()
+        assert not page_errors
+        browser.close()

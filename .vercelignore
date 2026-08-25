@@ -1,0 +1,25 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.git/
+.github/
+.vscode/
+.DS_Store
+*.zip
+*.tar.gz
+node_modules/
+
+# Yerel veri üretim kaynakları ve test çıktıları; web uygulaması bunları kullanmaz.
+.transfermarkt_source/
+players.sqlite
+historical_player_clubs.json
+*.sqlite-wal
+*.sqlite-shm
+.pytest_cache/
+.coverage
+
+# Yerel sırlar Vercel proje ortam değişkenlerinden sağlanmalıdır.
+.env
+.env.*
