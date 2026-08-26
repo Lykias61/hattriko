@@ -1786,4 +1786,24 @@ def og_image() -> FileResponse:
     )
 
 
+# SEO crawler files are served explicitly so they remain available at the
+# domain root in both the local FastAPI server and Vercel's Python runtime.
+@app.get("/robots.txt")
+def robots() -> FileResponse:
+    return FileResponse(
+        ROOT / "robots.txt",
+        media_type="text/plain",
+        headers={"Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"},
+    )
+
+
+@app.get("/sitemap.xml")
+def sitemap() -> FileResponse:
+    return FileResponse(
+        ROOT / "sitemap.xml",
+        media_type="application/xml",
+        headers={"Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"},
+    )
+
+
 app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
