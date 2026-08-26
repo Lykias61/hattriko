@@ -958,6 +958,14 @@
 
     .feature-dialog { width: min(500px, calc(100% - 26px)); overflow: hidden; }
     .feature-dialog.wide { width: min(590px, calc(100% - 26px)); }
+    #authDialog {
+      max-height: calc(100vh - 26px);
+      max-height: calc(100dvh - 26px);
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
     .feature-modal { padding: 24px; }
     .legal-modal h2 { margin: 5px 0 0; font: 800 1.7rem/1 "Barlow Condensed", sans-serif; text-transform: uppercase; }
     .feature-copy { margin: 8px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.5; }
@@ -1173,6 +1181,13 @@
       .mode-option { flex: 1; }
     }
     @media (max-width: 620px) {
+      #authDialog {
+        width: calc(100% - 16px);
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+        scrollbar-gutter: stable;
+      }
+      #authDialog .feature-modal { padding: 18px; }
       .app { width: calc(100% - 20px); padding-top: 18px; }
       .topbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
       .brand { min-width: 0; gap: 10px; }

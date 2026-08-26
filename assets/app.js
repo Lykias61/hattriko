@@ -209,6 +209,7 @@
     }
     let currentUserProfile = null;
     let recoveredEloUserId = null;
+    let authReadyPromise = Promise.resolve();
     const COOKIE_CONSENT_KEY = "hattriko_cookie_consent_v1";
 
     const requestedMode = new URLSearchParams(window.location.search).get("mode");
@@ -1627,6 +1628,25 @@
       return restoreAuth().catch(error => toast(error.message, "bad", 5200));
     }
 
+    async function ensureCurrentAuthProfile() {
+      if (!supabase) return false;
+      await authReadyPromise;
+      if (state.auth.session?.user && state.auth.user?.id === state.auth.session.user.id) return true;
+
+      if (!state.auth.session?.user) {
+        const {data, error} = await supabase.auth.getSession();
+        if (error) throw new Error(authErrorMessage(error, t("errors.sessionInfo")));
+        state.auth.session = data.session;
+      }
+
+      const sessionUser = state.auth.session?.user;
+      if (!sessionUser) return false;
+      if (!state.auth.user || state.auth.user.id !== sessionUser.id) {
+        await fetchUserProfile(sessionUser.id);
+      }
+      return Boolean(state.auth.user);
+    }
+
     async function submitLogin(event) {
       event.preventDefault();
       setFormStatus(ui.loginStatus);
@@ -2772,8 +2792,15 @@
       } else if (message.type === "auth_required") {
         state.session.queueActive = false;
         if (ui.queueDialog.open) ui.queueDialog.close();
-        state.auth.pendingIntent = "ranked";
-        openAuth("login");
+        renderSessionState();
+        if (state.auth.session?.user) {
+          // The browser still owns a Supabase session. Do not misroute a
+          // signed-in player to the login form if a stale socket was rejected.
+          toast(message.message || t("errors.realtimeConnect"), "bad", 5200);
+        } else {
+          state.auth.pendingIntent = "ranked";
+          openAuth("login");
+        }
       } else if (["error", "server_error", "server_config_error"].includes(message.type)) {
         if (state.session.playMode === "ranked" && state.session.queueActive) {
           state.session.queueActive = false;
@@ -2798,7 +2825,16 @@
       }
       clearNewMatchApproval();
       clearNewMatchCooldown();
-      if (!state.auth.user) {
+      let signedIn = false;
+      try {
+        signedIn = await ensureCurrentAuthProfile();
+      } catch (error) {
+        toast(error.message, "bad", 5200);
+      }
+      if (!signedIn) {
+        // A known Supabase session means profile loading failed or is still
+        // recovering; showing the login screen in that case is incorrect.
+        if (state.auth.session?.user) return;
         state.auth.pendingIntent = "ranked";
         ui.authLead.textContent = t("rankedFlow.authLead");
         return openAuth("login");
@@ -2823,6 +2859,10 @@
       ui.queueText.textContent = t("rankedFlow.queue", {mode: modeLabels[state.mode], elo: state.auth.user.elo_rating});
       if (!ui.queueDialog.open) ui.queueDialog.showModal();
       try {
+        // A socket may have been opened as a guest before the persisted
+        // Supabase session finished loading. Recreate it with the current
+        // access token before sending the ranked queue request.
+        reconnectSocket();
         await ensureSocket();
         if (state.session.queueActive) sendSocket({type: "queue_ranked", league_mode: state.mode});
       } catch (error) {
@@ -3022,5 +3062,5 @@
     window.setInterval(refreshOnlineStats, ONLINE_STATS_POLL_MS);
     renderAccount();
     renderSessionState();
-    initializeSupabaseAuth();
+    authReadyPromise = initializeSupabaseAuth();
     loadDefaultData().then(handleRoomInvite);

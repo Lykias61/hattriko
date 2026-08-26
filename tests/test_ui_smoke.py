@@ -83,6 +83,23 @@ def test_mobile_board_fits_and_bot_flow_works(live_server) -> None:
         assert metrics["scrollWidth"] == metrics["clientWidth"]
         if page.locator("#acceptCookieBtn").is_visible():
             page.click("#acceptCookieBtn")
+
+        page.click("#accountBtn")
+        assert page.locator("#authDialog").evaluate("element => element.open")
+        page.set_viewport_size({"width": 390, "height": 360})
+        auth_dialog_metrics = page.eval_on_selector(
+            "#authDialog",
+            "element => ({height: element.getBoundingClientRect().height, viewportHeight: innerHeight})",
+        )
+        assert auth_dialog_metrics["height"] <= auth_dialog_metrics["viewportHeight"]
+        page.locator("#authDialog").evaluate("element => { element.scrollTop = element.scrollHeight; }")
+        login_button_box = page.locator("#loginForm button[type='submit']").bounding_box()
+        assert login_button_box
+        assert login_button_box["y"] >= 0
+        assert login_button_box["y"] + login_button_box["height"] <= auth_dialog_metrics["viewportHeight"]
+        page.click("#authCloseBtn")
+        page.set_viewport_size({"width": 390, "height": 844})
+
         assert page.locator("#languageToggle .language-flag").get_attribute("src").endswith("/tr.png")
         page.click("#languageToggle")
         page.click('[data-language="en"]')
