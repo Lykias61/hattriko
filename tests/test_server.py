@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unittest
 from unittest.mock import patch
+import json
 import os
 from pathlib import Path
 import sqlite3
@@ -39,6 +40,25 @@ class EloTests(unittest.TestCase):
     def test_rating_effect_is_capped(self) -> None:
         self.assertEqual(server.ranked_elo_changes(3000, 100, 20, 20), (18, -18))
         self.assertEqual(server.ranked_elo_changes(100, 3000, 20, 20), (22, -22))
+
+
+class PlayerDisplayNameTests(unittest.TestCase):
+    def test_duplicate_names_use_only_position_codes(self) -> None:
+        with (Path(__file__).resolve().parents[1] / "players.json").open(encoding="utf-8") as handle:
+            players = json.load(handle)
+        allowed = {"KL", "STP", "SLB", "SĞB", "DOS", "OS", "OOS", "SLK", "SĞK", "SNT", "SF"}
+        groups: dict[str, list[dict]] = {}
+        for player in players:
+            groups.setdefault(str(player.get("base_name") or player.get("name")), []).append(player)
+        duplicate_rows = [player for rows in groups.values() if len(rows) > 1 for player in rows]
+        self.assertGreater(len(duplicate_rows), 0)
+        for player in duplicate_rows:
+            base_name = str(player.get("base_name"))
+            self.assertTrue(player["name"].startswith(f"{base_name} ("))
+            self.assertIn(player["position_code"], allowed)
+            self.assertEqual(player["name"], f"{base_name} ({player['position_code']})")
+        guilherme = {player["name"] for player in players if player.get("base_name") == "Guilherme"}
+        self.assertEqual(guilherme, {"Guilherme (DOS)", "Guilherme (OOS)", "Guilherme (SLB)", "Guilherme (OS)"})
 
 
 class MatchmakingTests(unittest.TestCase):

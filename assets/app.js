@@ -450,16 +450,66 @@
       raw.forEach((item, index) => {
         if (!item || typeof item !== "object") return;
         const id = clean(item.id) || `local-${index}`;
-        const name = clean(item.name);
+        const name = clean(item.base_name || item.display_name || item.name || item.short_name).replace(/\s+\((?:KL|STP|SLB|SĞB|DOS|OS|OOS|SLK|SĞK|SNT|SF)\)$/u, "");
         const teams = [...new Set((Array.isArray(item.teams) ? item.teams : []).map(clean).filter(Boolean))];
         if (!name || !teams.length) return;
         const existing = byId.get(id);
-        if (existing) existing.teams = [...new Set([...existing.teams, ...teams])];
-        else byId.set(id, {id, name, teams, nat: clean(item.nat)});
+        const position = clean(item.position || item.sub_position);
+        const positionCode = clean(item.position_code || item.positionCode);
+        if (existing) {
+          existing.teams = [...new Set([...existing.teams, ...teams])];
+          if (!existing.position && position) existing.position = position;
+          if (!existing.positionCode && positionCode) existing.positionCode = positionCode;
+        } else {
+          byId.set(id, {id, baseName: name, name, teams, nat: clean(item.nat), position, positionCode});
+        }
       });
       const result = [...byId.values()];
       if (result.length < 2) throw new Error(t("errors.noPlayers"));
+      const nameCounts = new Map();
+      result.forEach(player => {
+        const key = normalized(player.baseName);
+        nameCounts.set(key, (nameCounts.get(key) || 0) + 1);
+      });
+      const usedCodes = new Map();
+      result.forEach(player => {
+        player.searchName = normalized(player.baseName);
+        if (nameCounts.get(player.searchName) > 1) {
+          const used = usedCodes.get(player.searchName) || new Set();
+          player.positionCode = uniquePositionCode(positionAbbreviation(player), used);
+          used.add(player.positionCode);
+          usedCodes.set(player.searchName, used);
+          player.name = `${player.baseName} (${player.positionCode})`;
+        }
+      });
       return result;
+    }
+
+    const STANDARD_POSITION_CODES = new Set(["KL", "STP", "SLB", "SĞB", "DOS", "OS", "OOS", "SLK", "SĞK", "SNT", "SF"]);
+    const POSITION_CODES = {
+      "goalkeeper": "KL", "centre-back": "STP", "center-back": "STP", "left-back": "SLB", "right-back": "SĞB",
+      "defensive midfield": "DOS", "central midfield": "OS", "attacking midfield": "OOS", "left midfield": "SLK", "right midfield": "SĞK",
+      "left winger": "SLK", "right winger": "SĞK", "centre-forward": "SNT", "center-forward": "SNT",
+      "second striker": "SF", "striker": "SNT", "forward": "SNT",
+      "goalkeeper position": "KL", "defender": "STP", "midfield": "OS", "attack": "SNT"
+    };
+    const POSITION_GROUP_OPTIONS = {
+      KL: ["KL"],
+      STP: ["STP", "SLB", "SĞB"], SLB: ["SLB", "STP", "SĞB"], SĞB: ["SĞB", "STP", "SLB"],
+      DOS: ["DOS", "OS", "OOS", "SLK", "SĞK"], OS: ["OS", "OOS", "DOS", "SLK", "SĞK"],
+      OOS: ["OOS", "OS", "DOS", "SLK", "SĞK"], SLK: ["SLK", "SĞK", "OS", "OOS", "DOS"], SĞK: ["SĞK", "SLK", "OS", "OOS", "DOS"],
+      SNT: ["SNT", "SF"], SF: ["SF", "SNT"]
+    };
+
+    function positionAbbreviation(player) {
+      const explicit = clean(player?.positionCode || player?.position_code).toLocaleUpperCase("tr-TR");
+      if (STANDARD_POSITION_CODES.has(explicit)) return explicit;
+      const subPosition = normalized(player?.sub_position || player?.position || "");
+      return POSITION_CODES[subPosition] || "OS";
+    }
+
+    function uniquePositionCode(code, used) {
+      return (POSITION_GROUP_OPTIONS[code] || [code]).find(candidate => !used.has(candidate)) || code;
     }
 
     function validateTeams(raw) {
@@ -483,7 +533,7 @@
 
     function indexData(players, teamCatalog = []) {
       state.players = players
-        .map(player => ({...player, searchName: normalized(player.name)}))
+        .map(player => ({...player, searchName: normalized(player.baseName || player.name)}))
         .sort((a, b) => a.name.localeCompare(b.name, "tr"));
       state.teamCatalog = teamCatalog;
       state.teamLogos = new Map(teamCatalog.filter(team => team.logo).map(team => [team.name, team.logo]));
@@ -772,8 +822,10 @@
     function findAnswer(value, answers) {
       const needle = normalized(value);
       if (!needle) return null;
-      const exact = answers.find(player => player.searchName === needle);
-      if (exact) return exact;
+      const exact = answers.filter(player => player.searchName === needle);
+      if (exact.length === 1) return exact[0];
+      const displayExact = answers.find(player => normalized(player.name) === needle);
+      if (displayExact) return displayExact;
       const surnameMatches = answers.filter(player => player.searchName.split(" ").at(-1) === needle);
       return surnameMatches.length === 1 ? surnameMatches[0] : null;
     }

@@ -23,7 +23,7 @@ import sqlite3
 import sys
 import unicodedata
 import zipfile
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Sequence
@@ -145,6 +145,34 @@ PLAYER_COLUMNS = (
     "highest_market_value_in_eur",
 )
 
+POSITION_ABBREVIATIONS = {
+    "goalkeeper": "KL",
+    "centre-back": "STP",
+    "center-back": "STP",
+    "left-back": "SLB",
+    "right-back": "SĞB",
+    "defensive midfield": "DOS",
+    "central midfield": "OS",
+    "attacking midfield": "OOS",
+    "left midfield": "SLK",
+    "right midfield": "SĞK",
+    "left winger": "SLK",
+    "right winger": "SĞK",
+    "centre-forward": "SNT",
+    "center-forward": "SNT",
+    "second striker": "SF",
+    "striker": "SNT",
+    "forward": "SNT",
+}
+POSITION_FALLBACKS = {"goalkeeper": "KL", "defender": "STP", "midfield": "OS", "attack": "SNT"}
+POSITION_GROUP_OPTIONS = {
+    "KL": ("KL",),
+    "STP": ("STP", "SLB", "SĞB"), "SLB": ("SLB", "STP", "SĞB"), "SĞB": ("SĞB", "STP", "SLB"),
+    "DOS": ("DOS", "OS", "OOS", "SLK", "SĞK"), "OS": ("OS", "OOS", "DOS", "SLK", "SĞK"),
+    "OOS": ("OOS", "OS", "DOS", "SLK", "SĞK"), "SLK": ("SLK", "SĞK", "OS", "OOS", "DOS"), "SĞK": ("SĞK", "SLK", "OS", "OOS", "DOS"),
+    "SNT": ("SNT", "SF"), "SF": ("SF", "SNT"),
+}
+
 
 def clean_text(value: Any) -> str:
     if value is None:
@@ -157,6 +185,18 @@ def search_key(value: Any) -> str:
     text = unicodedata.normalize("NFKD", text)
     text = "".join(char for char in text if not unicodedata.combining(char))
     return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+
+def position_abbreviation(sub_position: Any, position: Any = None) -> str:
+    """Map source positions to the compact Turkish labels used in the UI."""
+    sub_key = clean_text(sub_position).casefold()
+    position_key = clean_text(position).casefold()
+    return POSITION_ABBREVIATIONS.get(sub_key) or POSITION_FALLBACKS.get(position_key) or "OS"
+
+
+def unique_position_code(code: str, used: set[str]) -> str:
+    """Keep duplicate labels unique while using only an allowed position code."""
+    return next((candidate for candidate in POSITION_GROUP_OPTIONS.get(code, (code,)) if candidate not in used), code)
 
 
 def as_int(value: Any) -> int | None:
@@ -459,7 +499,7 @@ def write_database(
     output: Path,
     archive_meta: dict[str, str],
     history_path: Path | None,
-) -> tuple[dict[int, tuple[str, str]], dict[int, dict[str, Any]], list[tuple[Any, ...]]]:
+) -> tuple[dict[int, tuple[str, str, str]], dict[int, dict[str, Any]], list[tuple[Any, ...]]]:
     temp = output.with_suffix(output.suffix + ".tmp")
     temp.unlink(missing_ok=True)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -584,7 +624,7 @@ def write_database(
     if history_meta:
         db.executemany("INSERT INTO meta(key, value) VALUES (?, ?)", history_meta.items())
 
-    player_names: dict[int, tuple[str, str]] = {}
+    player_names: dict[int, tuple[str, str, str]] = {}
     player_count = source.execute("SELECT COUNT(*) FROM players").fetchone()[0]
     select_players = ", ".join(PLAYER_COLUMNS)
     player_cursor = source.execute(f"SELECT {select_players} FROM players ORDER BY player_id")
@@ -597,7 +637,8 @@ def write_database(
                 player_id = int(values[0])
                 name = clean_text(values[3])
                 nationality = clean_text(values[9])
-                player_names[player_id] = (name, nationality)
+                position = clean_text(values[11]) or clean_text(values[12])
+                player_names[player_id] = (name, nationality, position)
                 values[5] = as_int(values[5])
                 prepared.append((*values[:4], search_key(name), *values[4:]))
             db.executemany(insert_player, prepared)
@@ -622,7 +663,7 @@ def write_database(
         values[3] = historical_name
         prepared = (*values[:4], search_key(historical_name), *values[4:])
         historical_only_rows.append(prepared)
-        player_names[player_id] = (historical_name, "")
+        player_names[player_id] = (historical_name, "", "")
     if historical_only_rows:
         db.executemany(insert_player, historical_only_rows)
 
@@ -698,7 +739,7 @@ def write_json_atomic(path: Path, payload: Any) -> None:
 
 
 def write_web_exports(
-    player_names: dict[int, tuple[str, str]],
+    player_names: dict[int, tuple[str, str, str]],
     clubs: dict[int, dict[str, Any]],
     associations: Sequence[tuple[Any, ...]],
     players_output: Path,
@@ -711,13 +752,30 @@ def write_web_exports(
 
     players = []
     for player_id, history in by_player.items():
-        name, nationality = player_names[player_id]
+        name, nationality, position = player_names[player_id]
         if not name:
             continue
         ordered = sorted(history, key=lambda item: (item[0] is None, item[0] or "9999", clubs[item[2]]["name"]))
         team_names = list(dict.fromkeys(clubs[club_id]["name"] for _, _, club_id in ordered))
-        players.append({"id": f"TM{player_id}", "name": name, "teams": team_names, "nat": nationality})
-    players.sort(key=lambda player: (search_key(player["name"]), player["id"]))
+        players.append({
+            "id": f"TM{player_id}",
+            "name": name,
+            "base_name": name,
+            "position": position,
+            "position_code": position_abbreviation(position, position),
+            "teams": team_names,
+            "nat": nationality,
+        })
+
+    name_counts = Counter(search_key(player["base_name"]) for player in players)
+    used_codes: dict[str, set[str]] = defaultdict(set)
+    for player in players:
+        name_key = search_key(player["base_name"])
+        if name_counts[name_key] > 1:
+            player["position_code"] = unique_position_code(player["position_code"], used_codes[name_key])
+            used_codes[name_key].add(player["position_code"])
+            player["name"] = f'{player["base_name"]} ({player["position_code"]})'
+    players.sort(key=lambda player: (search_key(player["base_name"]), player["id"]))
 
     league_order = {competition_id: index for index, competition_id in enumerate(TARGET_COMPETITIONS)}
     teams = sorted(
