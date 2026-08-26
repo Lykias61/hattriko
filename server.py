@@ -86,6 +86,7 @@ SUPABASE_TIMEOUT_SECONDS = 8
 MATCHMAKING_CLOSE_ELO = 100
 MATCHMAKING_RANDOM_AFTER_SECONDS = 10
 RANKED_RECONNECT_GRACE_SECONDS = 15
+NEW_MATCH_APPROVAL_SECONDS = 30
 ELO_MAX_RATING_EFFECT = 0.10
 ELO_FULL_EFFECT_GAP = 400
 
@@ -634,6 +635,28 @@ def health() -> dict[str, Any]:
     }
 
 
+@app.get("/api/online-stats")
+async def online_stats() -> dict[str, Any]:
+    """Return the current in-process presence and matchmaking snapshot.
+
+    The browser treats this endpoint as an optional enhancement, so static
+    deployments can still render the counter with its local fallback value.
+    """
+    connected_players = sum(1 for client in clients.values() if client.connected)
+    active_match_count = sum(1 for match in active_matches.values() if not match.get("settled"))
+    waiting_players = sum(
+        1
+        for client_id in ranked_queue
+        if (client := clients.get(client_id)) is not None and client.connected
+    )
+    return {
+        "online": connected_players,
+        "active_matches": active_match_count,
+        "waiting": waiting_players,
+        "updated_at": int(time.time()),
+    }
+
+
 async def issue_verification(row: sqlite3.Row) -> tuple[str, bool]:
     code = f"{secrets.randbelow(900_000) + 100_000:06d}"
     email = normalize_email(row["email"])
@@ -987,6 +1010,11 @@ async def leave_room(client: SocketClient, notify: bool = True) -> None:
         return
     room = rooms[code]
     room["members"] = [item for item in room["members"] if item != client.id]
+    pending_request = room.get("new_match_request")
+    if pending_request and client.id in {pending_request.get("requester"), pending_request.get("recipient")}:
+        room.pop("new_match_request", None)
+        for member in room["members"]:
+            await send(member, {"type": "private_new_match_expired", "request_id": pending_request.get("id", "")})
     if notify:
         for member in room["members"]:
             await send(member, {"type": "room_peer_left", "message": "Diğer oyuncu odadan ayrıldı."})
@@ -1030,6 +1058,62 @@ async def join_room(client: SocketClient, code: str) -> None:
     for member in room["members"]:
         opponent = next((clients[item].username for item in room["members"] if item != member and item in clients), None)
         await send(member, {"type": "room_ready", "code": code, "duration": room["duration"], "players": names, "opponent": opponent})
+
+
+def new_match_request_id(value: Any) -> str:
+    """Return a bounded request id so a client cannot create unbounded state."""
+    request_id = str(value or "").strip()
+    if not re.fullmatch(r"[A-Za-z0-9_-]{8,128}", request_id):
+        raise ValueError("Yeni maç istek kimliği geçersiz.")
+    return request_id
+
+
+async def expire_private_new_match_request(code: str, request_id: str) -> None:
+    await asyncio.sleep(NEW_MATCH_APPROVAL_SECONDS)
+    async with socket_lock:
+        room = rooms.get(code)
+        request = room.get("new_match_request") if room else None
+        if not room or not request or request.get("id") != request_id:
+            return
+        room.pop("new_match_request", None)
+        payload = {"type": "private_new_match_expired", "request_id": request_id}
+        for member in list(room["members"]):
+            await send(member, payload)
+
+
+async def request_private_new_match(client: SocketClient, raw_request_id: Any) -> None:
+    code = client.room
+    room = rooms.get(code or "")
+    if not room or client.id not in room["members"]:
+        await send(client.id, {"type": "error", "code": "NEW_MATCH_UNAVAILABLE", "message": "Aktif arkadaş maçı bulunamadı."})
+        return
+    if room.get("new_match_request"):
+        await send(client.id, {"type": "error", "code": "NEW_MATCH_REQUEST_PENDING", "message": "Bu maç için zaten bekleyen bir yeni maç isteği var."})
+        return
+    opponent_id = next((member for member in room["members"] if member != client.id and member in clients and clients[member].connected), None)
+    if not opponent_id:
+        await send(client.id, {"type": "error", "code": "NEW_MATCH_UNAVAILABLE", "message": "Rakip çevrimiçi değil."})
+        return
+    request_id = new_match_request_id(raw_request_id)
+    expires_at = int((time.time() + NEW_MATCH_APPROVAL_SECONDS) * 1000)
+    room["new_match_request"] = {"id": request_id, "requester": client.id, "recipient": opponent_id, "expires_at": expires_at}
+    await send(client.id, {"type": "private_new_match_request_sent", "request_id": request_id, "expires_at": expires_at})
+    await send(opponent_id, {"type": "private_new_match_request", "request_id": request_id, "requester": client.username, "expires_at": expires_at})
+    asyncio.create_task(expire_private_new_match_request(code, request_id))
+
+
+async def respond_private_new_match(client: SocketClient, raw_request_id: Any, accepted: bool) -> None:
+    code = client.room
+    room = rooms.get(code or "")
+    request_id = new_match_request_id(raw_request_id)
+    request = room.get("new_match_request") if room else None
+    if not room or not request or request.get("id") != request_id or request.get("recipient") != client.id:
+        await send(client.id, {"type": "error", "code": "NEW_MATCH_REQUEST_EXPIRED", "message": "Yeni maç isteğinin süresi doldu."})
+        return
+    room.pop("new_match_request", None)
+    payload_type = "private_new_match_started" if accepted else "private_new_match_rejected"
+    for member in list(room["members"]):
+        await send(member, {"type": payload_type, "request_id": request_id})
 
 
 def choose_ranked_opponent(client: SocketClient, now: float | None = None) -> str | None:
@@ -1376,6 +1460,86 @@ async def ranked_answer(client: SocketClient, message: dict[str, Any]) -> None:
         await process_ranked_answer(client.id, message)
 
 
+def ranked_new_match_payload(match_id: str, match: dict[str, Any], request_id: str) -> dict[str, Any]:
+    return {
+        "type": "ranked_new_match_started",
+        "request_id": request_id,
+        "match_id": match_id,
+        "deadline": match["turn_deadline"],
+        "board": {
+            **match["board"],
+            "cells": match["cells"],
+            "current": match["current"],
+        },
+    }
+
+
+async def expire_ranked_new_match_request(match_id: str, request_id: str) -> None:
+    await asyncio.sleep(NEW_MATCH_APPROVAL_SECONDS)
+    async with socket_lock:
+        match = active_matches.get(match_id)
+        request = match.get("new_match_request") if match else None
+        if not match or not request or request.get("id") != request_id:
+            return
+        match.pop("new_match_request", None)
+        for socket_id in match["players"]:
+            await send(socket_id, {"type": "ranked_new_match_expired", "request_id": request_id, "match_id": match_id})
+
+
+async def request_ranked_new_match(client: SocketClient, message: dict[str, Any]) -> None:
+    match_id = str(message.get("match_id") or "")
+    match = active_matches.get(match_id)
+    if not match or match.get("settled") or client.match_id != match_id or client.id not in match["players"]:
+        await send(client.id, {"type": "error", "code": "NEW_MATCH_UNAVAILABLE", "message": "Aktif ranked maç bulunamadı."})
+        return
+    if match.get("new_match_request"):
+        await send(client.id, {"type": "error", "code": "NEW_MATCH_REQUEST_PENDING", "message": "Bu maç için zaten bekleyen bir yeni maç isteği var."})
+        return
+    opponent_id = next((socket_id for socket_id in match["players"] if socket_id != client.id and socket_id in clients and clients[socket_id].connected), None)
+    if not opponent_id:
+        await send(client.id, {"type": "error", "code": "NEW_MATCH_UNAVAILABLE", "message": "Rakip çevrimiçi değil."})
+        return
+    request_id = new_match_request_id(message.get("request_id"))
+    expires_at = int((time.time() + NEW_MATCH_APPROVAL_SECONDS) * 1000)
+    match["new_match_request"] = {"id": request_id, "requester": client.id, "recipient": opponent_id, "expires_at": expires_at}
+    await send(client.id, {"type": "ranked_new_match_request_sent", "request_id": request_id, "match_id": match_id, "expires_at": expires_at})
+    await send(opponent_id, {"type": "ranked_new_match_request", "request_id": request_id, "match_id": match_id, "requester": client.username, "expires_at": expires_at})
+    asyncio.create_task(expire_ranked_new_match_request(match_id, request_id))
+
+
+async def respond_ranked_new_match(client: SocketClient, message: dict[str, Any]) -> None:
+    match_id = str(message.get("match_id") or "")
+    match = active_matches.get(match_id)
+    request_id = new_match_request_id(message.get("request_id"))
+    request = match.get("new_match_request") if match else None
+    if (
+        not match
+        or match.get("settled")
+        or client.match_id != match_id
+        or not request
+        or request.get("id") != request_id
+        or request.get("recipient") != client.id
+    ):
+        await send(client.id, {"type": "error", "code": "NEW_MATCH_REQUEST_EXPIRED", "message": "Yeni maç isteğinin süresi doldu."})
+        return
+    match.pop("new_match_request", None)
+    if not bool(message.get("accepted")):
+        for socket_id in match["players"]:
+            await send(socket_id, {"type": "ranked_new_match_rejected", "request_id": request_id, "match_id": match_id})
+        return
+
+    match["board"] = make_ranked_board(match.get("league_mode", "all"))
+    match["cells"] = [None] * 9
+    match["current"] = "X"
+    match["turn_version"] += 1
+    match["turn_deadline"] = int((time.time() + 15) * 1000)
+    persist_ranked_match(match_id)
+    payload = ranked_new_match_payload(match_id, match, request_id)
+    for socket_id in match["players"]:
+        await send(socket_id, payload)
+    asyncio.create_task(ranked_turn_timeout(match_id, match["turn_version"]))
+
+
 async def ranked_turn_timeout(match_id: str, version: int) -> None:
     await asyncio.sleep(15.05)
     async with socket_lock:
@@ -1593,6 +1757,12 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
                     await create_room(client, duration)
                 elif kind == "join_room":
                     await join_room(client, str(message.get("code", "")))
+                elif kind == "private_new_match_request":
+                    async with socket_lock:
+                        await request_private_new_match(client, message.get("request_id"))
+                elif kind == "private_new_match_response":
+                    async with socket_lock:
+                        await respond_private_new_match(client, message.get("request_id"), bool(message.get("accepted")))
                 elif kind == "room_move" and client.room in rooms and isinstance(message.get("payload"), dict):
                     for member in list(rooms[client.room]["members"]):
                         if member != client.id:
@@ -1607,6 +1777,12 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
                     await send(client.id, {"type": "queue_status", "status": "idle"})
                 elif kind == "ranked_answer":
                     await ranked_answer(client, message)
+                elif kind == "ranked_new_match_request":
+                    async with socket_lock:
+                        await request_ranked_new_match(client, message)
+                elif kind == "ranked_new_match_response":
+                    async with socket_lock:
+                        await respond_ranked_new_match(client, message)
                 elif kind == "ping":
                     await send(client.id, {"type": "pong"})
             except (TypeError, ValueError, KeyError) as error:
@@ -1635,6 +1811,15 @@ def teams() -> FileResponse:
     return FileResponse(
         ROOT / "teams.json",
         headers={"Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"},
+    )
+
+
+@app.get("/og-image.png")
+def og_image() -> FileResponse:
+    return FileResponse(
+        ROOT / "og-image.png",
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"},
     )
 
 

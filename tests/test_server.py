@@ -183,6 +183,76 @@ class RankedSessionTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(restored["current"], "O")
 
 
+class NewMatchApprovalTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self) -> None:
+        server.clients.clear()
+        server.rooms.clear()
+        server.ranked_queue.clear()
+        server.active_matches.clear()
+
+    async def asyncTearDown(self) -> None:
+        server.clients.clear()
+        server.rooms.clear()
+        server.ranked_queue.clear()
+        server.active_matches.clear()
+
+    def make_client(self, client_id: str, username: str, match_id: str | None = None) -> server.SocketClient:
+        return server.SocketClient(client_id, DummySocket(), client_id, username, 1000, "supabase", match_id=match_id)
+
+    @staticmethod
+    def discard_task(coroutine) -> None:
+        coroutine.close()
+
+    async def test_private_new_match_starts_only_after_opponent_accepts(self) -> None:
+        host = self.make_client("host", "Ev Sahibi")
+        guest = self.make_client("guest", "Misafir")
+        host.room = guest.room = "TEST-ROOM"
+        server.clients.update(host=host, guest=guest)
+        server.rooms["TEST-ROOM"] = {"members": ["host", "guest"], "duration": 15, "created": 0.0}
+
+        with patch("server.asyncio.create_task", side_effect=self.discard_task):
+            await server.request_private_new_match(host, "private-request-1")
+        self.assertEqual(guest.socket.messages[-1]["type"], "private_new_match_request")
+        self.assertIn("new_match_request", server.rooms["TEST-ROOM"])
+
+        await server.respond_private_new_match(guest, "private-request-1", True)
+        self.assertNotIn("new_match_request", server.rooms["TEST-ROOM"])
+        self.assertEqual(host.socket.messages[-1]["type"], "private_new_match_started")
+        self.assertEqual(guest.socket.messages[-1]["type"], "private_new_match_started")
+
+    async def test_ranked_new_match_replaces_board_only_after_acceptance(self) -> None:
+        match_id = "test-rematch"
+        first = self.make_client("first", "Bir", match_id)
+        second = self.make_client("second", "İki", match_id)
+        server.clients.update(first=first, second=second)
+        server.active_matches[match_id] = {
+            "players": ["first", "second"],
+            "marks": {"first": "X", "second": "O"},
+            "board": {"rows": ["A", "B", "C"], "cols": ["D", "E", "F"], "round": 1},
+            "cells": [{"mark": "X", "player": "Eski Oyuncu"}] + [None] * 8,
+            "current": "O",
+            "turn_version": 4,
+            "turn_deadline": 123,
+            "room_id": match_id,
+            "realtime_private": True,
+            "league_mode": "all",
+            "settled": False,
+        }
+
+        with patch("server.asyncio.create_task", side_effect=self.discard_task):
+            await server.request_ranked_new_match(first, {"match_id": match_id, "request_id": "ranked-request-1"})
+        self.assertEqual(server.active_matches[match_id]["cells"][0]["player"], "Eski Oyuncu")
+        self.assertEqual(second.socket.messages[-1]["type"], "ranked_new_match_request")
+
+        with patch("server.persist_ranked_match"), patch("server.asyncio.create_task", side_effect=self.discard_task):
+            await server.respond_ranked_new_match(second, {"match_id": match_id, "request_id": "ranked-request-1", "accepted": True})
+        match = server.active_matches[match_id]
+        self.assertEqual(match["cells"], [None] * 9)
+        self.assertEqual(match["current"], "X")
+        self.assertEqual(first.socket.messages[-1]["type"], "ranked_new_match_started")
+        self.assertEqual(second.socket.messages[-1]["type"], "ranked_new_match_started")
+
+
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:

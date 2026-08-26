@@ -127,6 +127,37 @@ def test_mobile_board_fits_and_bot_flow_works(live_server) -> None:
         guest.wait_for_selector('button[data-mode="super"][aria-pressed="true"]')
         assert page.locator("#board").get_attribute("data-mode") == "super"
         assert guest.locator("#board").get_attribute("data-mode") == "super"
+
+        page.click("#newBtn")
+        guest.wait_for_function("document.querySelector('#newMatchRequestDialog').open")
+        assert page.locator("#newBtn").is_disabled()
+        assert "30" in guest.locator("#newMatchRequestCopy").inner_text()
+        guest.click("#acceptNewMatchBtn")
+        page.wait_for_function("!document.querySelector('#newBtn').disabled")
+        guest.wait_for_function("!document.querySelector('#newBtn').disabled")
+        assert not guest.locator("#newMatchRequestDialog").evaluate("element => element.open")
+
+        goal_geometry = page.evaluate(
+            """async () => {
+              const dialog = document.querySelector('#resultDialog');
+              const symbol = document.querySelector('#resultSymbol');
+              const word = document.querySelector('#goalWord');
+              dialog.classList.remove('is-draw');
+              symbol.innerHTML = '<span class="goal-ball-runner"><span class="ball-trail"></span><img class="goal-ball" src="assets/football-ball.png" alt=""></span>';
+              word.innerHTML = '<span>G</span><span>O</span><span>O</span><span>O</span><span>L</span>';
+              if (!dialog.open) dialog.showModal();
+              const target = symbol.getBoundingClientRect();
+              dialog.style.setProperty('--goal-ball-target-x', `${target.left + target.width / 2}px`);
+              dialog.style.setProperty('--goal-ball-target-y', `${target.top + target.height / 2}px`);
+              symbol.querySelector('.goal-ball-runner').classList.add('is-ready');
+              await new Promise(resolve => setTimeout(resolve, 1050));
+              const ball = symbol.querySelector('.goal-ball').getBoundingClientRect();
+              const label = word.getBoundingClientRect();
+              dialog.close();
+              return {ballBottom: ball.bottom, wordTop: label.top};
+            }"""
+        )
+        assert goal_geometry["ballBottom"] <= goal_geometry["wordTop"]
         guest.close()
         assert not page_errors
         context.close()

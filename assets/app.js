@@ -7,6 +7,194 @@
       SUPABASE_PUBLISHABLE_KEY,
       {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}}
     );
+    const LANGUAGE_STORAGE_KEY = "hattriko_language_v1";
+    const SUPPORTED_LANGUAGES = ["tr", "en"];
+    const I18N = {
+      tr: {
+        meta: {
+          title: "Hattriko | Çevrimiçi Futbol XOX & Tic-Tac-Toe Oyunu",
+          description: "Hattriko ile futbol bilgini taktikle birleştir! Kulüp ve lig eşleşmelerine göre doğru futbolcuları bil, 3'lü dizilimi tamamla, arkadaşlarınla veya rekabetçi modda Futbol Tic-Tac-Toe (XOX) oyna.",
+          schemaDescription: "Hattriko; kulüp ve lig eşleşmelerine göre futbolcuları bulduğun, arkadaşlarınla veya rekabetçi modda oynadığın çevrimiçi futbol XOX ve Tic-Tac-Toe oyunudur.",
+          localeTr: "tr_TR", localeEn: "en_US"
+        },
+        language: {choose: "Dil seç", tr: "Türkçe", en: "English"},
+        brand: {tagline: "Futbol XOX · Footy Tic-Tac-Toe"},
+        a11y: {
+          gameMode: "Oyun modu", activePlayer: "Aktif oyuncu", loginRegister: "Giriş Yap veya Kayıt Ol", logout: "Çıkış Yap",
+          leaderboard: "ELO sıralaması", newMatch: "Yeni maç", board: "Futbol XOX oyun tahtası", playerSymbols: "Oyuncu sembolleri",
+          helpOnline: "Yardım ve çevrimiçi oyuncu bilgisi", legalLinks: "Yasal bağlantılar", close: "Kapat", playerSuggestions: "Futbolcu önerileri",
+          rankedStats: "Ranked istatistikleri", cookie: "Çerez bildirimi", maskedInvite: "Maskeli davet bağlantısı", showLink: "Bağlantıyı göster"
+        },
+        mode: {all: "Karma Ligler", super: "Süper Lig", gourmet: "Süper Lig Gurme", changed: "{mode} modu açıldı."},
+        nav: {leaderboard: "Sıralama", newMatch: "Yeni Maç"},
+        session: {local: "Aynı Ekranda", bot: "Bota Karşı", private: "Özel Oda", ranked: "Rekabetçi", localCode: "YEREL 2P", botCode: "BOT", privateCode: "ONLINE", rankedCode: "RANKED", started: "{mode} modu başladı."},
+        account: {guest: "Misafir", player: "HatTriko Oyuncusu", guestPlayer: "Misafir oyuncu"},
+        auth: {
+          loginRegister: "Giriş Yap / Kayıt Ol", account: "HatTriko Hesabı", login: "Giriş Yap", register: "Kayıt Ol", verifyTitle: "E-postanı Doğrula", profile: "Kullanıcı Profili",
+          identifier: "Kullanıcı adı veya e-posta", identifierPlaceholder: "Kullanıcı adı veya e-posta",
+          password: "Şifre", passwordPlaceholder: "Şifren", username: "Kullanıcı Adı", email: "E-posta",
+          passwordHint: "En az 8 karakter", passwordConfirm: "Şifre Tekrarı", consentPrefix: "13 yaşından büyük olduğumu, ",
+          consentMiddle: "'ni ve ", consentSuffix: "'nı okuyup kabul ettiğimi onaylıyorum.", createAccount: "Hesabı Oluştur",
+          verifyLead: "Doğrulama bağlantısını e-posta adresine gönderdik. Bağlantıya tıklayınca hesabın etkinleşecek.",
+          resendVerification: "Doğrulama Bağlantısını Yeniden Gönder", backToLogin: "Giriş Ekranına Dön", logout: "Çıkış Yap",
+          deleteAccount: "Hesabımı ve Tüm Verilerimi Sil", lead: "Rekabetçi moda katıl veya misafir olarak oynamaya devam et.", legalRequired: "Lütfen sözleşme ve KVKK metnini onaylayın.", passwordsMismatch: "Şifreler eşleşmiyor.", passwordMin: "Şifre en az 8 karakter olmalı.", usernameInvalid: "Kullanıcı adı 3-24 karakter olmalı; harf, sayı, nokta, tire ve alt çizgi kullanılabilir.", usernameTaken: "Bu kullanıcı adı zaten kullanılıyor.", usernameMissing: "Bu kullanıcı adına ait bir hesap bulunamadı.", loginMissing: "Bilgilerini eksiksiz gir.", welcome: "Hoş geldin, {name}.", accountCreated: "Hesabın oluşturuldu ve oturumun açıldı.", verificationSent: "Doğrulama bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", emailRequired: "Önce e-posta adresini gir.", verificationResent: "Yeni doğrulama bağlantısı gönderildi.", accountDeleteConfirm: "Bunu yapmak istediğinize emin misiniz? Bu işlem geri alınamaz.", accountDeleting: "Hesap ve ilişkili veriler siliniyor…", accountDeleted: "Hesabın ve ilişkili verilerin kalıcı olarak silindi.", loggedOut: "Oturum kapatıldı. Misafir olarak devam edebilirsin.", eloApplied: "{count} bekleyen maç işlendi · {delta} ELO", eloUpdated: "{delta} ELO · Yeni puanın {elo}", profilesMissing: "Supabase profiles tablosu henüz kurulmamış. supabase_schema.sql dosyasını Supabase SQL Editor'da bir kez çalıştır.", deleteFunctionMissing: "Hesap silme fonksiyonu henüz kurulmamış. Güncel supabase_schema.sql dosyasını Supabase SQL Editor'da çalıştır.", invalidCredentials: "Kullanıcı adı/e-posta veya şifre hatalı.", emailNotConfirmed: "Önce e-postana gönderilen doğrulama bağlantısını açmalısın.", alreadyRegistered: "Bu e-posta adresiyle zaten bir hesap var.", rateLimit: "Çok fazla istek gönderildi. Lütfen kısa bir süre sonra tekrar dene."
+        },
+        lobby: {title: "Nasıl Oynamak İstersin?", lead: "Bir oyun türü seç; yerel ve bot modlarında süreyi sen belirlersin."},
+        play: {
+          privateTitle: "Arkadaşınla Oyna", privateLead: "Canlı özel oda · 15 saniye", localTitle: "Aynı Ekranda Oyna",
+          localLead: "Bu cihazda yerel 2 oyuncu", botTitle: "Bota Karşı Oyna", botLead: "Kolay, orta veya zor bot",
+          rankedTitle: "Rekabetçi Mod", rankedLead: "Üyelere özel · 15 saniye"
+        },
+        help: {
+          title: "Nasıl Oynanır?", titleShort: "Nasıl Oynanır", step1: "Boş bir takım kesişimi seç.",
+          step2: "İki kulüpte de oynamış futbolcuyu yaz.", step3: "Yanlış cevapta kare boş kalır ve sıra geçer."
+        },
+        player: {a: "A Oyuncusu", b: "B Oyuncusu", bot: "Bot", you: "Sen", opponent: "Rakip"},
+        game: {
+          loading: "Maç yükleniyor", dataLoading: "Oyuncu verisi okunuyor…", nextPlayer: "Sıradaki Oyuncu", and: "ve", intersectionShort: "kesişimi", moveSuffix: "hamlesi",
+          selectIntersection: "Bir kesişim karesi seç", waitOpponent: "Rakibin hamlesi bekleniyor", findPlayer: "Ortak futbolcuyu bul",
+          playerName: "Futbolcunun adı", goal: "GOOOOOOL!", round: "Maç {round} · {mode}", modeBoard: "{mode} Futbol XOX oyun tahtası",
+          newBoard: "Yeni geçerli tahta hazır.", correct: "{name} doğru cevap!", wrong: "{name} yanlış cevap verdi",
+          notFound: "{value} bu kesişimde bulunamadı. Sıra geçti.", pass: "{name} pas geçti.", emptyAnswer: "Bir futbolcu adı yazmalısın.",
+          submitted: "Cevabın sunucuya gönderildi.", invalid: "GEÇERSİZ", won: "{name} kazandı", gameOverDraw: "Oyun Bitti! Berabere",
+          triple: "Üçlü seri tamamlandı.", boardFull: "Tahtada boş kare kalmadı.", winner: "{name} kazandı!", tripleShort: "Üçlü tamamlandı",
+          draw: "Berabere", matchDraw: "Maç berabere bitti.", dataError: "Oyuncu verisi yüklenemedi: {error}", localHttp: "Oyunu yerel HTTP sunucusu üzerinden aç.", botPassed: "Bot pas geçti"
+        },
+        errors: {generic: "İşlem tamamlanamadı.", invalidPlayers: "JSON kök değeri bir dizi olmalı.", noPlayers: "Kullanılabilir oyuncu kaydı bulunamadı.", noBoard: "Bu veri içinde eksiksiz bir 3×3 takım kesişimi bulunamadı.", supabaseClient: "Supabase istemcisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.", eloLeaderboard: "ELO sıralaması yüklenemedi.", rankedStats: "Ranked istatistikleri yüklenemedi.", matchHistory: "Maç geçmişi yüklenemedi.", accountDelete: "Hesap silinemedi.", eloLogin: "ELO güncellemek için giriş yapmalısın.", eloMatchId: "ELO güncellemesi için geçerli maç kimliği bulunamadı.", eloUpdate: "ELO puanı güncellenemedi.", eloResult: "Supabase ELO sonucunu döndürmedi.", logout: "Oturum kapatılamadı.", sessionInfo: "Oturum bilgisi alınamadı.", usernameLookup: "Kullanıcı adı aranamadı.", signup: "Kayıt sırasında bir hata oluştu.", login: "Giriş başarısız.", profile: "Profil bilgisi yüklenemedi.", pendingElo: "Bekleyen ELO sonuçları alınamadı.", realtimeMessage: "Sunucudan geçersiz gerçek zamanlı mesaj geldi.", realtimeConnect: "Gerçek zamanlı sunucuya bağlanılamadı.", realtimeSend: "Canlı oyun mesajı gönderilemedi; bağlantı kontrol ediliyor.", realtimeRoom: "Geçerli bir Realtime oda kimliği bulunamadı.", realtimeRoomConnect: "Supabase Realtime odasına bağlanılamadı.", realtimeClosed: "Supabase Realtime bağlantısı kesildi.", online: "Online işlem başarısız."},
+        result: {gameOver: "Oyun Bitti!", ready: "Tahta yeni bir maç için hazır."},
+        actions: {
+          cancel: "Vazgeç", confirmAnswer: "Cevabı Onayla", playAgain: "Yeniden Oyna", mainMenu: "Ana Menüye Dön", done: "Tamam",
+          startMatch: "Maçı Başlat", copy: "Kopyala", reject: "Reddet", accept: "Kabul Et", acceptNewBoard: "Onayla ve Yeni Tahta Aç",
+          cancelSearch: "Aramayı İptal Et", details: "Ayrıntılar", acceptNewMatch: "Yeni Maçı Onayla"
+        },
+        stats: {matches: "Maç", wins: "Galibiyet", losses: "Mağlubiyet", winRate: "Kazanma", recentMatches: "Son Ranked Maçlar", noMatches: "Henüz ranked maç yok."},
+        ranked: {
+          titleShort: "Rekabetçi", leaderboard: "ELO Sıralaması", leaderboardLead: "En yüksek ELO puanına sahip oyuncular.",
+          player: "Oyuncu", winsLosses: "G / M", loading: "Sıralama yükleniyor…", searching: "Rakip Aranıyor", modeLocked: "Rekabetçi eşleşmede oyun modu sabittir.",
+          searchLead: "Önce ±100 ELO aralığında bir oyuncu aranır; 10 saniye sonra arama genişler. Rekabetçi maçlarda tur süresi 15 saniyedir."
+        },
+        legal: {terms: "Kullanıcı Sözleşmesi", privacy: "KVKK / Gizlilik Politikası", privacyShort: "Gizlilik & KVKK", copyright: "Telif / İletişim", document: "Yasal Metin", privacyKicker: "Gizlilik", rights: "Hak Sahipleri"},
+        matchSettings: {titleShort: "Maç Ayarları", durationTitle: "Süre Seçimi", durationLead: "Her tur için kullanacağın süreyi seç.", durationLeadForMode: "{mode} modu için tur süresini seç."},
+        duration: {0: "Sınırsız", 15: "15 Saniye", 30: "30 Saniye", 60: "1 Dakika", "15Short": "15 sn", "30Short": "30 sn", "60Short": "1 dk"},
+        difficulty: {title: "Bot Zorluğu", easy: "Kolay", medium: "Orta", hard: "Zor", easyHint: "%33,3 doğru", mediumHint: "%50 doğru", hardHint: "%80 doğru"},
+        privateRoom: {titleShort: "Özel Oda", inviteTitle: "Arkadaşını Davet Et", lead: "Bağlantı güvenlik için ilk açılışta gizlenir.", modeChangeTitle: "Mod Değişikliği İsteği", modeChangeLead: "Rakibin oyun modunu değiştirmek istiyor."},
+        cookie: {message: "Bu site, oturum yönetimi ve oyun deneyimini geliştirmek için çerezleri (cookies) kullanır."},
+        online: {playersOnline: "Oyuncu Çevrimiçi", activeMatches: "Aktif Maçlar", waiting: "Bekleyenler", ariaLabel: "{players} oyuncu çevrimiçi. Aktif maçlar: {activeMatches}. Bekleyenler: {waiting}."},
+        footer: {
+          notice: "Bu sitede kullanılan kulüp logoları ve futbolcu adları ilgili hak sahiplerine ve kulüplere aittir. HatTriko, kulüpler veya futbolcular tarafından desteklendiği ya da onaylandığı iddiasında bulunmayan, eğlence ve eğitim odaklı bağımsız bir hayran projesidir.",
+          contact: "© 2026 HatTriko · İletişim:"
+        },
+        room: {creating: "Güvenli davet bağlantısı oluşturuluyor…", connecting: "Özel odaya bağlanılıyor…", ready: "Oda {code} hazır. Arkadaşının bağlantıyı açması bekleniyor.", joined: "{name} odaya katıldı. Maç hazır!", friendJoined: "Arkadaşın odaya katıldı.", inviteCopied: "Davet bağlantısı panoya kopyalandı.", waitingOwner: "Yeni tahtayı oda sahibi başlatabilir.", menuReturned: "Ana menüye döndün; yeni oyun türünü seçebilirsin.", linkHide: "Bağlantıyı gizle", linkShow: "Bağlantıyı göster", disconnected: "Bağlantı kesildi"},
+        modeChange: {waiting: "Önceki mod değişikliği isteğine yanıt bekleniyor.", sendFailed: "Mod değişikliği isteği gönderilemedi; bağlantını kontrol et.", approval: "{mode} için rakibinin onayı bekleniyor.", incoming: "Rakibin {mode} moduna geçmek istiyor. Yeni bir tahta açılacak; onaylıyor musun?", rejected: "{mode} isteği rakibin tarafından reddedildi.", accepted: "{mode} isteği onaylandı.", reject: "Mod değişikliği isteğini reddettin.", confirmed: "{mode} modu onaylandı."},
+        newMatch: {kicker: "Yeni Maç İsteği", title: "Yeni maç başlatılsın mı?", incoming: "{name} yeni maç başlatmak istiyor. İsteği {seconds} saniye içinde onayla.", sent: "Yeni maç isteği gönderildi. Rakibinin onayı için {seconds} saniye bekleniyor.", pending: "Rakibinin yeni maç isteğine yanıt veriliyor.", rejected: "Yeni maç isteği reddedildi.", expired: "Yeni maç isteği 30 saniye içinde onaylanmadı.", accepted: "Yeni maç onaylandı. Yeni tahta hazırlanıyor.", sendFailed: "Yeni maç isteği gönderilemedi; bağlantını kontrol et.", unavailable: "Yeni maç isteği için aktif bir rakip bulunamadı."},
+        network: {reconnecting: "Bağlantı yenileniyor… ({attempt})", invalidMessage: "Sunucudan geçersiz gerçek zamanlı mesaj geldi.", disconnected: "Bağlantı kesildi", sendFailed: "Canlı oyun mesajı gönderilemedi; bağlantı kontrol ediliyor.", forfeitWin: "{reason}. Maçı hükmen kazandın.", forfeitLoss: "{reason}. Maçı hükmen kaybettin.", forfeitTitle: "{name} hükmen kazandı", rankedCancelled: "Ranked maç iptal edildi", rankedCancelledHint: "Yeni Maç ile tekrar sıraya girebilirsin", pageLeft: "Rakip sayfadan ayrıldı", websocketFallback: " WebSocket yedek bağlantısı etkin.", websocketUsingFallback: " WebSocket yedek bağlantısı kullanılıyor."},
+        rankedFlow: {authLead: "Rekabetçi moda katılmak için giriş yap veya doğrulanmış bir hesap oluştur.", queue: "{mode} kuyruğunda {elo} ELO seviyene yakın bir rakip aranıyor. Tur süresi sabit 15 saniye.", resumed: "{name} ile maç bağlantısı yenilendi.", matched: "{name} ile eşleştin.", draw: "Rekabetçi maç berabere bitti; ELO değişmedi.", onlineComplete: "Online maç hükmen tamamlandı", opponentTimeout: "Rakibin süresi doldu", opponentPassed: "Rakip pas geçti", timeout: "Süre doldu", invalidAnswer: "Cevap geçersiz"},
+        leaderboard: {empty: "Henüz sıralanacak oyuncu yok.", unavailable: "Sıralama şu anda kullanılamıyor."},
+        history: {win: "GALİP", loss: "MAĞLUP", opponent: "Rakip"}
+      },
+      en: {
+        meta: {
+          title: "Hattriko | Online Football XOX & Tic-Tac-Toe Game",
+          description: "Combine your football knowledge with tactics in Hattriko! Find the right players from club and league matchups, complete the three-in-a-row and play Football Tic-Tac-Toe (XOX) with friends or in competitive mode.",
+          schemaDescription: "Hattriko is an online football XOX and Tic-Tac-Toe game where you find players from club and league matchups and play with friends or in competitive mode.",
+          localeTr: "tr_TR", localeEn: "en_US"
+        },
+        language: {choose: "Choose language", tr: "Türkçe", en: "English"},
+        brand: {tagline: "Football XOX · Footy Tic-Tac-Toe"},
+        a11y: {
+          gameMode: "Game mode", activePlayer: "Active player", loginRegister: "Log in or sign up", logout: "Log out",
+          leaderboard: "ELO leaderboard", newMatch: "New match", board: "Football XOX game board", playerSymbols: "Player symbols",
+          helpOnline: "Help and online player information", legalLinks: "Legal links", close: "Close", playerSuggestions: "Player suggestions",
+          rankedStats: "Ranked statistics", cookie: "Cookie notice", maskedInvite: "Masked invite link", showLink: "Show link"
+        },
+        mode: {all: "Mixed Leagues", super: "Süper Lig", gourmet: "Süper Lig Gourmet", changed: "{mode} mode is now active."},
+        nav: {leaderboard: "Leaderboard", newMatch: "New Match"},
+        session: {local: "One Screen", bot: "Against Bot", private: "Private Room", ranked: "Competitive", localCode: "LOCAL 2P", botCode: "BOT", privateCode: "ONLINE", rankedCode: "RANKED", started: "{mode} mode started."},
+        account: {guest: "Guest", player: "HatTriko Player", guestPlayer: "Guest player"},
+        auth: {
+          loginRegister: "Log in / Sign up", account: "HatTriko Account", login: "Log in", register: "Sign up", verifyTitle: "Verify Your Email", profile: "User Profile",
+          identifier: "Username or email", identifierPlaceholder: "Username or email", password: "Password", passwordPlaceholder: "Your password",
+          username: "Username", email: "Email", passwordHint: "At least 8 characters", passwordConfirm: "Repeat Password",
+          consentPrefix: "I confirm that I am over 13, have read and accept the ", consentMiddle: " and ", consentSuffix: ".",
+          createAccount: "Create Account", verifyLead: "We sent a verification link to your email. Click the link to activate your account.",
+          resendVerification: "Resend Verification Link", backToLogin: "Back to Login", logout: "Log out", deleteAccount: "Delete My Account and All Data",
+          lead: "Join competitive mode or continue playing as a guest.", legalRequired: "Please accept the User Agreement and Privacy/KVKK Policy.", passwordsMismatch: "Passwords do not match.", passwordMin: "Password must be at least 8 characters.", usernameInvalid: "Username must be 3–24 characters and may contain letters, numbers, periods, hyphens and underscores.", usernameTaken: "This username is already in use.", usernameMissing: "No account was found for this username.", loginMissing: "Please enter all your details.", welcome: "Welcome, {name}.", accountCreated: "Your account was created and you are signed in.", verificationSent: "Verification link sent. Check your inbox and spam folder.", emailRequired: "Enter your email address first.", verificationResent: "A new verification link was sent.", accountDeleteConfirm: "Are you sure? This action cannot be undone.", accountDeleting: "Deleting the account and related data…", accountDeleted: "Your account and related data were permanently deleted.", loggedOut: "You are signed out. You can continue as a guest.", eloApplied: "{count} pending matches processed · {delta} ELO", eloUpdated: "{delta} ELO · New rating {elo}", profilesMissing: "The Supabase profiles table is not set up yet. Run supabase_schema.sql once in the Supabase SQL Editor.", deleteFunctionMissing: "The account-delete function is not set up yet. Run the current supabase_schema.sql in the Supabase SQL Editor.", invalidCredentials: "The username/email or password is incorrect.", emailNotConfirmed: "Open the verification link sent to your email first.", alreadyRegistered: "An account already exists with this email address.", rateLimit: "Too many requests. Please try again shortly."
+        },
+        lobby: {title: "How Do You Want to Play?", lead: "Choose a game type; set the duration for local and bot modes."},
+        play: {
+          privateTitle: "Play with a Friend", privateLead: "Live private room · 15 seconds", localTitle: "Play on One Screen",
+          localLead: "Local two-player game on this device", botTitle: "Play Against Bot", botLead: "Easy, medium or hard bot",
+          rankedTitle: "Competitive Mode", rankedLead: "Members only · 15 seconds"
+        },
+        help: {title: "How to Play?", titleShort: "How to Play", step1: "Choose an empty team intersection.", step2: "Enter a player who played for both clubs.", step3: "A wrong answer leaves the square empty and passes the turn."},
+        player: {a: "Player A", b: "Player B", bot: "Bot", you: "You", opponent: "Opponent"},
+        game: {
+          loading: "Loading match", dataLoading: "Loading player data…", nextPlayer: "Next Player", and: "and", intersectionShort: "intersection", moveSuffix: "move",
+          selectIntersection: "Choose an intersection square", waitOpponent: "Waiting for the opponent's move", findPlayer: "Find the shared player", playerName: "Player name", goal: "GOOOOOOL!",
+          round: "Match {round} · {mode}", modeBoard: "{mode} Football XOX game board", newBoard: "A new valid board is ready.", correct: "{name} is correct!",
+          wrong: "{name} gave a wrong answer", notFound: "{value} was not found in this intersection. Turn passed.", pass: "{name} passed.", emptyAnswer: "Enter a player name.",
+          submitted: "Your answer was sent to the server.", invalid: "INVALID", won: "{name} won", gameOverDraw: "Game Over! Draw",
+          triple: "Three in a row completed.", boardFull: "There are no empty squares left.", winner: "{name} won!", tripleShort: "Three in a row completed",
+          draw: "Draw", matchDraw: "The match ended in a draw.", dataError: "Player data could not be loaded: {error}", localHttp: "Open the game through a local HTTP server.", botPassed: "The bot passed"
+        },
+        errors: {generic: "The operation could not be completed.", invalidPlayers: "The JSON root must be an array.", noPlayers: "No usable player records were found.", noBoard: "No complete 3×3 team intersection could be found in this data.", supabaseClient: "The Supabase client could not be loaded. Check your internet connection and refresh the page.", eloLeaderboard: "The ELO leaderboard could not be loaded.", rankedStats: "Ranked statistics could not be loaded.", matchHistory: "Match history could not be loaded.", accountDelete: "The account could not be deleted.", eloLogin: "Sign in to update ELO.", eloMatchId: "No valid match ID was found for the ELO update.", eloUpdate: "The ELO rating could not be updated.", eloResult: "Supabase returned no ELO result.", logout: "Could not sign out.", sessionInfo: "Could not retrieve session information.", usernameLookup: "Could not find the username.", signup: "Sign-up failed.", login: "Sign-in failed.", profile: "Could not load profile information.", pendingElo: "Could not retrieve pending ELO results.", realtimeMessage: "The server sent an invalid realtime message.", realtimeConnect: "Could not connect to the realtime server.", realtimeSend: "The live game message could not be sent; checking the connection.", realtimeRoom: "No valid Realtime room ID was found.", realtimeRoomConnect: "Could not connect to the Supabase Realtime room.", realtimeClosed: "The Supabase Realtime connection was closed.", online: "The online operation failed."},
+        result: {gameOver: "Game Over!", ready: "The board is ready for a new match."},
+        actions: {cancel: "Cancel", confirmAnswer: "Confirm Answer", playAgain: "Play Again", mainMenu: "Back to Main Menu", done: "Done", startMatch: "Start Match", copy: "Copy", reject: "Reject", accept: "Accept", acceptNewBoard: "Accept and Open New Board", cancelSearch: "Cancel Search", details: "Details", acceptNewMatch: "Approve New Match"},
+        stats: {matches: "Matches", wins: "Wins", losses: "Losses", winRate: "Win rate", recentMatches: "Recent Ranked Matches", noMatches: "No ranked matches yet."},
+        ranked: {titleShort: "Competitive", leaderboard: "ELO Leaderboard", leaderboardLead: "Players with the highest ELO ratings.", player: "Player", winsLosses: "W / L", loading: "Loading leaderboard…", searching: "Finding an Opponent", modeLocked: "The game mode is locked during competitive matchmaking.", searchLead: "We first search within ±100 ELO; the range widens after 10 seconds. Competitive turns last 15 seconds."},
+        legal: {terms: "User Agreement", privacy: "Privacy Policy / KVKK", privacyShort: "Privacy & KVKK", copyright: "Copyright / Contact", document: "Legal Text", privacyKicker: "Privacy", rights: "Rights Holders"},
+        matchSettings: {titleShort: "Match Settings", durationTitle: "Choose Duration", durationLead: "Choose the time you want for each turn.", durationLeadForMode: "Choose the turn duration for {mode}."},
+        duration: {0: "Unlimited", 15: "15 Seconds", 30: "30 Seconds", 60: "1 Minute", "15Short": "15 sec", "30Short": "30 sec", "60Short": "1 min"},
+        difficulty: {title: "Bot Difficulty", easy: "Easy", medium: "Medium", hard: "Hard", easyHint: "%33.3 correct", mediumHint: "%50 correct", hardHint: "%80 correct"},
+        privateRoom: {titleShort: "Private Room", inviteTitle: "Invite Your Friend", lead: "The link is hidden on first open for security.", modeChangeTitle: "Mode Change Request", modeChangeLead: "Your opponent wants to change the game mode."},
+        cookie: {message: "This site uses cookies to manage sessions and improve the game experience."},
+        online: {playersOnline: "Players Online", activeMatches: "Active Matches", waiting: "Waiting", ariaLabel: "{players} players online. Active matches: {activeMatches}. Waiting: {waiting}."},
+        footer: {notice: "Club logos and player names used on this site belong to their respective rights holders. HatTriko is an independent fan project for entertainment and education and does not claim endorsement by clubs or players.", contact: "© 2026 HatTriko · Contact:"},
+        room: {creating: "Creating a secure invite link…", connecting: "Connecting to the private room…", ready: "Room {code} is ready. Waiting for your friend to open the link.", joined: "{name} joined the room. The match is ready!", friendJoined: "Your friend joined the room.", inviteCopied: "Invite link copied to clipboard.", waitingOwner: "Only the room host can start a new board.", menuReturned: "You are back at the main menu; choose a new game type.", linkHide: "Hide link", linkShow: "Show link", disconnected: "Connection lost"},
+        modeChange: {waiting: "Waiting for a response to the previous mode-change request.", sendFailed: "The mode-change request could not be sent; check your connection.", approval: "Waiting for your opponent to approve {mode}.", incoming: "Your opponent wants to switch to {mode}. A new board will open; approve?", rejected: "Your opponent rejected the {mode} request.", accepted: "The {mode} request was approved.", reject: "You rejected the mode-change request.", confirmed: "{mode} mode approved."},
+        newMatch: {kicker: "New Match Request", title: "Start a new match?", incoming: "{name} wants to start a new match. Approve within {seconds} seconds.", sent: "New-match request sent. Waiting up to {seconds} seconds for your opponent.", pending: "Responding to your opponent's new-match request.", rejected: "The new-match request was rejected.", expired: "The new-match request was not approved within 30 seconds.", accepted: "New match approved. Preparing a new board.", sendFailed: "The new-match request could not be sent; check your connection.", unavailable: "There is no active opponent to request a new match from."},
+        network: {reconnecting: "Reconnecting… ({attempt})", invalidMessage: "The server sent an invalid realtime message.", disconnected: "Connection lost", sendFailed: "The live game message could not be sent; checking the connection.", forfeitWin: "{reason}. You win by forfeit.", forfeitLoss: "{reason}. You lose by forfeit.", forfeitTitle: "{name} wins by forfeit", rankedCancelled: "Ranked match cancelled", rankedCancelledHint: "Use New Match to queue again", pageLeft: "Your opponent left the page", websocketFallback: " WebSocket fallback is active.", websocketUsingFallback: " Using the WebSocket fallback."},
+        rankedFlow: {authLead: "Sign in or create a verified account to join competitive mode.", queue: "Looking for an opponent near your {elo} ELO in the {mode} queue. Turns are fixed at 15 seconds.", resumed: "Match connection restored with {name}.", matched: "You matched with {name}.", draw: "The competitive match ended in a draw; ELO did not change.", onlineComplete: "Online match completed by forfeit", opponentTimeout: "Opponent timed out", opponentPassed: "Opponent passed", timeout: "Time expired", invalidAnswer: "Invalid answer"},
+        leaderboard: {empty: "There are no players to rank yet.", unavailable: "The leaderboard is currently unavailable."},
+        history: {win: "WIN", loss: "LOSS", opponent: "Opponent"}
+      }
+    };
+    const LEGAL_I18N = {
+      tr: {
+        terms: {
+          version: "Sürüm: 25.08.2026 · Son güncelleme: 25 Ağustos 2026", h1: "1. Kapsam ve kabul", p1: "Bu sözleşme, HatTriko futbol bilgi oyununun kullanımıyla ilgili temel kuralları düzenler. Hesap oluşturmak için 13 yaşından büyük olmanız ve bu sözleşmeyle Gizlilik &amp; KVKK metnini kabul etmeniz gerekir. Misafir kullanımında da oyunun adil kullanım ve fikrî hak kuralları geçerlidir.", h2: "2. Hesap ve güvenlik", p2: "Kullanıcı, verdiği bilgilerin doğru olmasından ve hesabının güvenliğinden sorumludur. Başkasının hesabını kullanmak, otomatik isteklerle sistemi zorlamak, hile yapmak, hizmeti bozmak veya hukuka aykırı içerik göndermek yasaktır. Şüpheli ya da kötüye kullanılan hesaplar sınırlandırılabilir.", h3: "3. Oyun ve puanlama", p3: "Oyun sonuçları, ELO puanı, oda bağlantıları ve çevrimiçi hamleler teknik gerekliliklere göre işlenebilir. Kesinti, veri hatası veya kötüye kullanım şüphesinde maç ve puan sonuçları düzeltilebilir ya da iptal edilebilir. Hizmetin kesintisiz ve hatasız çalışacağı garanti edilmez.", h4: "4. Fikrî mülkiyet ve üçüncü taraf hakları", p4: "HatTriko bağımsız ve resmî olmayan bir hayran projesidir. Kulüp adları, armaları, futbolcu adları ve diğer ayırt edici unsurlar ilgili hak sahiplerine aittir; bunların kullanılması bir sponsorluk, ortaklık veya onay ilişkisi anlamına gelmez. HatTriko'ya ait özgün arayüz ve yazılım izinsiz şekilde kopyalanamaz.", h5: "5. Sorumluluğun sınırı", p5: "Oyuncu ve kulüp bilgileri bilgilendirme ve eğlence amacıyla sunulur; eksiksizlik veya güncellik garantisi verilmez. Emredici mevzuattan doğan sorumluluklar saklı kalmak üzere, hizmetin kullanımından kaynaklanan dolaylı zararlardan sorumluluk kabul edilmez.", h6: "6. Değişiklikler ve iletişim", p6: "Metin önemli ölçüde değişirse kayıtlı kullanıcılara uygun bir yöntemle bilgi verilir ve gerektiğinde yeniden onay alınır. Sorularınız ve hesap talepleriniz için <a href=\"mailto:ecansiz6155@gmail.com\">ecansiz6155@gmail.com</a> adresine ulaşabilirsiniz."
+        },
+        privacy: {
+          version: "Sürüm: 25.08.2026 · Son güncelleme: 25 Ağustos 2026", h1: "1. Veri sorumlusu ve iletişim", p1: "HatTriko kapsamında işlenen kişisel veriler bakımından veri sorumlusu HatTriko proje yöneticisidir. Gizlilik, hesap silme ve kişisel veri başvuruları için <a href=\"mailto:ecansiz6155@gmail.com\">ecansiz6155@gmail.com</a> adresi kullanılabilir.", h2: "2. İşlenen veriler", li1: "Hesap bilgileri: kullanıcı adı, e-posta adresi, kullanıcı kimliği ve hesap oluşturma zamanı.", li2: "Oyun bilgileri: ELO puanı, maç sonucu ve çevrimiçi oyun sırasında gerekli oda/hamle verileri.", li3: "Teknik bilgiler: oturumun güvenli biçimde sürdürülmesi için gereken sınırlı tarayıcı ve oturum verileri.", p2: "Şifreler uygulama veri tabanında açık metin olarak tutulmaz; kimlik doğrulama Supabase Auth altyapısı üzerinden gerçekleştirilir.", h3: "3. Amaç ve hukuki sebep", p3: "Veriler; hesap oluşturmak, giriş işlemini yürütmek, oyun skorlarını ve ELO puanını kaydetmek, çevrimiçi maçları çalıştırmak, güvenliği sağlamak ve destek taleplerini yanıtlamak amacıyla işlenir. İşleme; sözleşmenin kurulması veya ifası, hukuki yükümlülükler ve hizmet güvenliğine ilişkin meşru menfaat sebeplerine dayanır.", h4: "4. Aktarım ve hizmet sağlayıcılar", p4: "Kişisel veriler satılmaz ve reklam amacıyla üçüncü kişilere verilmez. Hesap, veri tabanı ve canlı oyun özelliklerinin işletilmesi için Supabase teknik hizmet sağlayıcı olarak verileri işleyebilir. Kanunen yetkili kurumlara yapılması zorunlu aktarımlar saklıdır. Sunucu bölgesi yurt dışındaysa aktarım, yürürlükteki KVKK kuralları ve gerekli güvenceler çerçevesinde gerçekleştirilmelidir.", h5: "5. Saklama ve silme", p5: "Hesap verileri, hesap aktif olduğu ve hizmet için gerekli bulunduğu sürece; zorunlu kayıtlar ise ilgili yasal süre boyunca saklanır. Profil ekranındaki “Hesabımı ve Tüm Verilerimi Sil” seçeneğini kullanarak veya iletişim adresine e-posta göndererek silme talebinde bulunabilirsiniz. Yasal zorunluluk bulunan kayıtlar zorunlu sürenin sonunda silinir veya anonimleştirilir.", h6: "6. Çerezler ve yerel depolama", p6: "Oturumu açık tutmak, güvenli giriş sağlamak ve oyun tercihlerini hatırlamak için zorunlu tarayıcı depolama teknolojileri kullanılabilir. Reklam veya davranışsal profilleme amacıyla çerez kullanılmaz.", h7: "7. KVKK kapsamındaki haklarınız", p7: "6698 sayılı Kanun'un 11. maddesi kapsamında verilerinizin işlenip işlenmediğini öğrenme, bilgi isteme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarılan tarafları bilme, düzeltme, silme/yok etme, bu işlemlerin aktarılan taraflara bildirilmesini isteme, otomatik analiz sonucuna itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz. Başvurularınızı yukarıdaki e-posta adresine iletebilirsiniz."
+        },
+        copyright: {
+          h1: "Bağımsız hayran projesi bildirimi", p1: "Bu sitede kullanılan kulüp logoları ve futbolcu adları ilgili hak sahiplerine ve kulüplere aittir. HatTriko; kulüpler, ligler, federasyonlar veya futbolcularla resmî bir bağlantı ya da sponsorluk ilişkisi bulunduğu iddiasında değildir. Proje eğlence ve eğitim odaklı bağımsız bir hayran projesidir.", h2: "Hak sahibi başvuruları", p2: "Hak sahibiyseniz ve size ait bir içerik veya işaretin kullanımına ilişkin düzeltme, kaynak gösterme ya da kaldırma talebiniz varsa; hak sahipliğini ve ilgili içeriği belirten bilgilerle <a href=\"mailto:ecansiz6155@gmail.com\">ecansiz6155@gmail.com</a> adresinden iletişime geçebilirsiniz. Başvurular makul süre içinde incelenecektir.", p3: "Bu bildirim, üçüncü taraf içerikleri için lisans veya izin bulunduğu anlamına gelmez ve hak sahiplerinin yasal haklarını sınırlandırmaz."
+        }
+      },
+      en: {
+        terms: {
+          version: "Version: 25.08.2026 · Last updated: 25 August 2026", h1: "1. Scope and acceptance", p1: "This agreement sets out the basic rules for using the HatTriko football trivia game. You must be over 13 to create an account and accept this agreement and the Privacy/KVKK Policy. Fair-use and intellectual-property rules also apply to guest use.", h2: "2. Accounts and security", p2: "Users are responsible for the accuracy of the information they provide and for keeping their account secure. Using another person's account, overwhelming the service with automated requests, cheating, disrupting the service or sending unlawful content is prohibited. Suspicious or misused accounts may be restricted.", h3: "3. Games and ratings", p3: "Game results, ELO ratings, room links and online moves may be processed as technically necessary. Match or rating results may be corrected or cancelled in case of an outage, data error or suspected abuse. Continuous, error-free service is not guaranteed.", h4: "4. Intellectual property and third-party rights", p4: "HatTriko is an independent, unofficial fan project. Club names, crests, player names and other distinctive elements belong to their respective rights holders; their use does not imply sponsorship, partnership or endorsement. HatTriko's original interface and software may not be copied without permission.", h5: "5. Limitation of liability", p5: "Player and club information is provided for information and entertainment; completeness and currency are not guaranteed. To the extent permitted by mandatory law, no liability is accepted for indirect damages arising from use of the service.", h6: "6. Changes and contact", p6: "If this text changes materially, registered users will be informed through an appropriate method and renewed consent will be requested where necessary. Questions and account requests can be sent to <a href=\"mailto:ecansiz6155@gmail.com\">ecansiz6155@gmail.com</a>."
+        },
+        privacy: {
+          version: "Version: 25.08.2026 · Last updated: 25 August 2026", h1: "1. Data controller and contact", p1: "For personal data processed within HatTriko, the data controller is the HatTriko project manager. Privacy, account-deletion and personal-data requests can be sent to <a href=\"mailto:ecansiz6155@gmail.com\">ecansiz6155@gmail.com</a>.", h2: "2. Data processed", li1: "Account data: username, email address, user ID and account-creation time.", li2: "Game data: ELO rating, match result and the room/move data required during online play.", li3: "Technical data: limited browser and session data required to keep the session secure.", p2: "Passwords are not stored in plain text in the application database; authentication is provided through Supabase Auth.", h3: "3. Purpose and legal basis", p3: "Data is processed to create accounts, handle sign-in, record game scores and ELO ratings, operate online matches, maintain security and answer support requests. Processing is based on entering into or performing a contract, legal obligations and legitimate interests in service security.", h4: "4. Transfers and service providers", p4: "Personal data is not sold or shared with third parties for advertising. Supabase may process data as a technical service provider for the account, database and live-game features. Required transfers to legally authorised institutions are reserved. If the server region is abroad, transfers must follow applicable KVKK rules and required safeguards.", h5: "5. Retention and deletion", p5: "Account data is kept while the account is active and necessary for the service; mandatory records are kept for the applicable legal period. You can request deletion using “Delete My Account and All Data” in the profile or by emailing the contact address. Records required by law are deleted or anonymised when the required period ends.", h6: "6. Cookies and local storage", p6: "Essential browser-storage technologies may be used to keep you signed in, provide secure authentication and remember game preferences. Cookies are not used for advertising or behavioural profiling.", h7: "7. Your rights under KVKK", p7: "Under Article 11 of Law No. 6698, you may learn whether your data is processed, request information, check whether it is used for its purpose, learn the recipients, request correction or deletion, ask that these actions be notified to recipients, object to automated analysis and request compensation for damage. You can submit requests to the email address above."
+        },
+        copyright: {
+          h1: "Independent fan-project notice", p1: "Club logos and player names used on this site belong to their respective rights holders and clubs. HatTriko does not claim an official connection or sponsorship with clubs, leagues, federations or players. The project is an independent fan project for entertainment and education.", h2: "Rights-holder requests", p2: "If you are a rights holder and want a correction, attribution or removal concerning content or a mark belonging to you, contact <a href=\"mailto:ecansiz6155@gmail.com\">ecansiz6155@gmail.com</a> with details identifying your rights and the relevant content. Requests will be reviewed within a reasonable period.", p3: "This notice does not mean that third-party content is licensed or authorised and does not limit the legal rights of rights holders."
+        }
+      }
+    };
+    function readStoredLanguage() {
+      try {
+        const value = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+        return SUPPORTED_LANGUAGES.includes(value) ? value : "tr";
+      } catch (_) { return "tr"; }
+    }
+    let currentLanguage = readStoredLanguage();
+    function t(key, variables = {}) {
+      const value = key.split(".").reduce((entry, part) => entry?.[part], I18N[currentLanguage]);
+      if (typeof value !== "string") return key;
+      return value.replace(/\{(\w+)\}/g, (_, name) => String(variables[name] ?? ""));
+    }
     let currentUserProfile = null;
     let recoveredEloUserId = null;
     const COOKIE_CONSENT_KEY = "hattriko_cookie_consent_v1";
@@ -17,11 +205,7 @@
       "super-lig-gurme": "gourmet",
       "turkey": "gourmet"
     };
-    const modeLabels = {
-      all: "Karma Ligler",
-      super: "Süper Lig",
-      gourmet: "Süper Lig Gurme"
-    };
+    const modeLabels = {all: "Karma Ligler", super: "Süper Lig", gourmet: "Süper Lig Gurme"};
     const playerLabels = {X: "A", O: "B"};
     const legacyGourmetLink = requestedMode === "super-lig"
       && new URLSearchParams(window.location.search).get("clubs") === "43";
@@ -42,8 +226,9 @@
         botDifficulty: "medium", localMark: "X", roomCode: null, roomHost: false,
         inviteUrl: "", linkVisible: false, matchId: null, opponent: null,
         turnDeadline: 0, turnToken: 0, lastWinnerMark: null, eloSettled: false,
-        resultReason: ""
+        resultReason: "", newMatchRequest: null
       },
+      online: {players: 1, activeMatches: 0, waiting: 0, connected: false, loading: false},
       network: {
         socket: null, status: "offline", connecting: null,
         reconnectTimer: null, reconnectAttempts: 0,
@@ -72,6 +257,7 @@
       resultDialog: el("resultDialog"), resultSymbol: el("resultSymbol"), resultTitle: el("resultTitle"),
       resultCopy: el("resultCopy"), goalWord: el("goalWord"), replayBtn: el("replayBtn"), resultMenuBtn: el("resultMenuBtn"),
       modeChangeDialog: el("modeChangeDialog"), modeChangeCopy: el("modeChangeCopy"), acceptModeChangeBtn: el("acceptModeChangeBtn"), rejectModeChangeBtn: el("rejectModeChangeBtn"),
+      newMatchRequestDialog: el("newMatchRequestDialog"), newMatchRequestCopy: el("newMatchRequestCopy"), acceptNewMatchBtn: el("acceptNewMatchBtn"), rejectNewMatchBtn: el("rejectNewMatchBtn"),
       identityChip: el("identityChip"), accountBtn: el("accountBtn"), accountAvatar: el("accountAvatar"), accountName: el("accountName"), accountHint: el("accountHint"), headerLogoutBtn: el("headerLogoutBtn"), leaderboardBtn: el("leaderboardBtn"),
       authDialog: el("authDialog"), authTitle: el("authTitle"), authLead: el("authLead"), authCloseBtn: el("authCloseBtn"),
       authTabs: el("authTabs"), authTabButtons: [...document.querySelectorAll("[data-auth-tab]")],
@@ -90,11 +276,148 @@
       toggleRoomLinkBtn: el("toggleRoomLinkBtn"), copyRoomLinkBtn: el("copyRoomLinkBtn"),
       queueDialog: el("queueDialog"), queueText: el("queueText"), cancelQueueBtn: el("cancelQueueBtn"),
       leaderboardDialog: el("leaderboardDialog"), leaderboardCloseBtn: el("leaderboardCloseBtn"), leaderboardBody: el("leaderboardBody"), leaderboardStatus: el("leaderboardStatus"),
-      cookieBanner: el("cookieBanner"), acceptCookieBtn: el("acceptCookieBtn")
+      cookieBanner: el("cookieBanner"), acceptCookieBtn: el("acceptCookieBtn"),
+      languagePicker: el("languagePicker"), languageToggle: el("languageToggle"), languageCode: el("languageCode"), languageMenu: el("languageMenu"),
+      languageOptions: [...document.querySelectorAll("[data-language]")],
+      howToFloatingBtn: el("howToFloatingBtn"), onlineCounter: el("onlineCounter"), onlineCount: el("onlineCount"),
+      onlineTooltip: el("onlineTooltip"), onlineActiveMatches: el("onlineActiveMatches"), onlineWaiting: el("onlineWaiting")
     };
+
+    const ONLINE_STATS_POLL_MS = 30_000;
+
+    function closeLanguageMenu() {
+      if (!ui.languageMenu) return;
+      ui.languageMenu.hidden = true;
+      ui.languageToggle?.setAttribute("aria-expanded", "false");
+    }
+
+    function renderLanguagePicker() {
+      if (!ui.languageCode) return;
+      ui.languageCode.textContent = currentLanguage.toUpperCase();
+      ui.languageOptions.forEach(option => {
+        const selected = option.dataset.language === currentLanguage;
+        option.classList.toggle("active", selected);
+        option.setAttribute("aria-checked", String(selected));
+      });
+    }
+
+    function applyLanguage(language = currentLanguage, persist = true) {
+      currentLanguage = SUPPORTED_LANGUAGES.includes(language) ? language : "tr";
+      if (persist) {
+        try { localStorage.setItem(LANGUAGE_STORAGE_KEY, currentLanguage); } catch (_) {}
+      }
+      document.documentElement.lang = currentLanguage;
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const translated = t(element.dataset.i18n);
+        if (translated !== element.dataset.i18n) element.textContent = translated;
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(element => {
+        const translated = element.dataset.i18nHtml.split(".").reduce((entry, part) => entry?.[part], LEGAL_I18N[currentLanguage]);
+        if (typeof translated === "string") element.innerHTML = translated;
+      });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach(element => {
+        element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach(element => {
+        element.setAttribute("title", t(element.dataset.i18nTitle));
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        element.setAttribute("placeholder", t(element.dataset.i18nPlaceholder));
+      });
+
+      document.title = t("meta.title");
+      const meta = (selector, key) => document.querySelector(selector)?.setAttribute("content", t(key));
+      meta('meta[name="description"]', "meta.description");
+      meta('meta[property="og:title"]', "meta.title");
+      meta('meta[property="og:description"]', "meta.description");
+      meta('meta[property="og:locale"]', currentLanguage === "en" ? "meta.localeEn" : "meta.localeTr");
+      meta('meta[name="twitter:title"]', "meta.title");
+      meta('meta[name="twitter:description"]', "meta.description");
+      const schemaElement = document.querySelector('script[type="application/ld+json"]');
+      if (schemaElement) {
+        try {
+          const schema = JSON.parse(schemaElement.textContent);
+          schema.description = t("meta.schemaDescription");
+          schema.inLanguage = currentLanguage;
+          schemaElement.textContent = JSON.stringify(schema, null, 2);
+        } catch (_) {}
+      }
+      if (typeof modeLabels !== "undefined") Object.assign(modeLabels, {all: t("mode.all"), super: t("mode.super"), gourmet: t("mode.gourmet")});
+      if (typeof playModeLabels !== "undefined") Object.assign(playModeLabels, {local: t("session.local"), bot: t("session.bot"), private: t("session.private"), ranked: t("session.ranked")});
+      if (typeof durationLabels !== "undefined") Object.assign(durationLabels, {0: t("duration.0"), 15: t("duration.15Short"), 30: t("duration.30Short"), 60: t("duration.60Short")});
+      renderLanguagePicker();
+      if (typeof renderMode === "function") renderMode();
+      if (typeof renderSessionState === "function") renderSessionState();
+      if (typeof renderTurn === "function") renderTurn();
+      if (typeof renderAccount === "function") renderAccount();
+      if (typeof renderNewMatchRequestPrompt === "function") renderNewMatchRequestPrompt();
+      if (ui.authDialog?.open && typeof showAuthPane === "function") {
+        const pane = !ui.profilePane.hidden ? "profile" : !ui.verifyForm.hidden ? "verify" : !ui.registerForm.hidden ? "register" : "login";
+        showAuthPane(pane);
+      }
+    }
+
+    function setLanguage(language) {
+      if (!SUPPORTED_LANGUAGES.includes(language)) return;
+      applyLanguage(language);
+      closeLanguageMenu();
+    }
 
     function clean(value) {
       return String(value ?? "").replace(/\s+/g, " ").trim();
+    }
+
+    function nonNegativeCount(value, fallback = 0) {
+      const parsed = Number(value);
+      return Number.isFinite(parsed) ? Math.max(0, Math.round(parsed)) : fallback;
+    }
+
+    function formatCount(value) {
+      return nonNegativeCount(value).toLocaleString(currentLanguage === "en" ? "en-US" : "tr-TR");
+    }
+
+    function renderOnlineStats() {
+      if (!ui.onlineCounter) return;
+      const {players, activeMatches, waiting} = state.online;
+      ui.onlineCount.textContent = formatCount(players);
+      ui.onlineActiveMatches.textContent = formatCount(activeMatches);
+      ui.onlineWaiting.textContent = formatCount(waiting);
+      ui.onlineTooltip.setAttribute("aria-hidden", "true");
+      ui.onlineCounter.setAttribute("aria-label", t("online.ariaLabel", {
+        players: formatCount(players), activeMatches: formatCount(activeMatches), waiting: formatCount(waiting)
+      }));
+    }
+
+    function setOnlineStats(payload, connected = true) {
+      const current = state.online;
+      current.players = nonNegativeCount(payload?.online ?? payload?.players, current.players);
+      current.activeMatches = nonNegativeCount(payload?.active_matches ?? payload?.activeMatches, current.activeMatches);
+      current.waiting = nonNegativeCount(payload?.waiting, current.waiting);
+      current.connected = connected;
+      renderOnlineStats();
+    }
+
+    async function refreshOnlineStats() {
+      if (state.online.loading) return;
+      state.online.loading = true;
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 7000);
+      try {
+        const response = await fetch("/api/online-stats", {
+          cache: "no-store",
+          headers: {Accept: "application/json"},
+          signal: controller.signal
+        });
+        if (!response.ok) throw new Error(`online-stats HTTP ${response.status}`);
+        setOnlineStats(await response.json(), true);
+      } catch (_) {
+        // Static deployments may not expose the optional stats endpoint; keep the
+        // last known value and show the current visitor as the local fallback.
+        if (!state.online.connected) setOnlineStats({online: 1, active_matches: 0, waiting: 0}, false);
+      } finally {
+        window.clearTimeout(timeout);
+        state.online.loading = false;
+      }
     }
 
     function normalized(value) {
@@ -117,7 +440,7 @@
     }
 
     function validatePlayers(raw) {
-      if (!Array.isArray(raw)) throw new Error("JSON kök değeri bir dizi olmalı.");
+      if (!Array.isArray(raw)) throw new Error(t("errors.invalidPlayers"));
       const byId = new Map();
       raw.forEach((item, index) => {
         if (!item || typeof item !== "object") return;
@@ -130,7 +453,7 @@
         else byId.set(id, {id, name, teams, nat: clean(item.nat)});
       });
       const result = [...byId.values()];
-      if (result.length < 2) throw new Error("Kullanılabilir oyuncu kaydı bulunamadı.");
+      if (result.length < 2) throw new Error(t("errors.noPlayers"));
       return result;
     }
 
@@ -232,7 +555,7 @@
           }
         }
       }
-      throw new Error("Bu veri içinde eksiksiz bir 3×3 takım kesişimi bulunamadı.");
+      throw new Error(t("errors.noBoard"));
     }
 
     function hueFor(team) {
@@ -256,8 +579,8 @@
     }
 
     function teamBox(team, isRow = false) {
-      return `<div class="team ${isRow ? "row" : ""}" role="${isRow ? "rowheader" : "columnheader"}">
-        ${badge(team)}<span class="team-name" title="${escapeHtml(team)}">${escapeHtml(team)}</span>
+      return `<div class="team ${isRow ? "row" : ""}" role="${isRow ? "rowheader" : "columnheader"}" translate="no">
+        ${badge(team)}<span class="team-name notranslate" translate="no" title="${escapeHtml(team)}">${escapeHtml(team)}</span>
       </div>`;
     }
 
@@ -284,11 +607,11 @@
     }
 
     function playerName(mark) {
-      if (state.session.playMode === "bot") return mark === botSymbol() ? "Bot" : (state.auth.user?.username || "Sen");
+      if (state.session.playMode === "bot") return mark === botSymbol() ? t("player.bot") : (state.auth.user?.username || t("player.you"));
       if (["private", "ranked"].includes(state.session.playMode)) {
-        return mark === state.session.localMark ? (state.auth.user?.username || "Sen") : (state.session.opponent?.username || "Rakip");
+        return mark === state.session.localMark ? (state.auth.user?.username || t("player.you")) : (state.session.opponent?.username || t("player.opponent"));
       }
-      return playerLabels[mark];
+      return mark === "X" ? t("player.a") : t("player.b");
     }
 
     function isHumanTurn() {
@@ -300,7 +623,7 @@
     function renderBoard() {
       const modeName = modeLabels[state.mode];
       ui.board.dataset.mode = state.mode;
-      ui.board.setAttribute("aria-label", `${modeName} Futbol XOX oyun tahtası`);
+      ui.board.setAttribute("aria-label", t("game.modeBoard", {mode: modeName}));
       ui.board.dataset.intersectionCounts = state.rows
         .flatMap(row => state.cols.map(col => (state.pairPlayers.get(pairKey(row, col)) || []).length))
         .join(",");
@@ -315,10 +638,10 @@
           square.className = `square${move ? ` ${move.mark.toLowerCase()}${state.lastMove === index ? " just-played" : ""}` : ""}`;
           square.dataset.index = index;
           square.setAttribute("role", "gridcell");
-          square.setAttribute("aria-label", move ? `${row}, ${col}: ${playerLabels[move.mark]} Oyuncusu, ${move.player}` : `${row} ve ${col} kesişimi`);
+          square.setAttribute("aria-label", move ? `${row}, ${col}: ${playerName(move.mark)}, ${move.player}` : `${row} ${t("game.and")} ${col} ${t("game.intersectionShort")}`);
           square.disabled = Boolean(move) || state.gameOver || !isHumanTurn();
           square.innerHTML = move
-            ? `${moveVisual(move.mark)}<span class="answer" title="${escapeHtml(move.player)}">${escapeHtml(move.player)}</span>`
+            ? `${moveVisual(move.mark)}<span class="answer notranslate" translate="no" title="${escapeHtml(move.player)}">${escapeHtml(move.player)}</span>`
             : `<span class="plus" aria-hidden="true">＋</span>`;
           square.addEventListener("click", () => openDialog(index));
           ui.board.appendChild(square);
@@ -333,8 +656,8 @@
       if (!ui.scoreMarkX.hasChildNodes()) ui.scoreMarkX.innerHTML = moveVisual("X");
       if (!ui.scoreMarkO.hasChildNodes()) ui.scoreMarkO.innerHTML = moveVisual("O");
       if (!state.gameOver) {
-        ui.turnTitle.textContent = `${playerName(state.current)} Oyuncusu`;
-        ui.turnHint.textContent = isHumanTurn() ? "Bir kesişim karesi seç" : "Rakibin hamlesi bekleniyor";
+        ui.turnTitle.textContent = playerName(state.current);
+        ui.turnHint.textContent = isHumanTurn() ? t("game.selectIntersection") : t("game.waitOpponent");
       }
       ui.scoreX.textContent = state.score.X;
       ui.scoreO.textContent = state.score.O;
@@ -359,14 +682,14 @@
         clearTimeout(moveAnimationTimer);
         state.round += 1;
         const modeName = modeLabels[state.mode];
-        ui.round.textContent = `Maç ${String(state.round).padStart(2,"0")} · ${modeName}`;
+        ui.round.textContent = t("game.round", {round: String(state.round).padStart(2, "0"), mode: modeName});
         renderBoard();
         renderTurn();
         renderSessionState();
         startTurnTimer();
         scheduleBotTurn();
         broadcastBoardSync();
-        if (showMessage) toast("Yeni geçerli tahta hazır.", "note");
+        if (showMessage) toast(t("game.newBoard"), "note");
       } catch (error) {
         ui.board.innerHTML = `<div class="loading">${escapeHtml(error.message)}</div>`;
         toast(error.message, "bad", 4500);
@@ -378,7 +701,7 @@
       ui.modeButtons.forEach(button => {
         button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
         button.disabled = rankedModeLocked;
-        button.title = rankedModeLocked ? "Rekabetçi eşleşmede oyun modu sabittir." : "";
+        button.title = rankedModeLocked ? t("ranked.modeLocked") : "";
       });
     }
 
@@ -401,13 +724,13 @@
       syncModeUrl();
       if (!state.players.length) return;
       newGame(false);
-      if (showMessage) toast(`${modeLabels[mode]} modu açıldı.`, "note");
+      if (showMessage) toast(t("mode.changed", {mode: modeLabels[mode]}), "note");
     }
 
     function setMode(mode) {
       if (!Object.hasOwn(modeLabels, mode) || mode === state.mode) return;
       if (state.session.playMode === "ranked") {
-        toast("Rekabetçi eşleşmede oyun modu sabittir.", "note");
+        toast(t("ranked.modeLocked"), "note");
         return;
       }
       if (state.session.playMode === "private" && state.session.opponent) {
@@ -420,14 +743,14 @@
     function openDialog(index) {
       if (state.gameOver || state.cells[index]) return;
       if (!isHumanTurn()) {
-        toast("Şu anda rakibin sırası.", "note");
+        toast(t("game.waitOpponent"), "note");
         return;
       }
       state.selected = index;
       const row = state.rows[Math.floor(index / 3)];
       const col = state.cols[index % 3];
-      ui.modalKicker.textContent = `${playerLabels[state.current]} Oyuncusu hamlesi`;
-      ui.matchup.innerHTML = `<div class="match-team">${badge(row)}<span class="team-name">${escapeHtml(row)}</span></div><span class="versus">×</span><div class="match-team">${badge(col)}<span class="team-name">${escapeHtml(col)}</span></div>`;
+      ui.modalKicker.textContent = `${playerName(state.current)} ${t("game.moveSuffix")}`;
+      ui.matchup.innerHTML = `<div class="match-team" translate="no">${badge(row)}<span class="team-name notranslate" translate="no">${escapeHtml(row)}</span></div><span class="versus">×</span><div class="match-team" translate="no">${badge(col)}<span class="team-name notranslate" translate="no">${escapeHtml(col)}</span></div>`;
       ui.input.value = "";
       ui.error.textContent = "";
       resetSuggestions();
@@ -495,7 +818,8 @@
         option.setAttribute("aria-selected", "false");
 
         const name = document.createElement("span");
-        name.className = "suggestion-name";
+        name.className = "suggestion-name notranslate";
+        name.setAttribute("translate", "no");
         name.textContent = player.name;
         option.append(name);
         option.addEventListener("mousedown", event => event.preventDefault());
@@ -542,7 +866,7 @@
         state.lastMove = null;
         ui.board.querySelector(`[data-index="${index}"]`)?.classList.remove("just-played");
       }, 950);
-      toast(`${answerName} doğru cevap!`, "good");
+      toast(t("game.correct", {name: answerName}), "good");
       const sharedDeadline = nextDeadline || (state.session.playMode === "private" ? Date.now() + 15_000 : null);
       if (!remote) broadcastGameEvent({kind: "answer", index, mark: playedBy, player: answerName, deadline: sharedDeadline});
       if (!finishIfNeeded()) switchTurn(sharedDeadline);
@@ -553,15 +877,15 @@
       if (!remote) broadcastGameEvent({kind: "pass", index, mark: playedBy, player: "", deadline: sharedDeadline});
       switchTurn(sharedDeadline);
       showWrongFeedback(index);
-      ui.turnHint.textContent = `${playerName(playedBy)} yanlış cevap verdi`;
-      toast(value ? `${value} bu kesişimde bulunamadı. Sıra geçti.` : `${playerName(playedBy)} pas geçti.`, "bad");
+      ui.turnHint.textContent = t("game.wrong", {name: playerName(playedBy)});
+      toast(value ? t("game.notFound", {value}) : t("game.pass", {name: playerName(playedBy)}), "bad");
     }
 
     function submitAnswer(event) {
       event.preventDefault();
       const value = clean(ui.input.value);
       if (!value) {
-        ui.error.textContent = "Bir futbolcu adı yazmalısın.";
+        ui.error.textContent = t("game.emptyAnswer");
         ui.input.focus();
         return;
       }
@@ -578,7 +902,7 @@
 
       if (state.session.playMode === "ranked") {
         sendSocket({type: "ranked_answer", match_id: state.session.matchId, index, player_id: answer?.id || null});
-        toast("Cevabın sunucuya gönderildi.", "note");
+        toast(t("game.submitted"), "note");
         return;
       }
 
@@ -607,7 +931,7 @@
       const burst = document.createElement("span");
       burst.className = "invalid-burst";
       burst.setAttribute("aria-hidden", "true");
-      burst.innerHTML = "<b>GEÇERSİZ</b>";
+      burst.innerHTML = `<b>${escapeHtml(t("game.invalid"))}</b>`;
       square.appendChild(burst);
       setTimeout(() => {
         square.classList.remove("wrong-flash");
@@ -668,8 +992,8 @@
         span.style.setProperty("--letter-delay", `${((index + 1) * .05).toFixed(2)}s`);
         return span;
       }));
-      ui.resultTitle.textContent = hasWinner ? `${winnerName} Oyuncusu Kazandı` : "Oyun Bitti! Berabere";
-      ui.resultCopy.textContent = state.session.resultReason || (hasWinner ? "Üçlü seri tamamlandı." : "Tahtada boş kare kalmadı.");
+      ui.resultTitle.textContent = hasWinner ? t("game.won", {name: winnerName}) : t("game.gameOverDraw");
+      ui.resultCopy.textContent = state.session.resultReason || (hasWinner ? t("game.triple") : t("game.boardFull"));
 
       if (!ui.resultDialog.open) ui.resultDialog.showModal();
       if (!hasWinner) return;
@@ -682,6 +1006,12 @@
         revealLetters();
       };
       runner.addEventListener("animationend", onTravelEnd);
+      requestAnimationFrame(() => {
+        const target = ui.resultSymbol.getBoundingClientRect();
+        ui.resultDialog.style.setProperty("--goal-ball-target-x", `${target.left + target.width / 2}px`);
+        ui.resultDialog.style.setProperty("--goal-ball-target-y", `${target.top + target.height / 2}px`);
+        runner.classList.add("is-ready");
+      });
     }
 
     function scheduleResultDialog(mark, delay = 0) {
@@ -703,10 +1033,10 @@
         renderBoard();
         line.forEach(index => ui.board.querySelector(`[data-index="${index}"]`)?.classList.add("win"));
         showWinCelebration(line, state.current);
-        ui.turnTitle.textContent = `${playerName(state.current)} Oyuncusu kazandı!`;
-        ui.turnHint.textContent = "Üçlü tamamlandı";
+        ui.turnTitle.textContent = t("game.winner", {name: playerName(state.current)});
+        ui.turnHint.textContent = t("game.tripleShort");
         renderTurn();
-        toast(`${playerName(state.current)} Oyuncusu maçı kazandı!`, "good", 3600);
+        toast(t("game.winner", {name: playerName(state.current)}), "good", 3600);
         return true;
       }
       if (state.cells.every(Boolean)) {
@@ -716,10 +1046,10 @@
         state.session.lastWinnerMark = null;
         renderBoard();
         ui.turnMark.textContent = "=";
-        ui.turnTitle.textContent = "Berabere";
-        ui.turnHint.textContent = "Tahtada boş kare kalmadı";
+        ui.turnTitle.textContent = t("game.draw");
+        ui.turnHint.textContent = t("game.boardFull");
         scheduleResultDialog(null, 240);
-        toast("Maç berabere bitti.", "note");
+        toast(t("game.matchDraw"), "note");
         return true;
       }
       return false;
@@ -737,8 +1067,8 @@
     }
 
     function showDatasetError(error) {
-      const message = `Oyuncu verisi yüklenemedi: ${error.message}`;
-      ui.board.innerHTML = `<div class="loading">${escapeHtml(message)}<br>Oyunu yerel HTTP sunucusu üzerinden aç.</div>`;
+      const message = t("game.dataError", {error: error.message});
+      ui.board.innerHTML = `<div class="loading">${escapeHtml(message)}<br>${escapeHtml(t("game.localHttp"))}</div>`;
       toast(message, "bad", 5200);
     }
 
@@ -786,9 +1116,9 @@
     function renderAccount() {
       const user = state.auth.user;
       ui.accountAvatar.textContent = user ? authInitials(user.username) : "M";
-      ui.accountName.textContent = user?.username || "Misafir";
+      ui.accountName.textContent = user?.username || t("account.guest");
       ui.accountHint.textContent = user ? `🏆 ${user.elo_rating} ELO` : "";
-      ui.identityChip.setAttribute("aria-label", user ? `${user.username}, ${user.elo_rating} ELO` : "Misafir oyuncu");
+      ui.identityChip.setAttribute("aria-label", user ? `${user.username}, ${user.elo_rating} ELO` : t("account.guestPlayer"));
       ui.identityChip.classList.toggle("signed-in", Boolean(user));
       ui.accountBtn.hidden = Boolean(user);
       ui.headerLogoutBtn.hidden = !user;
@@ -813,7 +1143,7 @@
       ui.verifyForm.hidden = name !== "verify";
       ui.profilePane.hidden = !profile;
       ui.authTabButtons.forEach(button => button.classList.toggle("active", button.dataset.authTab === name));
-      const titles = {login: "Giriş Yap", register: "Kayıt Ol", verify: "E-postanı Doğrula", profile: "Kullanıcı Profili"};
+      const titles = {login: t("auth.login"), register: t("auth.register"), verify: t("auth.verifyTitle"), profile: t("auth.profile")};
       ui.authTitle.textContent = titles[name] || titles.login;
       if (name === "login") requestAnimationFrame(() => ui.loginIdentifier.focus());
       if (name === "register") requestAnimationFrame(() => ui.registerUsername.focus());
@@ -832,18 +1162,18 @@
     }
 
     function requireSupabase() {
-      if (!supabase) throw new Error("Supabase istemcisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.");
+      if (!supabase) throw new Error(t("errors.supabaseClient"));
       return supabase;
     }
 
     async function openLeaderboard() {
       closeDialog();
-      ui.leaderboardBody.innerHTML = '<tr><td class="leaderboard-empty" colspan="4">Sıralama yükleniyor…</td></tr>';
+      ui.leaderboardBody.innerHTML = `<tr><td class="leaderboard-empty" colspan="4">${escapeHtml(t("ranked.loading"))}</td></tr>`;
       setFormStatus(ui.leaderboardStatus);
       if (!ui.leaderboardDialog.open) ui.leaderboardDialog.showModal();
       try {
         const {data, error} = await requireSupabase().rpc("get_ranked_leaderboard", {p_limit: 50});
-        if (error) throw new Error(authErrorMessage(error, "ELO sıralaması yüklenemedi."));
+        if (error) throw new Error(authErrorMessage(error, t("errors.eloLeaderboard")));
         const rows = Array.isArray(data) ? data : [];
         ui.leaderboardBody.innerHTML = rows.length ? rows.map(row => {
           const current = currentUserProfile && clean(row.username) === clean(currentUserProfile.username);
@@ -853,9 +1183,9 @@
             <td class="leaderboard-elo">${Number(row.elo_rating || 0)}</td>
             <td>${Number(row.wins || 0)} / ${Number(row.losses || 0)}</td>
           </tr>`;
-        }).join("") : '<tr><td class="leaderboard-empty" colspan="4">Henüz sıralanacak oyuncu yok.</td></tr>';
+        }).join("") : `<tr><td class="leaderboard-empty" colspan="4">${escapeHtml(t("leaderboard.empty"))}</td></tr>`;
       } catch (error) {
-        ui.leaderboardBody.innerHTML = '<tr><td class="leaderboard-empty" colspan="4">Sıralama şu anda kullanılamıyor.</td></tr>';
+        ui.leaderboardBody.innerHTML = `<tr><td class="leaderboard-empty" colspan="4">${escapeHtml(t("leaderboard.unavailable"))}</td></tr>`;
         setFormStatus(ui.leaderboardStatus, error.message);
       }
     }
@@ -867,38 +1197,38 @@
         client.rpc("get_my_ranked_stats"),
         client.rpc("get_my_ranked_history", {p_limit: 10})
       ]);
-      if (statsResponse.error) throw new Error(authErrorMessage(statsResponse.error, "Ranked istatistikleri yüklenemedi."));
-      if (historyResponse.error) throw new Error(authErrorMessage(historyResponse.error, "Maç geçmişi yüklenemedi."));
+      if (statsResponse.error) throw new Error(authErrorMessage(statsResponse.error, t("errors.rankedStats")));
+      if (historyResponse.error) throw new Error(authErrorMessage(historyResponse.error, t("errors.matchHistory")));
       const stats = Array.isArray(statsResponse.data) ? statsResponse.data[0] : statsResponse.data;
       ui.profilePlayed.textContent = Number(stats?.matches_played || 0);
       ui.profileWins.textContent = Number(stats?.wins || 0);
       ui.profileLosses.textContent = Number(stats?.losses || 0);
-      ui.profileWinRate.textContent = `%${Number(stats?.win_rate || 0).toLocaleString("tr-TR")}`;
+      ui.profileWinRate.textContent = `%${Number(stats?.win_rate || 0).toLocaleString(currentLanguage === "en" ? "en-US" : "tr-TR")}`;
       const history = Array.isArray(historyResponse.data) ? historyResponse.data : [];
       ui.profileMatchHistory.innerHTML = history.length ? history.map(match => {
         const delta = Number(match.rating_delta || 0);
-        const date = new Date(match.played_at).toLocaleString("tr-TR", {dateStyle: "short", timeStyle: "short"});
+        const date = new Date(match.played_at).toLocaleString(currentLanguage === "en" ? "en-US" : "tr-TR", {dateStyle: "short", timeStyle: "short"});
         return `<div class="history-row" title="${escapeHtml(date)}">
-          <span class="history-result ${match.is_winner ? "win" : "loss"}">${match.is_winner ? "GALİP" : "MAĞLUP"}</span>
-          <span class="history-opponent">${escapeHtml(match.opponent_username || "Rakip")}</span>
+          <span class="history-result ${match.is_winner ? "win" : "loss"}">${match.is_winner ? t("history.win") : t("history.loss")}</span>
+          <span class="history-opponent notranslate" translate="no">${escapeHtml(match.opponent_username || t("history.opponent"))}</span>
           <span class="history-delta ${delta >= 0 ? "positive" : "negative"}">${delta > 0 ? "+" : ""}${delta}</span>
         </div>`;
-      }).join("") : "<p>Henüz ranked maç yok.</p>";
+      }).join("") : `<p>${escapeHtml(t("stats.noMatches"))}</p>`;
     }
 
-    function authErrorMessage(error, fallback = "İşlem tamamlanamadı.") {
+    function authErrorMessage(error, fallback = t("errors.generic")) {
       const message = clean(error?.message || error?.error_description || "");
       const lowered = message.toLocaleLowerCase("tr-TR");
       if (error?.code === "PGRST205" || lowered.includes("profiles") && lowered.includes("schema cache")) {
-        return "Supabase profiles tablosu henüz kurulmamış. supabase_schema.sql dosyasını Supabase SQL Editor'da bir kez çalıştır.";
+        return t("auth.profilesMissing");
       }
       if (error?.code === "PGRST202" && lowered.includes("delete_own_account")) {
-        return "Hesap silme fonksiyonu henüz kurulmamış. Güncel supabase_schema.sql dosyasını Supabase SQL Editor'da çalıştır.";
+        return t("auth.deleteFunctionMissing");
       }
-      if (lowered.includes("invalid login credentials")) return "Kullanıcı adı/e-posta veya şifre hatalı.";
-      if (lowered.includes("email not confirmed")) return "Önce e-postana gönderilen doğrulama bağlantısını açmalısın.";
-      if (lowered.includes("user already registered")) return "Bu e-posta adresiyle zaten bir hesap var.";
-      if (lowered.includes("rate limit")) return "Çok fazla istek gönderildi. Lütfen kısa bir süre sonra tekrar dene.";
+      if (lowered.includes("invalid login credentials")) return t("auth.invalidCredentials");
+      if (lowered.includes("email not confirmed")) return t("auth.emailNotConfirmed");
+      if (lowered.includes("user already registered")) return t("auth.alreadyRegistered");
+      if (lowered.includes("rate limit")) return t("auth.rateLimit");
       return message || fallback;
     }
 
@@ -910,17 +1240,17 @@
       const client = requireSupabase();
       const cleanUsername = clean(username);
       const cleanEmail = clean(email).toLocaleLowerCase("tr-TR");
-      if (!legalAccepted) throw new Error("Lütfen sözleşme ve KVKK metnini onaylayın.");
-      if (password !== passwordConfirm) throw new Error("Şifreler eşleşmiyor.");
-      if (password.length < 8) throw new Error("Şifre en az 8 karakter olmalı.");
+      if (!legalAccepted) throw new Error(t("auth.legalRequired"));
+      if (password !== passwordConfirm) throw new Error(t("auth.passwordsMismatch"));
+      if (password.length < 8) throw new Error(t("auth.passwordMin"));
       if (!/^[\p{L}\p{N}_.-]{3,24}$/u.test(cleanUsername)) {
-        throw new Error("Kullanıcı adı 3-24 karakter olmalı; harf, sayı, nokta, tire ve alt çizgi kullanılabilir.");
+        throw new Error(t("auth.usernameInvalid"));
       }
 
       const {data: usernameAvailable, error: lookupError} = await client
         .rpc("is_username_available", {p_username: cleanUsername});
       if (lookupError) throw new Error(authErrorMessage(lookupError));
-      if (!usernameAvailable) throw new Error("Bu kullanıcı adı zaten kullanılıyor.");
+      if (!usernameAvailable) throw new Error(t("auth.usernameTaken"));
 
       const {data, error} = await client.auth.signUp({
         email: cleanEmail,
@@ -936,7 +1266,7 @@
           emailRedirectTo: authRedirectUrl()
         }
       });
-      if (error) throw new Error(authErrorMessage(error, "Kayıt sırasında bir hata oluştu."));
+      if (error) throw new Error(authErrorMessage(error, t("errors.signup")));
       return data;
     }
 
@@ -946,13 +1276,13 @@
       if (!targetEmail.includes("@")) {
         const {data: profileEmail, error: profileError} = await client
           .rpc("resolve_login_email", {p_username: targetEmail});
-        if (profileError) throw new Error(authErrorMessage(profileError, "Kullanıcı adı aranamadı."));
-        if (!profileEmail) throw new Error("Bu kullanıcı adına ait bir hesap bulunamadı.");
+        if (profileError) throw new Error(authErrorMessage(profileError, t("errors.usernameLookup")));
+        if (!profileEmail) throw new Error(t("auth.usernameMissing"));
         targetEmail = profileEmail;
       }
 
       const {data, error} = await client.auth.signInWithPassword({email: targetEmail, password});
-      if (error) throw new Error(authErrorMessage(error, "Giriş başarısız."));
+      if (error) throw new Error(authErrorMessage(error, t("errors.login")));
       state.auth.session = data.session;
       await fetchUserProfile(data.user.id);
       return data;
@@ -965,7 +1295,7 @@
         .select("id, username, email, elo_rating, created_at")
         .eq("id", userId)
         .single();
-      if (error) throw new Error(authErrorMessage(error, "Profil bilgisi yüklenemedi."));
+      if (error) throw new Error(authErrorMessage(error, t("errors.profile")));
       currentUserProfile = {...data, elo_rating: Number(data.elo_rating ?? 1000)};
       updateUIForLoggedInUser();
       if (recoveredEloUserId !== userId) {
@@ -982,30 +1312,30 @@
       if (!currentUserProfile) return {matchesApplied: 0, pointChange: 0};
       const client = requireSupabase();
       const {data, error} = await client.rpc("apply_pending_match_elos");
-      if (error) throw new Error(authErrorMessage(error, "Bekleyen ELO sonuçları alınamadı."));
+      if (error) throw new Error(authErrorMessage(error, t("errors.pendingElo")));
       const result = Array.isArray(data) ? data[0] : data;
       const matchesApplied = Number(result?.matches_applied ?? 0);
       const pointChange = Number(result?.point_change ?? 0);
       if (result) currentUserProfile.elo_rating = Number(result.new_elo ?? currentUserProfile.elo_rating);
       updateUIForLoggedInUser();
       if (matchesApplied > 0) {
-        toast(`${matchesApplied} bekleyen maç işlendi · ${pointChange > 0 ? "+" : ""}${pointChange} ELO`, pointChange >= 0 ? "good" : "bad", 5200);
+        toast(t("auth.eloApplied", {count: matchesApplied, delta: `${pointChange > 0 ? "+" : ""}${pointChange}`}), pointChange >= 0 ? "good" : "bad", 5200);
       }
       return {matchesApplied, pointChange, newElo: currentUserProfile.elo_rating};
     }
 
     async function deleteOwnAccount() {
       if (!currentUserProfile) return;
-      const confirmed = window.confirm("Bunu yapmak istediğinize emin misiniz? Bu işlem geri alınamaz.");
+      const confirmed = window.confirm(t("auth.accountDeleteConfirm"));
       if (!confirmed) return;
 
       const client = requireSupabase();
       ui.deleteAccountBtn.disabled = true;
-      setFormStatus(ui.deleteAccountStatus, "Hesap ve ilişkili veriler siliniyor…");
+      setFormStatus(ui.deleteAccountStatus, t("auth.accountDeleting"));
       try {
         await leaveRealtimeRoom(true);
         const {error} = await client.rpc("delete_own_account");
-        if (error) throw new Error(authErrorMessage(error, "Hesap silinemedi."));
+        if (error) throw new Error(authErrorMessage(error, t("errors.accountDelete")));
 
         try { await client.auth.signOut({scope: "local"}); } catch (_) {}
         state.auth.session = null;
@@ -1015,7 +1345,7 @@
         reconnectSocket();
         renderAccount();
         closeAuth();
-        toast("Hesabın ve ilişkili verilerin kalıcı olarak silindi.", "good", 5200);
+        toast(t("auth.accountDeleted"), "good", 5200);
       } catch (error) {
         setFormStatus(ui.deleteAccountStatus, error.message);
       } finally {
@@ -1024,18 +1354,18 @@
     }
 
     async function updateMatchElo(isWinner, matchId = state.session.matchId) {
-      if (!currentUserProfile) throw new Error("ELO güncellemek için giriş yapmalısın.");
-      if (!matchId) throw new Error("ELO güncellemesi için geçerli maç kimliği bulunamadı.");
+      if (!currentUserProfile) throw new Error(t("errors.eloLogin"));
+      if (!matchId) throw new Error(t("errors.eloMatchId"));
       const client = requireSupabase();
       const {data, error} = await client.rpc("apply_match_elo", {p_match_id: String(matchId)});
-      if (error) throw new Error(authErrorMessage(error, "ELO puanı güncellenemedi."));
+      if (error) throw new Error(authErrorMessage(error, t("errors.eloUpdate")));
       const result = Array.isArray(data) ? data[0] : data;
-      if (!result) throw new Error("Supabase ELO sonucunu döndürmedi.");
+      if (!result) throw new Error(t("errors.eloResult"));
       const pointChange = Number(result.point_change ?? 0);
       currentUserProfile.elo_rating = Number(result.new_elo ?? currentUserProfile.elo_rating);
       updateUIForLoggedInUser();
       const expectedDirection = isWinner ? pointChange >= 0 : pointChange <= 0;
-      toast(`${pointChange > 0 ? "+" : ""}${pointChange} ELO · Yeni puanın ${currentUserProfile.elo_rating}`, expectedDirection && pointChange > 0 ? "good" : pointChange < 0 ? "bad" : "note", 4800);
+      toast(t("auth.eloUpdated", {delta: `${pointChange > 0 ? "+" : ""}${pointChange}`, elo: currentUserProfile.elo_rating}), expectedDirection && pointChange > 0 ? "good" : pointChange < 0 ? "bad" : "note", 4800);
       return {pointChange, newElo: currentUserProfile.elo_rating};
     }
 
@@ -1043,7 +1373,7 @@
       const client = requireSupabase();
       await leaveRealtimeRoom(true);
       const {error} = await client.auth.signOut();
-      if (error) throw new Error(authErrorMessage(error, "Oturum kapatılamadı."));
+      if (error) throw new Error(authErrorMessage(error, t("errors.logout")));
       state.auth.session = null;
       state.auth.user = null;
       currentUserProfile = null;
@@ -1051,7 +1381,7 @@
       reconnectSocket();
       renderAccount();
       closeAuth();
-      toast("Oturum kapatıldı. Misafir olarak devam edebilirsin.", "note");
+      toast(t("auth.loggedOut"), "note");
     }
 
     async function restoreAuth() {
@@ -1060,7 +1390,7 @@
         return;
       }
       const {data, error} = await supabase.auth.getSession();
-      if (error) throw new Error(authErrorMessage(error, "Oturum bilgisi alınamadı."));
+      if (error) throw new Error(authErrorMessage(error, t("errors.sessionInfo")));
       state.auth.session = data.session;
       if (data.session?.user) await fetchUserProfile(data.session.user.id);
       else {
@@ -1100,12 +1430,12 @@
       setFormStatus(ui.loginStatus);
       const identifier = clean(ui.loginIdentifier.value);
       const password = ui.loginPassword.value;
-      if (!identifier || password.length < 8) return setFormStatus(ui.loginStatus, "Bilgilerini eksiksiz gir.");
+      if (!identifier || password.length < 8) return setFormStatus(ui.loginStatus, t("auth.loginMissing"));
       try {
         await loginUser(identifier, password);
         closeAuth();
         reconnectSocket();
-        toast(`Hoş geldin, ${currentUserProfile.username}.`, "good");
+        toast(t("auth.welcome", {name: currentUserProfile.username}), "good");
         if (state.auth.pendingIntent === "ranked") {
           state.auth.pendingIntent = null;
           startRankedFlow();
@@ -1122,9 +1452,9 @@
       const email = clean(ui.registerEmail.value);
       const password = ui.registerPassword.value;
       const passwordConfirm = ui.registerPasswordConfirm.value;
-      if (!ui.legalConsent.checked) return setFormStatus(ui.registerStatus, "Lütfen sözleşme ve KVKK metnini onaylayın.");
-      if (password !== passwordConfirm) return setFormStatus(ui.registerStatus, "Şifreler eşleşmiyor.");
-      if (password.length < 8) return setFormStatus(ui.registerStatus, "Şifre en az 8 karakter olmalı.");
+      if (!ui.legalConsent.checked) return setFormStatus(ui.registerStatus, t("auth.legalRequired"));
+      if (password !== passwordConfirm) return setFormStatus(ui.registerStatus, t("auth.passwordsMismatch"));
+      if (password.length < 8) return setFormStatus(ui.registerStatus, t("auth.passwordMin"));
       try {
         const payload = await registerUser(username, email, password, passwordConfirm, ui.legalConsent.checked);
         ui.verifyEmail.value = email;
@@ -1132,11 +1462,11 @@
           state.auth.session = payload.session;
           await fetchUserProfile(payload.session.user.id);
           closeAuth();
-          toast("Hesabın oluşturuldu ve oturumun açıldı.", "good");
+          toast(t("auth.accountCreated"), "good");
           return;
         }
         showAuthPane("verify");
-        setFormStatus(ui.verifyStatus, "Doğrulama bağlantısı gönderildi. Gelen kutunu ve spam klasörünü kontrol et.", true);
+        setFormStatus(ui.verifyStatus, t("auth.verificationSent"), true);
       } catch (error) {
         setFormStatus(ui.registerStatus, error.message);
       }
@@ -1144,15 +1474,15 @@
 
     async function resendVerification() {
       const email = clean(ui.verifyEmail.value);
-      if (!email) return setFormStatus(ui.verifyStatus, "Önce e-posta adresini gir.");
+      if (!email) return setFormStatus(ui.verifyStatus, t("auth.emailRequired"));
       try {
         const {error} = await requireSupabase().auth.resend({
           type: "signup",
           email,
           options: {emailRedirectTo: authRedirectUrl()}
         });
-        if (error) throw new Error(authErrorMessage(error, "Bağlantı yeniden gönderilemedi."));
-        setFormStatus(ui.verifyStatus, "Yeni doğrulama bağlantısı gönderildi.", true);
+        if (error) throw new Error(authErrorMessage(error, t("errors.realtimeConnect")));
+        setFormStatus(ui.verifyStatus, t("auth.verificationResent"), true);
       } catch (error) {
         setFormStatus(ui.verifyStatus, error.message);
       }
@@ -1170,9 +1500,9 @@
       const session = state.session;
       const duration = durationLabels[session.playMode === "ranked" ? 15 : session.duration];
       let detail = `${playModeLabels[session.playMode]} · ${duration}`;
-      if (session.playMode === "bot") detail += ` · ${session.botDifficulty === "easy" ? "Kolay" : session.botDifficulty === "hard" ? "Zor" : "Orta"}`;
+      if (session.playMode === "bot") detail += ` · ${t(`difficulty.${session.botDifficulty}`)}`;
       ui.sessionSummary.textContent = detail;
-      ui.playStateText.textContent = session.playMode === "bot" ? "BOT" : session.playMode === "ranked" ? "RANKED" : session.playMode === "private" ? "ONLINE" : "YEREL 2P";
+      ui.playStateText.textContent = session.playMode === "bot" ? t("session.botCode") : session.playMode === "ranked" ? t("session.rankedCode") : session.playMode === "private" ? t("session.privateCode") : t("session.localCode");
       ui.playModeButtons.forEach(button => button.classList.toggle("active", button.dataset.playMode === session.playMode));
     }
 
@@ -1194,11 +1524,12 @@
       state.session.pendingDuration = state.session.duration || 30;
       ui.durationButtons.forEach(button => button.classList.toggle("selected", Number(button.dataset.duration) === state.session.pendingDuration));
       ui.difficultyWrap.hidden = mode !== "bot";
-      ui.durationLead.textContent = `${playModeLabels[mode]} modu için tur süresini seç.`;
+      ui.durationLead.textContent = t("matchSettings.durationLeadForMode", {mode: playModeLabels[mode]});
       if (!ui.durationDialog.open) ui.durationDialog.showModal();
     }
 
     function startSelectedMode() {
+      clearNewMatchApproval();
       const session = state.session;
       const previousMode = session.playMode;
       session.playMode = session.pendingMode;
@@ -1214,23 +1545,124 @@
       renderSessionState();
       renderMode();
       newGame(false);
-      toast(`${playModeLabels[session.playMode]} modu başladı.`, "note");
+      toast(t("session.started", {mode: playModeLabels[session.playMode]}), "note");
+    }
+
+    const NEW_MATCH_APPROVAL_MS = 30_000;
+
+    function clearNewMatchApproval(closeDialog = true) {
+      clearInterval(newMatchRequestTimer);
+      newMatchRequestTimer = null;
+      state.session.newMatchRequest = null;
+      if (closeDialog && ui.newMatchRequestDialog.open) ui.newMatchRequestDialog.close();
+      renderNewMatchControls();
+    }
+
+    function renderNewMatchControls() {
+      const pending = Boolean(state.session.newMatchRequest);
+      [ui.newBtn, ui.replayBtn].forEach(button => {
+        if (!button) return;
+        button.disabled = pending;
+        button.setAttribute("aria-disabled", String(pending));
+      });
+    }
+
+    function renderNewMatchRequestPrompt() {
+      const request = state.session.newMatchRequest;
+      if (!request || request.direction !== "incoming") return;
+      const seconds = Math.max(0, Math.ceil((request.expiresAt - Date.now()) / 1000));
+      ui.newMatchRequestCopy.textContent = t("newMatch.incoming", {name: request.requester, seconds});
+      if (seconds <= 0) {
+        clearNewMatchApproval();
+        toast(t("newMatch.expired"), "note");
+      }
+    }
+
+    function setNewMatchApproval(request) {
+      clearInterval(newMatchRequestTimer);
+      const expiresAt = Number(request?.expiresAt) || Date.now() + NEW_MATCH_APPROVAL_MS;
+      state.session.newMatchRequest = {...request, expiresAt};
+      renderNewMatchControls();
+      const expireLocally = () => {
+        if (state.session.newMatchRequest?.id !== request.id) return;
+        clearNewMatchApproval();
+        toast(t("newMatch.expired"), "note");
+      };
+      if (request.direction === "incoming") {
+        renderNewMatchRequestPrompt();
+        if (!ui.newMatchRequestDialog.open) ui.newMatchRequestDialog.showModal();
+        newMatchRequestTimer = setInterval(renderNewMatchRequestPrompt, 500);
+      } else {
+        newMatchRequestTimer = setTimeout(expireLocally, Math.max(0, expiresAt - Date.now()));
+      }
+    }
+
+    function requestOnlineNewMatch() {
+      const session = state.session;
+      if (session.newMatchRequest) {
+        toast(t("newMatch.pending"), "note");
+        return;
+      }
+      const privateMatch = session.playMode === "private" && session.roomCode && session.opponent;
+      const rankedMatch = session.playMode === "ranked" && session.matchId && !state.gameOver;
+      if (!privateMatch && !rankedMatch) {
+        toast(t("newMatch.unavailable"), "note");
+        return;
+      }
+      const requestId = globalThis.crypto?.randomUUID?.() || `rematch-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      const protocol = privateMatch ? "private" : "ranked";
+      setNewMatchApproval({id: requestId, direction: "outgoing", protocol, expiresAt: Date.now() + NEW_MATCH_APPROVAL_MS});
+      const sent = sendSocket({
+        type: protocol === "private" ? "private_new_match_request" : "ranked_new_match_request",
+        request_id: requestId,
+        ...(protocol === "ranked" ? {match_id: session.matchId} : {})
+      });
+      if (!sent) {
+        clearNewMatchApproval();
+        toast(t("newMatch.sendFailed"), "bad");
+        return;
+      }
+      toast(t("newMatch.sent", {seconds: 30}), "note", 4200);
+    }
+
+    function respondToNewMatchRequest(accepted) {
+      const request = state.session.newMatchRequest;
+      if (!request || request.direction !== "incoming") return;
+      if (ui.newMatchRequestDialog.open) ui.newMatchRequestDialog.close();
+      setNewMatchApproval({...request, direction: "responding"});
+      const sent = sendSocket({
+        type: request.protocol === "private" ? "private_new_match_response" : "ranked_new_match_response",
+        request_id: request.id,
+        accepted: Boolean(accepted),
+        ...(request.protocol === "ranked" ? {match_id: state.session.matchId} : {})
+      });
+      if (!sent) {
+        clearNewMatchApproval(false);
+        toast(t("newMatch.sendFailed"), "bad");
+      }
     }
 
     function requestNewMatch() {
+      const onlineWithOpponent = state.session.playMode === "private"
+        ? Boolean(state.session.roomCode && state.session.opponent)
+        : Boolean(state.session.matchId && !state.gameOver);
+      if (["private", "ranked"].includes(state.session.playMode) && onlineWithOpponent) {
+        return requestOnlineNewMatch();
+      }
       if (state.session.playMode === "ranked") {
         closeResultDialog();
         return startRankedFlow();
       }
       if (state.session.playMode === "private" && !state.session.roomHost) {
         closeResultDialog();
-        toast("Yeni tahtayı oda sahibi başlatabilir.", "note");
+        toast(t("room.waitingOwner"), "note");
         return;
       }
       newGame(true);
     }
 
     function returnToMainMenu() {
+      clearNewMatchApproval();
       closeResultDialog();
       closeDialog();
       stopTurnTimer();
@@ -1259,7 +1691,7 @@
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "start"
       });
-      toast("Ana menüye döndün; yeni oyun türünü seçebilirsin.", "note");
+      toast(t("room.menuReturned"), "note");
     }
 
     function stopTurnTimer() {
@@ -1308,7 +1740,7 @@
         sendSocket({type: "ranked_answer", match_id: state.session.matchId, index, player_id: null});
         return;
       }
-      commitFailedMove(index, playedBy, "Süre doldu");
+      commitFailedMove(index, playedBy, t("rankedFlow.timeout"));
     }
 
     const BOT_ACCURACY = {easy: 1 / 3, medium: 1 / 2, hard: 4 / 5};
@@ -1360,7 +1792,7 @@
         const answers = state.pairPlayers.get(pairKey(row, col)) || [];
         const success = answers.length && Math.random() < BOT_ACCURACY[state.session.botDifficulty];
         if (success) commitCorrectMove(index, answers[Math.floor(Math.random() * answers.length)], mark);
-        else commitFailedMove(index, mark, "Bot pas geçti");
+        else commitFailedMove(index, mark, t("game.botPassed"));
       }, 650);
     }
 
@@ -1391,7 +1823,7 @@
       ) return;
       const delay = Math.min(750 * (2 ** state.network.reconnectAttempts), 4_000);
       state.network.reconnectAttempts += 1;
-      ui.turnHint.textContent = `Bağlantı yenileniyor… (${state.network.reconnectAttempts})`;
+      ui.turnHint.textContent = t("network.reconnecting", {attempt: state.network.reconnectAttempts});
       state.network.reconnectTimer = setTimeout(() => {
         state.network.reconnectTimer = null;
         ensureSocket().catch(() => scheduleRankedReconnect());
@@ -1422,7 +1854,7 @@
         }, {once: true});
         socket.addEventListener("message", event => {
           try { handleSocketMessage(JSON.parse(event.data)); }
-          catch (_) { toast("Sunucudan geçersiz gerçek zamanlı mesaj geldi.", "bad"); }
+          catch (_) { toast(t("errors.realtimeMessage"), "bad"); }
         });
         socket.addEventListener("close", () => {
           if (state.network.socket !== socket) return;
@@ -1432,13 +1864,13 @@
           if (state.session.playMode === "ranked" && state.session.matchId && !state.gameOver) {
             scheduleRankedReconnect();
           } else if (state.session.playMode === "private" && !state.gameOver) {
-            ui.turnHint.textContent = "Bağlantı kesildi";
+            ui.turnHint.textContent = t("network.disconnected");
           }
         });
         socket.addEventListener("error", () => {
           if (state.network.socket !== socket) return;
           state.network.connecting = null;
-          reject(new Error("Gerçek zamanlı sunucuya bağlanılamadı."));
+          reject(new Error(t("errors.realtimeConnect")));
         }, {once: true});
       });
       return state.network.connecting;
@@ -1478,11 +1910,11 @@
             console.warn("Supabase Broadcast durumu:", status);
           }
         })
-        .catch(() => toast("Canlı oyun mesajı gönderilemedi; bağlantı kontrol ediliyor.", "bad", 3600));
+        .catch(() => toast(t("errors.realtimeSend"), "bad", 3600));
       return true;
     }
 
-    function finishOnlineForfeit(localWon, reason = "Rakip bağlantıdan ayrıldı") {
+    function finishOnlineForfeit(localWon, reason = t("network.pageLeft")) {
       if (state.gameOver || !["private", "ranked"].includes(state.session.playMode)) return;
       const winnerMark = localWon ? state.session.localMark : (state.session.localMark === "X" ? "O" : "X");
       state.gameOver = true;
@@ -1493,10 +1925,10 @@
       stopTurnTimer();
       renderBoard();
       renderTurn();
-      ui.turnTitle.textContent = `${playerName(winnerMark)} hükmen kazandı`;
+      ui.turnTitle.textContent = t("network.forfeitTitle", {name: playerName(winnerMark)});
       ui.turnHint.textContent = reason;
       scheduleResultDialog(winnerMark, 220);
-      toast(localWon ? `${reason}. Maçı hükmen kazandın.` : `${reason}. Maçı hükmen kaybettin.`, localWon ? "good" : "bad", 5200);
+      toast(t(localWon ? "network.forfeitWin" : "network.forfeitLoss", {reason}), localWon ? "good" : "bad", 5200);
     }
 
     function handleRealtimeMatchEnd(message) {
@@ -1506,7 +1938,7 @@
         if (state.gameOver) return;
         state.gameOver = true;
         state.session.lastWinnerMark = null;
-        state.session.resultReason = payload.reason || "Online maç berabere tamamlandı.";
+        state.session.resultReason = payload.reason || t("rankedFlow.draw");
         stopTurnTimer();
         renderBoard();
         scheduleResultDialog(null, 180);
@@ -1515,7 +1947,7 @@
       if (payload.winner_mark && !state.gameOver) {
         finishOnlineForfeit(
           payload.winner_mark === state.session.localMark,
-          payload.reason || "Rakip bağlantıdan ayrıldı"
+          payload.reason || t("network.pageLeft")
         );
       }
     }
@@ -1554,7 +1986,7 @@
       const opponentLeft = presences.some(item => item?.client_id && item.client_id !== realtime.clientId);
       if (!opponentLeft) return;
       clearTimeout(realtime.leaveTimer);
-      realtime.leaveTimer = setTimeout(() => finishOnlineForfeit(true, "Rakibin bağlantısı kesildi"), 900);
+      realtime.leaveTimer = setTimeout(() => finishOnlineForfeit(true, t("network.disconnected")), 900);
     }
 
     async function leaveRealtimeRoom(notifyPeer = false) {
@@ -1564,7 +1996,7 @@
       realtime.leaving = true;
       clearTimeout(realtime.leaveTimer);
       if (notifyPeer && realtime.peerSeen && !state.gameOver && realtime.status === "subscribed") {
-        sendRealtime("player_left", {reason: "Rakip maçtan ayrıldı"});
+        sendRealtime("player_left", {reason: t("network.pageLeft")});
         await new Promise(resolve => setTimeout(resolve, 80));
       }
       try { await channel.untrack?.(); } catch (_) {}
@@ -1582,7 +2014,7 @@
       const client = requireSupabase();
       const realtime = state.network.realtime;
       const normalizedRoomId = clean(roomId).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 128);
-      if (!normalizedRoomId) throw new Error("Geçerli bir Realtime oda kimliği bulunamadı.");
+      if (!normalizedRoomId) throw new Error(t("errors.realtimeRoom"));
       if (realtime.roomId === normalizedRoomId && realtime.status === "subscribed") return realtime.channel;
       await leaveRealtimeRoom(false);
       if (typeof client.channel !== "function") {
@@ -1618,7 +2050,7 @@
         .on("broadcast", {event: "board_sync"}, message => {
           const payload = realtimePayload(message);
           if (!payload || !rememberRealtimeEvent(payload.event_id)) return;
-          applyNetworkBoard(payload, state.session.playMode === "ranked" ? "Ranked" : "Özel Oda");
+          applyNetworkBoard(payload, state.session.playMode === "ranked" ? t("session.ranked") : t("session.private"));
         })
         .on("broadcast", {event: "turn_sync"}, message => {
           const payload = realtimePayload(message);
@@ -1634,7 +2066,7 @@
         .on("broadcast", {event: "player_left"}, message => {
           const payload = realtimePayload(message);
           if (!payload || !rememberRealtimeEvent(payload.event_id)) return;
-          finishOnlineForfeit(true, payload.reason || "Rakip maçtan ayrıldı");
+          finishOnlineForfeit(true, payload.reason || t("network.pageLeft"));
         })
         .on("presence", {event: "sync"}, handleRealtimePresenceSync)
         .on("presence", {event: "join"}, handleRealtimePresenceJoin)
@@ -1644,7 +2076,7 @@
         const timeout = setTimeout(() => {
           if (realtime.channel !== channel || realtime.status === "subscribed") return;
           realtime.status = "error";
-          reject(new Error("Supabase Realtime odasına bağlanılamadı."));
+          reject(new Error(t("errors.realtimeRoomConnect")));
         }, 8_000);
         channel.subscribe(async (status, error) => {
           if (realtime.channel !== channel) return;
@@ -1654,7 +2086,7 @@
             try {
               await channel.track({
                 client_id: realtime.clientId,
-                username: state.auth.user?.username || "Misafir",
+                username: state.auth.user?.username || t("account.guest"),
                 mark: state.session.localMark,
                 joined_at: new Date().toISOString()
               });
@@ -1663,7 +2095,7 @@
           } else if (["CHANNEL_ERROR", "TIMED_OUT"].includes(status)) {
             clearTimeout(timeout);
             realtime.status = "error";
-            reject(new Error(error?.message || "Supabase Realtime bağlantısı kesildi."));
+            reject(new Error(error?.message || t("errors.realtimeClosed")));
           } else if (status === "CLOSED") {
             realtime.status = "closed";
           }
@@ -1674,10 +2106,11 @@
     function renderRoomLink() {
       ui.roomLink.textContent = state.session.linkVisible ? state.session.inviteUrl : "••••••••";
       ui.toggleRoomLinkBtn.textContent = state.session.linkVisible ? "◌" : "◉";
-      ui.toggleRoomLinkBtn.setAttribute("aria-label", state.session.linkVisible ? "Bağlantıyı gizle" : "Bağlantıyı göster");
+      ui.toggleRoomLinkBtn.setAttribute("aria-label", state.session.linkVisible ? t("room.linkHide") : t("room.linkShow"));
     }
 
     async function createPrivateRoom() {
+      clearNewMatchApproval();
       await leaveRealtimeRoom(true);
       pendingOutgoingModeChange = null;
       pendingIncomingModeChange = null;
@@ -1689,7 +2122,7 @@
       state.session.linkVisible = false;
       renderSessionState();
       newGame(false);
-      ui.roomStatus.textContent = "Güvenli davet bağlantısı oluşturuluyor…";
+      ui.roomStatus.textContent = t("room.creating");
       renderRoomLink();
       if (!ui.roomDialog.open) ui.roomDialog.showModal();
       try {
@@ -1701,6 +2134,7 @@
     }
 
     async function joinPrivateRoom(code) {
+      clearNewMatchApproval();
       await leaveRealtimeRoom(true);
       pendingOutgoingModeChange = null;
       pendingIncomingModeChange = null;
@@ -1712,7 +2146,7 @@
       state.session.inviteUrl = location.href;
       state.session.linkVisible = false;
       renderSessionState();
-      ui.roomStatus.textContent = "Özel odaya bağlanılıyor…";
+      ui.roomStatus.textContent = t("room.connecting");
       renderRoomLink();
       // A guest arriving through an invite should enter the game immediately,
       // rather than being stopped by the host's invite dialog.
@@ -1737,7 +2171,7 @@
         document.execCommand("copy");
         area.remove();
       }
-      toast("Davet bağlantısı panoya kopyalandı.", "good");
+      toast(t("room.inviteCopied"), "good");
     }
 
     function broadcastBoardSync() {
@@ -1762,17 +2196,17 @@
 
     function requestPrivateModeChange(mode) {
       if (pendingOutgoingModeChange) {
-        toast("Önceki mod değişikliği isteğine yanıt bekleniyor.", "note");
+        toast(t("modeChange.waiting"), "note");
         return;
       }
       const requestId = globalThis.crypto?.randomUUID?.() || `mode-${Date.now()}-${Math.random().toString(16).slice(2)}`;
       pendingOutgoingModeChange = {id: requestId, mode};
       if (!sendPrivateModeControl({kind: "mode_change_request", request_id: requestId, mode})) {
         pendingOutgoingModeChange = null;
-        toast("Mod değişikliği isteği gönderilemedi; bağlantını kontrol et.", "bad");
+        toast(t("modeChange.sendFailed"), "bad");
         return;
       }
-      toast(`${modeLabels[mode]} için rakibinin onayı bekleniyor.`, "note", 4200);
+      toast(t("modeChange.approval", {mode: modeLabels[mode]}), "note", 4200);
     }
 
     function handlePrivateModeControl(payload) {
@@ -1784,7 +2218,7 @@
         const requestId = String(payload.request_id || "");
         if (!requestId || mode === state.mode) return;
         pendingIncomingModeChange = {id: requestId, mode};
-        ui.modeChangeCopy.textContent = `Rakibin ${modeLabels[mode]} moduna geçmek istiyor. Yeni bir tahta açılacak; onaylıyor musun?`;
+        ui.modeChangeCopy.textContent = t("modeChange.incoming", {mode: modeLabels[mode]});
         if (!ui.modeChangeDialog.open) ui.modeChangeDialog.showModal();
         return;
       }
@@ -1794,13 +2228,13 @@
       const request = pendingOutgoingModeChange;
       pendingOutgoingModeChange = null;
       if (!payload.accepted) {
-        toast(`${modeLabels[request.mode]} isteği rakibin tarafından reddedildi.`, "note");
+        toast(t("modeChange.rejected", {mode: modeLabels[request.mode]}), "note");
         return;
       }
       if (state.session.roomHost && !payload.host_applies) {
         applyMode(request.mode, false);
       }
-      toast(`${modeLabels[request.mode]} isteği onaylandı.`, "good");
+      toast(t("modeChange.accepted", {mode: modeLabels[request.mode]}), "good");
     }
 
     function respondToPrivateModeChange(accepted) {
@@ -1817,11 +2251,11 @@
         host_applies: hostApplies
       });
       if (!accepted) {
-        toast("Mod değişikliği isteğini reddettin.", "note");
+        toast(t("modeChange.reject"), "note");
         return;
       }
       if (hostApplies) applyMode(request.mode, false);
-      toast(`${modeLabels[request.mode]} modu onaylandı.`, "good");
+      toast(t("modeChange.confirmed", {mode: modeLabels[request.mode]}), "good");
     }
 
     function broadcastGameEvent(payload) {
@@ -1863,7 +2297,7 @@
       state.gameOver = false;
       state.lastMove = null;
       state.round = Number(board.round || state.round + 1);
-      ui.round.textContent = `Maç ${String(state.round).padStart(2,"0")} · ${modeLabels[state.mode]} · ${source}`;
+      ui.round.textContent = `${t("game.round", {round: String(state.round).padStart(2, "0"), mode: modeLabels[state.mode]})} · ${source}`;
       renderBoard();
       renderTurn();
       renderSessionState();
@@ -1879,7 +2313,7 @@
       if (payload.kind === "answer" && !state.cells[derivedIndex]) {
         commitCorrectMove(derivedIndex, clean(payload.player), mark, true, payload.deadline);
       } else if (payload.kind === "pass") {
-        commitFailedMove(derivedIndex, mark, payload.timeout ? "Rakibin süresi doldu" : "Rakip pas geçti", true, payload.deadline);
+        commitFailedMove(derivedIndex, mark, payload.timeout ? t("rankedFlow.opponentTimeout") : t("rankedFlow.opponentPassed"), true, payload.deadline);
       }
     }
 
@@ -1891,49 +2325,101 @@
         : Number(message.index);
       const mark = message.symbol || message.mark;
       if (message.correct) commitCorrectMove(index, clean(message.player), mark, true, message.deadline);
-      else commitFailedMove(index, mark, message.timeout ? "Süre doldu" : "Cevap geçersiz", true, message.deadline);
+      else commitFailedMove(index, mark, message.timeout ? t("rankedFlow.timeout") : t("rankedFlow.invalidAnswer"), true, message.deadline);
+    }
+
+    function handleNewMatchApprovalMessage(message) {
+      const type = String(message.type || "");
+      const protocol = type.startsWith("private_") ? "private" : "ranked";
+      const isRanked = protocol === "ranked";
+      if (isRanked && message.match_id !== state.session.matchId) return;
+
+      if (type.endsWith("_request")) {
+        if (state.session.newMatchRequest?.id === message.request_id) return;
+        setNewMatchApproval({
+          id: String(message.request_id || ""),
+          direction: "incoming",
+          protocol,
+          requester: message.requester || t("player.opponent"),
+          expiresAt: Number(message.expires_at) || Date.now() + NEW_MATCH_APPROVAL_MS
+        });
+        return;
+      }
+      if (type.endsWith("_request_sent")) {
+        const current = state.session.newMatchRequest;
+        if (current?.id === message.request_id) {
+          setNewMatchApproval({...current, expiresAt: Number(message.expires_at) || current.expiresAt});
+        }
+        return;
+      }
+      if (type.endsWith("_rejected")) {
+        clearNewMatchApproval();
+        toast(t("newMatch.rejected"), "note");
+        return;
+      }
+      if (type.endsWith("_expired")) {
+        clearNewMatchApproval();
+        toast(t("newMatch.expired"), "note");
+        return;
+      }
+      if (!type.endsWith("_started")) return;
+
+      clearNewMatchApproval();
+      closeResultDialog();
+      if (protocol === "private") {
+        if (state.session.roomHost) newGame(false);
+      } else {
+        state.session.resultReason = "";
+        state.session.lastWinnerMark = null;
+        applyNetworkBoard({...message.board, deadline: message.deadline}, t("session.ranked"));
+      }
+      toast(t("newMatch.accepted"), "good");
     }
 
     function handleSocketMessage(message) {
       if (!message || typeof message !== "object") return;
-      if (message.type === "room_created") {
+      if (/^(private|ranked)_new_match_/.test(String(message.type || ""))) {
+        handleNewMatchApprovalMessage(message);
+      } else if (message.type === "room_created") {
         state.session.roomCode = message.code;
         const url = new URL(location.href);
         url.searchParams.set("room", message.code);
         state.session.inviteUrl = url.href;
-        ui.roomStatus.textContent = `Oda ${message.code} hazır. Arkadaşının bağlantıyı açması bekleniyor.`;
+        ui.roomStatus.textContent = t("room.ready", {code: message.code});
         renderRoomLink();
         joinRealtimeRoom(message.code, false).catch(error => {
-          ui.roomStatus.textContent = `${error.message} WebSocket yedek bağlantısı etkin.`;
+          ui.roomStatus.textContent = `${error.message}${t("network.websocketFallback")}`;
         });
       } else if (message.type === "room_ready") {
         state.session.duration = 15;
-        const opponentName = message.opponent || "Arkadaşın";
+        const opponentName = message.opponent || t("player.opponent");
         state.session.opponent = {username: opponentName};
-        ui.roomStatus.textContent = `${opponentName} odaya katıldı. Maç hazır!`;
+        ui.roomStatus.textContent = t("room.joined", {name: opponentName});
         renderSessionState();
         if (ui.roomDialog.open) ui.roomDialog.close();
         focusGameTable();
         joinRealtimeRoom(message.code || state.session.roomCode, false)
           .then(() => { if (state.session.roomHost) broadcastBoardSync(); })
           .catch(() => { if (state.session.roomHost) broadcastBoardSync(); });
-        toast("Arkadaşın odaya katıldı.", "good");
+        toast(t("room.friendJoined"), "good");
       } else if (message.type === "room_move") {
         const payload = message.payload;
         if (payload?.event_id && !rememberRealtimeEvent(payload.event_id)) return;
         if (payload?.kind === "mode_change_request" || payload?.kind === "mode_change_response") {
           handlePrivateModeControl(payload);
         } else if (payload?.kind === "board_sync") {
-          applyNetworkBoard(payload, "Özel Oda");
+          applyNetworkBoard(payload, t("session.private"));
         } else {
           applyRemoteMove(payload);
         }
       } else if (message.type === "room_peer_left") {
+        clearNewMatchApproval();
         ui.roomStatus.textContent = message.message;
-        finishOnlineForfeit(true, message.message || "Rakip odadan ayrıldı");
+        finishOnlineForfeit(true, message.message || t("network.pageLeft"));
       } else if (message.type === "queue_status") {
-        ui.queueText.textContent = message.message || "Rakip aranıyor…";
+        ui.queueText.textContent = message.message || t("ranked.searching");
       } else if (["match_found", "match_resumed"].includes(message.type)) {
+        clearNewMatchApproval();
         state.session.playMode = "ranked";
         state.session.duration = 15;
         state.session.matchId = message.match_id;
@@ -1947,34 +2433,36 @@
         }
         if (ui.queueDialog.open) ui.queueDialog.close();
         renderSessionState();
-        applyNetworkBoard({...message.board, deadline: message.deadline}, "Ranked");
+        applyNetworkBoard({...message.board, deadline: message.deadline}, t("session.ranked"));
         joinRealtimeRoom(message.room_id || message.match_id, message.realtime_private !== false)
-          .catch(error => toast(`${error.message} WebSocket yedek bağlantısı kullanılıyor.`, "note", 4200));
+          .catch(error => toast(`${error.message}${t("network.websocketUsingFallback")}`, "note", 4200));
         toast(
           message.type === "match_resumed"
-            ? `${message.opponent.username} ile maç bağlantısı yenilendi.`
-            : `${message.opponent.username} ile eşleştin.`,
+            ? t("rankedFlow.resumed", {name: message.opponent.username})
+            : t("rankedFlow.matched", {name: message.opponent.username}),
           "good"
         );
       } else if (message.type === "ranked_session_lost") {
         if (message.match_id !== state.session.matchId) return;
+        clearNewMatchApproval();
         stopTurnTimer();
         state.gameOver = true;
         state.session.matchId = null;
         state.session.resultReason = message.message;
         renderBoard();
         renderTurn();
-        ui.turnTitle.textContent = "Ranked maç iptal edildi";
-        ui.turnHint.textContent = "Yeni Maç ile tekrar sıraya girebilirsin";
+        ui.turnTitle.textContent = t("network.rankedCancelled");
+        ui.turnHint.textContent = t("network.rankedCancelledHint");
         toast(message.message, "note", 6200);
       } else if (message.type === "ranked_move") {
         applyRankedMove(message);
       } else if (message.type === "ranked_result") {
+        clearNewMatchApproval();
         if (!state.gameOver && ["win", "loss"].includes(message.result)) {
-          finishOnlineForfeit(message.result === "win", message.reason || "Online maç hükmen tamamlandı");
+          finishOnlineForfeit(message.result === "win", message.reason || t("rankedFlow.onlineComplete"));
         }
         if (message.result === "draw") {
-          toast("Rekabetçi maç berabere bitti; ELO değişmedi.", "note", 4200);
+          toast(t("rankedFlow.draw"), "note", 4200);
         } else if (!state.session.eloSettled && ["win", "loss"].includes(message.result)) {
           state.session.eloSettled = true;
           updateMatchElo(message.result === "win", message.match_id || state.session.matchId).catch(error => {
@@ -1987,7 +2475,8 @@
         state.auth.pendingIntent = "ranked";
         openAuth("login");
       } else if (["error", "server_error", "server_config_error"].includes(message.type)) {
-        toast(message.message || "Online işlem başarısız.", "bad", 4200);
+        if (String(message.code || "").startsWith("NEW_MATCH_")) clearNewMatchApproval();
+        toast(message.message || t("errors.online"), "bad", 4200);
         if (ui.roomDialog.open) ui.roomStatus.textContent = message.message;
       }
     }
@@ -1995,7 +2484,7 @@
     async function startRankedFlow() {
       if (!state.auth.user) {
         state.auth.pendingIntent = "ranked";
-        ui.authLead.textContent = "Rekabetçi moda katılmak için giriş yap veya doğrulanmış bir hesap oluştur.";
+        ui.authLead.textContent = t("rankedFlow.authLead");
         return openAuth("login");
       }
       if (state.network.realtime.roomId && state.network.realtime.roomId !== state.session.matchId) {
@@ -2007,7 +2496,7 @@
       state.session.roomCode = null;
       renderSessionState();
       renderMode();
-      ui.queueText.textContent = `${modeLabels[state.mode]} kuyruğunda ${state.auth.user.elo_rating} ELO seviyene yakın bir rakip aranıyor. Tur süresi sabit 15 saniye.`;
+      ui.queueText.textContent = t("rankedFlow.queue", {mode: modeLabels[state.mode], elo: state.auth.user.elo_rating});
       if (!ui.queueDialog.open) ui.queueDialog.showModal();
       try {
         await ensureSocket();
@@ -2036,6 +2525,7 @@
     }
 
     let toastTimer;
+    let newMatchRequestTimer;
     let moveAnimationTimer;
     let resultTimer;
     let turnTimerId;
@@ -2052,6 +2542,8 @@
     ui.modeButtons.forEach(button => button.addEventListener("click", () => setMode(button.dataset.mode)));
     ui.acceptModeChangeBtn.addEventListener("click", () => respondToPrivateModeChange(true));
     ui.rejectModeChangeBtn.addEventListener("click", () => respondToPrivateModeChange(false));
+    ui.acceptNewMatchBtn.addEventListener("click", () => respondToNewMatchRequest(true));
+    ui.rejectNewMatchBtn.addEventListener("click", () => respondToNewMatchRequest(false));
     ui.playModeButtons.forEach(button => button.addEventListener("click", () => selectPlayMode(button.dataset.playMode)));
     ui.accountBtn.addEventListener("click", () => openAuth("login"));
     ui.identityChip.addEventListener("click", () => { if (state.auth.user) openAuth("profile"); });
@@ -2063,7 +2555,7 @@
     ui.loginForm.addEventListener("submit", submitLogin);
     ui.registerForm.addEventListener("submit", submitRegister);
     ui.legalConsent.addEventListener("change", () => {
-      if (ui.legalConsent.checked && ui.registerStatus.textContent === "Lütfen sözleşme ve KVKK metnini onaylayın.") {
+      if (ui.legalConsent.checked && ui.registerStatus.textContent === t("auth.legalRequired")) {
         setFormStatus(ui.registerStatus);
       }
     });
@@ -2090,6 +2582,29 @@
     ui.headerLogoutBtn.addEventListener("click", logout);
     ui.deleteAccountBtn.addEventListener("click", deleteOwnAccount);
     ui.acceptCookieBtn.addEventListener("click", acceptCookieConsent);
+    ui.languageToggle.addEventListener("click", event => {
+      event.stopPropagation();
+      const open = ui.languageMenu.hidden;
+      ui.languageMenu.hidden = !open;
+      ui.languageToggle.setAttribute("aria-expanded", String(open));
+    });
+    ui.languageOptions.forEach(option => option.addEventListener("click", () => setLanguage(option.dataset.language)));
+    document.addEventListener("click", event => {
+      if (!ui.languagePicker.contains(event.target)) closeLanguageMenu();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeLanguageMenu();
+    });
+    ui.howToFloatingBtn.addEventListener("click", () => {
+      const target = document.getElementById("howToCard");
+      if (!target) return;
+      target.scrollIntoView({behavior: "smooth", block: "center"});
+      target.classList.remove("how-to-highlight");
+      requestAnimationFrame(() => target.classList.add("how-to-highlight"));
+      window.setTimeout(() => target.classList.remove("how-to-highlight"), 1200);
+    });
+    ui.onlineCounter.addEventListener("focus", () => ui.onlineTooltip.setAttribute("aria-hidden", "false"));
+    ui.onlineCounter.addEventListener("blur", () => ui.onlineTooltip.setAttribute("aria-hidden", "true"));
     ui.durationButtons.forEach(button => button.addEventListener("click", () => {
       state.session.pendingDuration = Number(button.dataset.duration);
       ui.durationButtons.forEach(item => item.classList.toggle("selected", item === button));
@@ -2147,13 +2662,24 @@
       event.preventDefault();
       respondToPrivateModeChange(false);
     });
+    ui.newMatchRequestDialog.addEventListener("cancel", event => {
+      event.preventDefault();
+      respondToNewMatchRequest(false);
+    });
+    ui.newMatchRequestDialog.addEventListener("click", event => {
+      if (event.target === ui.newMatchRequestDialog) respondToNewMatchRequest(false);
+    });
     window.addEventListener("pagehide", () => {
       if (["private", "ranked"].includes(state.session.playMode) && !state.gameOver) {
-        sendRealtime("player_left", {reason: "Rakip sayfadan ayrıldı"});
+        sendRealtime("player_left", {reason: t("network.pageLeft")});
       }
     });
 
+    applyLanguage(currentLanguage, false);
     initializeCookieConsent();
+    renderOnlineStats();
+    refreshOnlineStats();
+    window.setInterval(refreshOnlineStats, ONLINE_STATS_POLL_MS);
     renderAccount();
     renderSessionState();
     initializeSupabaseAuth();
