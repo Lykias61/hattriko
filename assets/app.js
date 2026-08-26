@@ -69,7 +69,7 @@
         },
         stats: {matches: "Maç", wins: "Galibiyet", losses: "Mağlubiyet", winRate: "Kazanma", recentMatches: "Son Ranked Maçlar", noMatches: "Henüz ranked maç yok."},
         ranked: {
-          titleShort: "Rekabetçi", leaderboard: "ELO Sıralaması", leaderboardLead: "En yüksek ELO puanına sahip oyuncular.",
+          titleShort: "Rekabetçi", leaderboard: "ELO Sıralaması", leaderboardLead: "En yüksek ELO puanına sahip oyuncular.", noNewMatch: "Rekabetçi maçta yeni maç seçeneği yok; ana menüye dönerek yeni bir lig seçebilirsin.",
           player: "Oyuncu", winsLosses: "G / M", loading: "Sıralama yükleniyor…", searching: "Rakip Aranıyor", modeLocked: "Rekabetçi eşleşmede oyun modu sabittir.",
           searchLead: "Önce ±100 ELO aralığında bir oyuncu aranır; 10 saniye sonra arama genişler. Rekabetçi maçlarda tur süresi 15 saniyedir."
         },
@@ -86,8 +86,8 @@
         },
         room: {creating: "Güvenli davet bağlantısı oluşturuluyor…", connecting: "Özel odaya bağlanılıyor…", ready: "Oda {code} hazır. Arkadaşının bağlantıyı açması bekleniyor.", joined: "{name} odaya katıldı. Maç hazır!", friendJoined: "Arkadaşın odaya katıldı.", inviteCopied: "Davet bağlantısı panoya kopyalandı.", waitingOwner: "Yeni tahtayı oda sahibi başlatabilir.", menuReturned: "Ana menüye döndün; yeni oyun türünü seçebilirsin.", linkHide: "Bağlantıyı gizle", linkShow: "Bağlantıyı göster", disconnected: "Bağlantı kesildi"},
         modeChange: {waiting: "Önceki mod değişikliği isteğine yanıt bekleniyor.", sendFailed: "Mod değişikliği isteği gönderilemedi; bağlantını kontrol et.", approval: "{mode} için rakibinin onayı bekleniyor.", incoming: "Rakibin {mode} moduna geçmek istiyor. Yeni bir tahta açılacak; onaylıyor musun?", rejected: "{mode} isteği rakibin tarafından reddedildi.", accepted: "{mode} isteği onaylandı.", reject: "Mod değişikliği isteğini reddettin.", confirmed: "{mode} modu onaylandı."},
-        newMatch: {kicker: "Yeni Maç İsteği", title: "Yeni maç başlatılsın mı?", incoming: "{name} yeni maç başlatmak istiyor. İsteği {seconds} saniye içinde onayla.", sent: "Yeni maç isteği gönderildi. Rakibinin onayı için {seconds} saniye bekleniyor.", pending: "Rakibinin yeni maç isteğine yanıt veriliyor.", rejected: "Yeni maç isteği reddedildi.", expired: "Yeni maç isteği 30 saniye içinde onaylanmadı.", accepted: "Yeni maç onaylandı. Yeni tahta hazırlanıyor.", sendFailed: "Yeni maç isteği gönderilemedi; bağlantını kontrol et.", unavailable: "Yeni maç isteği için aktif bir rakip bulunamadı."},
-        network: {reconnecting: "Bağlantı yenileniyor… ({attempt})", invalidMessage: "Sunucudan geçersiz gerçek zamanlı mesaj geldi.", disconnected: "Bağlantı kesildi", sendFailed: "Canlı oyun mesajı gönderilemedi; bağlantı kontrol ediliyor.", forfeitWin: "{reason}. Maçı hükmen kazandın.", forfeitLoss: "{reason}. Maçı hükmen kaybettin.", forfeitTitle: "{name} hükmen kazandı", rankedCancelled: "Ranked maç iptal edildi", rankedCancelledHint: "Yeni Maç ile tekrar sıraya girebilirsin", pageLeft: "Rakip sayfadan ayrıldı", websocketFallback: " WebSocket yedek bağlantısı etkin.", websocketUsingFallback: " WebSocket yedek bağlantısı kullanılıyor."},
+        newMatch: {kicker: "Yeni Maç İsteği", title: "Yeni maç başlatılsın mı?", incoming: "{name} yeni maç başlatmak istiyor. İsteği {seconds} saniye içinde onayla.", sent: "Yeni maç isteği gönderildi. Rakibinin onayı için {seconds} saniye bekleniyor.", pending: "Rakibinin yeni maç isteğine yanıt veriliyor.", rejected: "Yeni maç isteği reddedildi.", expired: "Yeni maç isteği 6 saniye içinde onaylanmadı.", cooldown: "Yeni maç isteği göndermek için {seconds} saniye beklemelisin.", accepted: "Yeni maç onaylandı. Yeni tahta hazırlanıyor.", sendFailed: "Yeni maç isteği gönderilemedi; bağlantını kontrol et.", unavailable: "Yeni maç isteği için aktif bir rakip bulunamadı."},
+        network: {reconnecting: "Bağlantı yenileniyor… ({attempt})", invalidMessage: "Sunucudan geçersiz gerçek zamanlı mesaj geldi.", disconnected: "Bağlantı kesildi", sendFailed: "Canlı oyun mesajı gönderilemedi; bağlantı kontrol ediliyor.", forfeitWin: "{reason}. Maçı hükmen kazandın.", forfeitLoss: "{reason}. Maçı hükmen kaybettin.", forfeitTitle: "{name} hükmen kazandı", rankedCancelled: "Ranked maç iptal edildi", rankedCancelledHint: "Ana Menüye dönerek yeni bir ranked maçı seçebilirsin", pageLeft: "Rakip sayfadan ayrıldı", websocketFallback: " WebSocket yedek bağlantısı etkin.", websocketUsingFallback: " WebSocket yedek bağlantısı kullanılıyor."},
         rankedFlow: {authLead: "Rekabetçi moda katılmak için giriş yap veya doğrulanmış bir hesap oluştur.", queue: "{mode} kuyruğunda {elo} ELO seviyene yakın bir rakip aranıyor. Tur süresi sabit 15 saniye.", resumed: "{name} ile maç bağlantısı yenilendi.", matched: "{name} ile eşleştin.", draw: "Rekabetçi maç berabere bitti; ELO değişmedi.", onlineComplete: "Online maç hükmen tamamlandı", opponentTimeout: "Rakibin süresi doldu", opponentPassed: "Rakip pas geçti", timeout: "Süre doldu", invalidAnswer: "Cevap geçersiz"},
         leaderboard: {empty: "Henüz sıralanacak oyuncu yok.", unavailable: "Sıralama şu anda kullanılamıyor."},
         history: {win: "GALİP", loss: "MAĞLUP", opponent: "Rakip"}
@@ -141,7 +141,7 @@
         result: {gameOver: "Game Over!", ready: "The board is ready for a new match."},
         actions: {cancel: "Cancel", confirmAnswer: "Confirm Answer", playAgain: "Play Again", mainMenu: "Back to Main Menu", done: "Done", startMatch: "Start Match", copy: "Copy", reject: "Reject", accept: "Accept", acceptNewBoard: "Accept and Open New Board", cancelSearch: "Cancel Search", details: "Details", acceptNewMatch: "Approve New Match"},
         stats: {matches: "Matches", wins: "Wins", losses: "Losses", winRate: "Win rate", recentMatches: "Recent Ranked Matches", noMatches: "No ranked matches yet."},
-        ranked: {titleShort: "Competitive", leaderboard: "ELO Leaderboard", leaderboardLead: "Players with the highest ELO ratings.", player: "Player", winsLosses: "W / L", loading: "Loading leaderboard…", searching: "Finding an Opponent", modeLocked: "The game mode is locked during competitive matchmaking.", searchLead: "We first search within ±100 ELO; the range widens after 10 seconds. Competitive turns last 15 seconds."},
+        ranked: {titleShort: "Competitive", leaderboard: "ELO Leaderboard", leaderboardLead: "Players with the highest ELO ratings.", noNewMatch: "New matches are unavailable in competitive mode; return to the main menu to choose another league.", player: "Player", winsLosses: "W / L", loading: "Loading leaderboard…", searching: "Finding an Opponent", modeLocked: "The game mode is locked during competitive matchmaking.", searchLead: "We first search within ±100 ELO; the range widens after 10 seconds. Competitive turns last 15 seconds."},
         legal: {terms: "User Agreement", privacy: "Privacy Policy / KVKK", privacyShort: "Privacy & KVKK", copyright: "Copyright / Contact", document: "Legal Text", privacyKicker: "Privacy", rights: "Rights Holders"},
         matchSettings: {titleShort: "Match Settings", durationTitle: "Choose Duration", durationLead: "Choose the time you want for each turn.", durationLeadForMode: "Choose the turn duration for {mode}."},
         duration: {0: "Unlimited", 15: "15 Seconds", 30: "30 Seconds", 60: "1 Minute", "15Short": "15 sec", "30Short": "30 sec", "60Short": "1 min"},
@@ -152,8 +152,8 @@
         footer: {notice: "Club logos and player names used on this site belong to their respective rights holders. HatTriko is an independent fan project for entertainment and education and does not claim endorsement by clubs or players.", contact: "© 2026 HatTriko · Contact:"},
         room: {creating: "Creating a secure invite link…", connecting: "Connecting to the private room…", ready: "Room {code} is ready. Waiting for your friend to open the link.", joined: "{name} joined the room. The match is ready!", friendJoined: "Your friend joined the room.", inviteCopied: "Invite link copied to clipboard.", waitingOwner: "Only the room host can start a new board.", menuReturned: "You are back at the main menu; choose a new game type.", linkHide: "Hide link", linkShow: "Show link", disconnected: "Connection lost"},
         modeChange: {waiting: "Waiting for a response to the previous mode-change request.", sendFailed: "The mode-change request could not be sent; check your connection.", approval: "Waiting for your opponent to approve {mode}.", incoming: "Your opponent wants to switch to {mode}. A new board will open; approve?", rejected: "Your opponent rejected the {mode} request.", accepted: "The {mode} request was approved.", reject: "You rejected the mode-change request.", confirmed: "{mode} mode approved."},
-        newMatch: {kicker: "New Match Request", title: "Start a new match?", incoming: "{name} wants to start a new match. Approve within {seconds} seconds.", sent: "New-match request sent. Waiting up to {seconds} seconds for your opponent.", pending: "Responding to your opponent's new-match request.", rejected: "The new-match request was rejected.", expired: "The new-match request was not approved within 30 seconds.", accepted: "New match approved. Preparing a new board.", sendFailed: "The new-match request could not be sent; check your connection.", unavailable: "There is no active opponent to request a new match from."},
-        network: {reconnecting: "Reconnecting… ({attempt})", invalidMessage: "The server sent an invalid realtime message.", disconnected: "Connection lost", sendFailed: "The live game message could not be sent; checking the connection.", forfeitWin: "{reason}. You win by forfeit.", forfeitLoss: "{reason}. You lose by forfeit.", forfeitTitle: "{name} wins by forfeit", rankedCancelled: "Ranked match cancelled", rankedCancelledHint: "Use New Match to queue again", pageLeft: "Your opponent left the page", websocketFallback: " WebSocket fallback is active.", websocketUsingFallback: " Using the WebSocket fallback."},
+        newMatch: {kicker: "New Match Request", title: "Start a new match?", incoming: "{name} wants to start a new match. Approve within {seconds} seconds.", sent: "New-match request sent. Waiting up to {seconds} seconds for your opponent.", pending: "Responding to your opponent's new-match request.", rejected: "The new-match request was rejected.", expired: "The new-match request was not approved within 6 seconds.", cooldown: "Wait {seconds} seconds before sending another new-match request.", accepted: "New match approved. Preparing a new board.", sendFailed: "The new-match request could not be sent; check your connection.", unavailable: "There is no active opponent to request a new match from."},
+        network: {reconnecting: "Reconnecting… ({attempt})", invalidMessage: "The server sent an invalid realtime message.", disconnected: "Connection lost", sendFailed: "The live game message could not be sent; checking the connection.", forfeitWin: "{reason}. You win by forfeit.", forfeitLoss: "{reason}. You lose by forfeit.", forfeitTitle: "{name} wins by forfeit", rankedCancelled: "Ranked match cancelled", rankedCancelledHint: "Return to the main menu to choose a new ranked match", pageLeft: "Your opponent left the page", websocketFallback: " WebSocket fallback is active.", websocketUsingFallback: " Using the WebSocket fallback."},
         rankedFlow: {authLead: "Sign in or create a verified account to join competitive mode.", queue: "Looking for an opponent near your {elo} ELO in the {mode} queue. Turns are fixed at 15 seconds.", resumed: "Match connection restored with {name}.", matched: "You matched with {name}.", draw: "The competitive match ended in a draw; ELO did not change.", onlineComplete: "Online match completed by forfeit", opponentTimeout: "Opponent timed out", opponentPassed: "Opponent passed", timeout: "Time expired", invalidAnswer: "Invalid answer"},
         leaderboard: {empty: "There are no players to rank yet.", unavailable: "The leaderboard is currently unavailable."},
         history: {win: "WIN", loss: "LOSS", opponent: "Opponent"}
@@ -226,7 +226,7 @@
         botDifficulty: "medium", localMark: "X", roomCode: null, roomHost: false,
         inviteUrl: "", linkVisible: false, matchId: null, opponent: null,
         turnDeadline: 0, turnToken: 0, lastWinnerMark: null, eloSettled: false,
-        resultReason: "", newMatchRequest: null
+        resultReason: "", newMatchRequest: null, newMatchCooldownUntil: 0
       },
       online: {players: 1, activeMatches: 0, waiting: 0, connected: false, loading: false},
       network: {
@@ -1509,6 +1509,7 @@
       ui.sessionSummary.textContent = detail;
       ui.playStateText.textContent = session.playMode === "bot" ? t("session.botCode") : session.playMode === "ranked" ? t("session.rankedCode") : session.playMode === "private" ? t("session.privateCode") : t("session.localCode");
       ui.playModeButtons.forEach(button => button.classList.toggle("active", button.dataset.playMode === session.playMode));
+      if (typeof renderNewMatchControls === "function") renderNewMatchControls();
     }
 
     function focusGameTable() {
@@ -1535,6 +1536,7 @@
 
     function startSelectedMode() {
       clearNewMatchApproval();
+      clearNewMatchCooldown();
       const session = state.session;
       const previousMode = session.playMode;
       session.playMode = session.pendingMode;
@@ -1553,9 +1555,30 @@
       toast(t("session.started", {mode: playModeLabels[session.playMode]}), "note");
     }
 
-    const NEW_MATCH_APPROVAL_MS = 30_000;
+    const NEW_MATCH_APPROVAL_MS = 6_000;
+    const NEW_MATCH_COOLDOWN_MS = 30_000;
+
+    function clearNewMatchCooldown() {
+      clearTimeout(newMatchCooldownTimer);
+      newMatchCooldownTimer = null;
+      state.session.newMatchCooldownUntil = 0;
+      renderNewMatchControls();
+    }
+
+    function startNewMatchCooldown(seconds = NEW_MATCH_COOLDOWN_MS / 1000) {
+      clearTimeout(newMatchCooldownTimer);
+      const duration = Math.max(1, Number(seconds) || 30) * 1000;
+      state.session.newMatchCooldownUntil = Date.now() + duration;
+      renderNewMatchControls();
+      newMatchCooldownTimer = setTimeout(() => {
+        state.session.newMatchCooldownUntil = 0;
+        newMatchCooldownTimer = null;
+        renderNewMatchControls();
+      }, duration);
+    }
 
     function clearNewMatchApproval(closeDialog = true) {
+      clearTimeout(newMatchRequestTimer);
       clearInterval(newMatchRequestTimer);
       newMatchRequestTimer = null;
       state.session.newMatchRequest = null;
@@ -1564,10 +1587,13 @@
     }
 
     function renderNewMatchControls() {
-      const pending = Boolean(state.session.newMatchRequest);
+      const cooldownActive = Number(state.session.newMatchCooldownUntil || 0) > Date.now();
+      const ranked = state.session.playMode === "ranked";
+      const pending = Boolean(state.session.newMatchRequest) || cooldownActive || ranked;
       [ui.newBtn, ui.replayBtn].forEach(button => {
         if (!button) return;
         button.disabled = pending;
+        button.hidden = ranked;
         button.setAttribute("aria-disabled", String(pending));
       });
     }
@@ -1579,6 +1605,7 @@
       ui.newMatchRequestCopy.textContent = t("newMatch.incoming", {name: request.requester, seconds});
       if (seconds <= 0) {
         clearNewMatchApproval();
+        startNewMatchCooldown();
         toast(t("newMatch.expired"), "note");
       }
     }
@@ -1591,6 +1618,7 @@
       const expireLocally = () => {
         if (state.session.newMatchRequest?.id !== request.id) return;
         clearNewMatchApproval();
+        startNewMatchCooldown();
         toast(t("newMatch.expired"), "note");
       };
       if (request.direction === "incoming") {
@@ -1627,7 +1655,7 @@
         toast(t("newMatch.sendFailed"), "bad");
         return;
       }
-      toast(t("newMatch.sent", {seconds: 30}), "note", 4200);
+      toast(t("newMatch.sent", {seconds: 6}), "note", 4200);
     }
 
     function respondToNewMatchRequest(accepted) {
@@ -1648,6 +1676,15 @@
     }
 
     function requestNewMatch() {
+      if (state.session.playMode === "ranked") {
+        toast(t("ranked.noNewMatch"), "note");
+        return;
+      }
+      const cooldownRemaining = Math.ceil((Number(state.session.newMatchCooldownUntil || 0) - Date.now()) / 1000);
+      if (cooldownRemaining > 0) {
+        toast(t("newMatch.cooldown", {seconds: cooldownRemaining}), "note");
+        return;
+      }
       const onlineWithOpponent = state.session.playMode === "private"
         ? Boolean(state.session.roomCode && state.session.opponent)
         : Boolean(state.session.matchId && !state.gameOver);
@@ -1668,6 +1705,7 @@
 
     function returnToMainMenu() {
       clearNewMatchApproval();
+      clearNewMatchCooldown();
       closeResultDialog();
       closeDialog();
       stopTurnTimer();
@@ -2359,17 +2397,20 @@
       }
       if (type.endsWith("_rejected")) {
         clearNewMatchApproval();
+        startNewMatchCooldown();
         toast(t("newMatch.rejected"), "note");
         return;
       }
       if (type.endsWith("_expired")) {
         clearNewMatchApproval();
+        startNewMatchCooldown();
         toast(t("newMatch.expired"), "note");
         return;
       }
       if (!type.endsWith("_started")) return;
 
       clearNewMatchApproval();
+      startNewMatchCooldown();
       closeResultDialog();
       if (protocol === "private") {
         if (state.session.roomHost) newGame(false);
@@ -2480,13 +2521,21 @@
         state.auth.pendingIntent = "ranked";
         openAuth("login");
       } else if (["error", "server_error", "server_config_error"].includes(message.type)) {
-        if (String(message.code || "").startsWith("NEW_MATCH_")) clearNewMatchApproval();
+        if (String(message.code || "").startsWith("NEW_MATCH_") || message.code === "RANKED_NEW_MATCH_DISABLED") {
+          clearNewMatchApproval();
+          if (message.code === "NEW_MATCH_REQUEST_COOLDOWN") {
+            startNewMatchCooldown(message.retry_after || 30);
+            toast(t("newMatch.cooldown", {seconds: message.retry_after || 30}), "note");
+          }
+        }
         toast(message.message || t("errors.online"), "bad", 4200);
         if (ui.roomDialog.open) ui.roomStatus.textContent = message.message;
       }
     }
 
     async function startRankedFlow() {
+      clearNewMatchApproval();
+      clearNewMatchCooldown();
       if (!state.auth.user) {
         state.auth.pendingIntent = "ranked";
         ui.authLead.textContent = t("rankedFlow.authLead");
@@ -2531,6 +2580,7 @@
 
     let toastTimer;
     let newMatchRequestTimer;
+    let newMatchCooldownTimer;
     let moveAnimationTimer;
     let resultTimer;
     let turnTimerId;

@@ -219,8 +219,11 @@ class NewMatchApprovalTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("new_match_request", server.rooms["TEST-ROOM"])
         self.assertEqual(host.socket.messages[-1]["type"], "private_new_match_started")
         self.assertEqual(guest.socket.messages[-1]["type"], "private_new_match_started")
+        await server.request_private_new_match(host, "private-request-2")
+        self.assertEqual(host.socket.messages[-1]["code"], "NEW_MATCH_REQUEST_COOLDOWN")
+        self.assertGreaterEqual(host.socket.messages[-1]["retry_after"], 1)
 
-    async def test_ranked_new_match_replaces_board_only_after_acceptance(self) -> None:
+    async def test_ranked_new_match_is_disabled(self) -> None:
         match_id = "test-rematch"
         first = self.make_client("first", "Bir", match_id)
         second = self.make_client("second", "İki", match_id)
@@ -239,18 +242,12 @@ class NewMatchApprovalTests(unittest.IsolatedAsyncioTestCase):
             "settled": False,
         }
 
-        with patch("server.asyncio.create_task", side_effect=self.discard_task):
-            await server.request_ranked_new_match(first, {"match_id": match_id, "request_id": "ranked-request-1"})
+        await server.request_ranked_new_match(first, {"match_id": match_id, "request_id": "ranked-request-1"})
         self.assertEqual(server.active_matches[match_id]["cells"][0]["player"], "Eski Oyuncu")
-        self.assertEqual(second.socket.messages[-1]["type"], "ranked_new_match_request")
-
-        with patch("server.persist_ranked_match"), patch("server.asyncio.create_task", side_effect=self.discard_task):
-            await server.respond_ranked_new_match(second, {"match_id": match_id, "request_id": "ranked-request-1", "accepted": True})
-        match = server.active_matches[match_id]
-        self.assertEqual(match["cells"], [None] * 9)
-        self.assertEqual(match["current"], "X")
-        self.assertEqual(first.socket.messages[-1]["type"], "ranked_new_match_started")
-        self.assertEqual(second.socket.messages[-1]["type"], "ranked_new_match_started")
+        self.assertEqual(first.socket.messages[-1]["code"], "RANKED_NEW_MATCH_DISABLED")
+        await server.respond_ranked_new_match(second, {"match_id": match_id, "request_id": "ranked-request-1", "accepted": True})
+        self.assertEqual(second.socket.messages[-1]["code"], "RANKED_NEW_MATCH_DISABLED")
+        self.assertEqual(server.active_matches[match_id]["cells"][0]["player"], "Eski Oyuncu")
 
 
 class HttpTests(unittest.TestCase):

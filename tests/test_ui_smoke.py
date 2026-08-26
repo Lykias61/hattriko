@@ -138,10 +138,10 @@ def test_mobile_board_fits_and_bot_flow_works(live_server) -> None:
         page.click("#newBtn")
         guest.wait_for_function("document.querySelector('#newMatchRequestDialog').open")
         assert page.locator("#newBtn").is_disabled()
-        assert "30" in guest.locator("#newMatchRequestCopy").inner_text()
+        assert "6" in guest.locator("#newMatchRequestCopy").inner_text()
         guest.click("#acceptNewMatchBtn")
-        page.wait_for_function("!document.querySelector('#newBtn').disabled")
-        guest.wait_for_function("!document.querySelector('#newBtn').disabled")
+        page.wait_for_function("document.querySelector('#newBtn').disabled")
+        guest.wait_for_function("document.querySelector('#newBtn').disabled")
         assert not guest.locator("#newMatchRequestDialog").evaluate("element => element.open")
 
         goal_geometry = page.evaluate(
