@@ -83,6 +83,13 @@ def test_mobile_board_fits_and_bot_flow_works(live_server) -> None:
         assert metrics["scrollWidth"] == metrics["clientWidth"]
         if page.locator("#acceptCookieBtn").is_visible():
             page.click("#acceptCookieBtn")
+        assert page.locator("#languageToggle .language-flag").get_attribute("src").endswith("/tr.png")
+        page.click("#languageToggle")
+        page.click('[data-language="en"]')
+        assert page.locator("#languageToggle .language-flag").get_attribute("src").endswith("/gb.png")
+        assert page.locator("#languageCode").inner_text() == "EN"
+        page.click("#languageToggle")
+        page.click('[data-language="tr"]')
         page.click('[data-play-mode="bot"]')
         assert page.locator("#durationDialog").evaluate("element => element.open")
         page.click('[data-duration="0"]')

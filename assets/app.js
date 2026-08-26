@@ -277,7 +277,7 @@
       queueDialog: el("queueDialog"), queueText: el("queueText"), cancelQueueBtn: el("cancelQueueBtn"),
       leaderboardDialog: el("leaderboardDialog"), leaderboardCloseBtn: el("leaderboardCloseBtn"), leaderboardBody: el("leaderboardBody"), leaderboardStatus: el("leaderboardStatus"),
       cookieBanner: el("cookieBanner"), acceptCookieBtn: el("acceptCookieBtn"),
-      languagePicker: el("languagePicker"), languageToggle: el("languageToggle"), languageCode: el("languageCode"), languageMenu: el("languageMenu"),
+      languagePicker: el("languagePicker"), languageToggle: el("languageToggle"), languageFlag: document.querySelector("#languageToggle .language-flag"), languageCode: el("languageCode"), languageMenu: el("languageMenu"),
       languageOptions: [...document.querySelectorAll("[data-language]")],
       howToFloatingBtn: el("howToFloatingBtn"), onlineCounter: el("onlineCounter"), onlineCount: el("onlineCount"),
       onlineTooltip: el("onlineTooltip"), onlineActiveMatches: el("onlineActiveMatches"), onlineWaiting: el("onlineWaiting")
@@ -294,6 +294,11 @@
     function renderLanguagePicker() {
       if (!ui.languageCode) return;
       ui.languageCode.textContent = currentLanguage.toUpperCase();
+      if (ui.languageFlag) {
+        ui.languageFlag.src = currentLanguage === "en"
+          ? "https://flagcdn.com/20x15/gb.png"
+          : "https://flagcdn.com/20x15/tr.png";
+      }
       ui.languageOptions.forEach(option => {
         const selected = option.dataset.language === currentLanguage;
         option.classList.toggle("active", selected);
