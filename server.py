@@ -1806,4 +1806,31 @@ def sitemap() -> FileResponse:
     )
 
 
+@app.get("/favicon.png")
+def favicon_png() -> FileResponse:
+    return FileResponse(
+        ROOT / "favicon.png",
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000"},
+    )
+
+
+@app.get("/favicon.ico")
+def favicon_ico() -> FileResponse:
+    return FileResponse(
+        ROOT / "favicon.ico",
+        media_type="image/x-icon",
+        headers={"Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000"},
+    )
+
+
+@app.get("/apple-touch-icon.png")
+def apple_touch_icon() -> FileResponse:
+    return FileResponse(
+        ROOT / "apple-touch-icon.png",
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=604800, stale-while-revalidate=2592000"},
+    )
+
+
 app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")

@@ -23,7 +23,7 @@
           gameMode: "Oyun modu", activePlayer: "Aktif oyuncu", loginRegister: "Giriş Yap veya Kayıt Ol", logout: "Çıkış Yap",
           leaderboard: "ELO sıralaması", newMatch: "Yeni maç", board: "Futbol XOX oyun tahtası", playerSymbols: "Oyuncu sembolleri",
           helpOnline: "Yardım ve çevrimiçi oyuncu bilgisi", legalLinks: "Yasal bağlantılar", close: "Kapat", playerSuggestions: "Futbolcu önerileri",
-          rankedStats: "Ranked istatistikleri", cookie: "Çerez bildirimi", maskedInvite: "Maskeli davet bağlantısı", showLink: "Bağlantıyı göster"
+          rankedStats: "Ranked istatistikleri", cookie: "Çerez bildirimi", maskedInvite: "Maskeli davet bağlantısı", showLink: "Bağlantıyı göster", matchMoves: "Maç hamleleri", shareButtons: "Maç özetini paylaş"
         },
         mode: {all: "Karma Ligler", super: "Süper Lig", gourmet: "Süper Lig Gurme", changed: "{mode} modu açıldı."},
         nav: {leaderboard: "Sıralama", newMatch: "Yeni Maç"},
@@ -62,6 +62,12 @@
         },
         errors: {generic: "İşlem tamamlanamadı.", invalidPlayers: "JSON kök değeri bir dizi olmalı.", noPlayers: "Kullanılabilir oyuncu kaydı bulunamadı.", noBoard: "Bu veri içinde eksiksiz bir 3×3 takım kesişimi bulunamadı.", supabaseClient: "Supabase istemcisi yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.", eloLeaderboard: "ELO sıralaması yüklenemedi.", rankedStats: "Ranked istatistikleri yüklenemedi.", matchHistory: "Maç geçmişi yüklenemedi.", accountDelete: "Hesap silinemedi.", eloLogin: "ELO güncellemek için giriş yapmalısın.", eloMatchId: "ELO güncellemesi için geçerli maç kimliği bulunamadı.", eloUpdate: "ELO puanı güncellenemedi.", eloResult: "Supabase ELO sonucunu döndürmedi.", logout: "Oturum kapatılamadı.", sessionInfo: "Oturum bilgisi alınamadı.", usernameLookup: "Kullanıcı adı aranamadı.", signup: "Kayıt sırasında bir hata oluştu.", login: "Giriş başarısız.", profile: "Profil bilgisi yüklenemedi.", pendingElo: "Bekleyen ELO sonuçları alınamadı.", realtimeMessage: "Sunucudan geçersiz gerçek zamanlı mesaj geldi.", realtimeConnect: "Gerçek zamanlı sunucuya bağlanılamadı.", realtimeSend: "Canlı oyun mesajı gönderilemedi; bağlantı kontrol ediliyor.", realtimeRoom: "Geçerli bir Realtime oda kimliği bulunamadı.", realtimeRoomConnect: "Supabase Realtime odasına bağlanılamadı.", realtimeClosed: "Supabase Realtime bağlantısı kesildi.", online: "Online işlem başarısız."},
         result: {gameOver: "Oyun Bitti!", ready: "Tahta yeni bir maç için hazır."},
+        share: {
+          heading: "Hattriko - Futbol XOX ⚽", title: "Maç Özetini Paylaş", score: "Skor: {result}", won: "Kazandım!", draw: "Berabere", lost: "Kaybettim",
+          localWinner: "{name} kazandı!", copy: "Özeti Kopyala", copied: "Panoya Kopyalandı!", whatsapp: "WhatsApp",
+          x: "X'te Paylaş", telegram: "Telegram", challenge: "Arkadaşına Meydan Oku", challengeCopied: "Oda bağlantısı kopyalandı.",
+          cta: "Sen de futbol bilgine güveniyorsan gel:", challengeMessage: "Benimle Futbol XOX oyna! Odaya katıl: {url}"
+        },
         actions: {
           cancel: "Vazgeç", confirmAnswer: "Cevabı Onayla", playAgain: "Yeniden Oyna", mainMenu: "Ana Menüye Dön", done: "Tamam",
           startMatch: "Maçı Başlat", copy: "Kopyala", reject: "Reddet", accept: "Kabul Et", acceptNewBoard: "Onayla ve Yeni Tahta Aç",
@@ -84,7 +90,7 @@
           notice: "Bu sitede kullanılan kulüp logoları ve futbolcu adları ilgili hak sahiplerine ve kulüplere aittir. HatTriko, kulüpler veya futbolcular tarafından desteklendiği ya da onaylandığı iddiasında bulunmayan, eğlence ve eğitim odaklı bağımsız bir hayran projesidir.",
           contact: "© 2026 HatTriko · İletişim:"
         },
-        room: {creating: "Güvenli davet bağlantısı oluşturuluyor…", connecting: "Özel odaya bağlanılıyor…", ready: "Oda {code} hazır. Arkadaşının bağlantıyı açması bekleniyor.", joined: "{name} odaya katıldı. Maç hazır!", friendJoined: "Arkadaşın odaya katıldı.", inviteCopied: "Davet bağlantısı panoya kopyalandı.", waitingOwner: "Yeni tahtayı oda sahibi başlatabilir.", menuReturned: "Ana menüye döndün; yeni oyun türünü seçebilirsin.", linkHide: "Bağlantıyı gizle", linkShow: "Bağlantıyı göster", disconnected: "Bağlantı kesildi"},
+        room: {creating: "Güvenli davet bağlantısı oluşturuluyor…", connecting: "Özel odaya bağlanılıyor…", ready: "Oda {code} hazır. Arkadaşının bağlantıyı açması bekleniyor.", joined: "{name} odaya katıldı. Maç hazır!", friendJoined: "Arkadaşın odaya katıldı.", inviteCopied: "Davet bağlantısı panoya kopyalandı.", waitingOwner: "Yeni tahtayı oda sahibi başlatabilir.", waitingTitle: "Rakip bekleniyor", waitingPlayer: "Arkadaşının odaya katılması bekleniyor.", menuReturned: "Ana menüye döndün; yeni oyun türünü seçebilirsin.", linkHide: "Bağlantıyı gizle", linkShow: "Bağlantıyı göster", disconnected: "Bağlantı kesildi"},
         modeChange: {waiting: "Önceki mod değişikliği isteğine yanıt bekleniyor.", sendFailed: "Mod değişikliği isteği gönderilemedi; bağlantını kontrol et.", approval: "{mode} için rakibinin onayı bekleniyor.", incoming: "Rakibin {mode} moduna geçmek istiyor. Yeni bir tahta açılacak; onaylıyor musun?", rejected: "{mode} isteği rakibin tarafından reddedildi.", accepted: "{mode} isteği onaylandı.", reject: "Mod değişikliği isteğini reddettin.", confirmed: "{mode} modu onaylandı."},
         newMatch: {kicker: "Yeni Maç İsteği", title: "Yeni maç başlatılsın mı?", incoming: "{name} yeni maç başlatmak istiyor. İsteği {seconds} saniye içinde onayla.", sent: "Yeni maç isteği gönderildi. Rakibinin onayı için {seconds} saniye bekleniyor.", pending: "Rakibinin yeni maç isteğine yanıt veriliyor.", rejected: "Yeni maç isteği reddedildi.", expired: "Yeni maç isteği 6 saniye içinde onaylanmadı.", cooldown: "Yeni maç isteği göndermek için {seconds} saniye beklemelisin.", accepted: "Yeni maç onaylandı. Yeni tahta hazırlanıyor.", sendFailed: "Yeni maç isteği gönderilemedi; bağlantını kontrol et.", unavailable: "Yeni maç isteği için aktif bir rakip bulunamadı."},
         network: {reconnecting: "Bağlantı yenileniyor… ({attempt})", invalidMessage: "Sunucudan geçersiz gerçek zamanlı mesaj geldi.", disconnected: "Bağlantı kesildi", sendFailed: "Canlı oyun mesajı gönderilemedi; bağlantı kontrol ediliyor.", forfeitWin: "{reason}. Maçı hükmen kazandın.", forfeitLoss: "{reason}. Maçı hükmen kaybettin.", forfeitTitle: "{name} hükmen kazandı", rankedCancelled: "Ranked maç iptal edildi", rankedCancelledHint: "Ana Menüye dönerek yeni bir ranked maçı seçebilirsin", pageLeft: "Rakip sayfadan ayrıldı", websocketFallback: " WebSocket yedek bağlantısı etkin.", websocketUsingFallback: " WebSocket yedek bağlantısı kullanılıyor."},
@@ -105,7 +111,7 @@
           gameMode: "Game mode", activePlayer: "Active player", loginRegister: "Log in or sign up", logout: "Log out",
           leaderboard: "ELO leaderboard", newMatch: "New match", board: "Football XOX game board", playerSymbols: "Player symbols",
           helpOnline: "Help and online player information", legalLinks: "Legal links", close: "Close", playerSuggestions: "Player suggestions",
-          rankedStats: "Ranked statistics", cookie: "Cookie notice", maskedInvite: "Masked invite link", showLink: "Show link"
+          rankedStats: "Ranked statistics", cookie: "Cookie notice", maskedInvite: "Masked invite link", showLink: "Show link", matchMoves: "Match moves", shareButtons: "Share match summary"
         },
         mode: {all: "Mixed Leagues", super: "Süper Lig", gourmet: "Süper Lig Gourmet", changed: "{mode} mode is now active."},
         nav: {leaderboard: "Leaderboard", newMatch: "New Match"},
@@ -139,6 +145,12 @@
         },
         errors: {generic: "The operation could not be completed.", invalidPlayers: "The JSON root must be an array.", noPlayers: "No usable player records were found.", noBoard: "No complete 3×3 team intersection could be found in this data.", supabaseClient: "The Supabase client could not be loaded. Check your internet connection and refresh the page.", eloLeaderboard: "The ELO leaderboard could not be loaded.", rankedStats: "Ranked statistics could not be loaded.", matchHistory: "Match history could not be loaded.", accountDelete: "The account could not be deleted.", eloLogin: "Sign in to update ELO.", eloMatchId: "No valid match ID was found for the ELO update.", eloUpdate: "The ELO rating could not be updated.", eloResult: "Supabase returned no ELO result.", logout: "Could not sign out.", sessionInfo: "Could not retrieve session information.", usernameLookup: "Could not find the username.", signup: "Sign-up failed.", login: "Sign-in failed.", profile: "Could not load profile information.", pendingElo: "Could not retrieve pending ELO results.", realtimeMessage: "The server sent an invalid realtime message.", realtimeConnect: "Could not connect to the realtime server.", realtimeSend: "The live game message could not be sent; checking the connection.", realtimeRoom: "No valid Realtime room ID was found.", realtimeRoomConnect: "Could not connect to the Supabase Realtime room.", realtimeClosed: "The Supabase Realtime connection was closed.", online: "The online operation failed."},
         result: {gameOver: "Game Over!", ready: "The board is ready for a new match."},
+        share: {
+          heading: "Hattriko - Football XOX ⚽", title: "Share Match Summary", score: "Score: {result}", won: "I won!", draw: "Draw", lost: "I lost",
+          localWinner: "{name} won!", copy: "Copy Summary", copied: "Copied to Clipboard!", whatsapp: "WhatsApp",
+          x: "Share on X", telegram: "Telegram", challenge: "Challenge a Friend", challengeCopied: "Room link copied.",
+          cta: "Trust your football knowledge and join:", challengeMessage: "Play Football XOX with me! Join the room: {url}"
+        },
         actions: {cancel: "Cancel", confirmAnswer: "Confirm Answer", playAgain: "Play Again", mainMenu: "Back to Main Menu", done: "Done", startMatch: "Start Match", copy: "Copy", reject: "Reject", accept: "Accept", acceptNewBoard: "Accept and Open New Board", cancelSearch: "Cancel Search", details: "Details", acceptNewMatch: "Approve New Match"},
         stats: {matches: "Matches", wins: "Wins", losses: "Losses", winRate: "Win rate", recentMatches: "Recent Ranked Matches", noMatches: "No ranked matches yet."},
         ranked: {titleShort: "Competitive", leaderboard: "ELO Leaderboard", leaderboardLead: "Players with the highest ELO ratings.", noNewMatch: "New matches are unavailable in competitive mode; return to the main menu to choose another league.", player: "Player", winsLosses: "W / L", loading: "Loading leaderboard…", searching: "Finding an Opponent", modeLocked: "The game mode is locked during competitive matchmaking.", searchLead: "We first search within ±100 ELO; the range widens after 10 seconds. Competitive turns last 15 seconds."},
@@ -150,7 +162,7 @@
         cookie: {message: "This site uses cookies to manage sessions and improve the game experience."},
         online: {playersOnline: "Players Online", activeMatches: "Active Matches", waiting: "Waiting", ariaLabel: "{players} players online. Active matches: {activeMatches}. Waiting: {waiting}."},
         footer: {notice: "Club logos and player names used on this site belong to their respective rights holders. HatTriko is an independent fan project for entertainment and education and does not claim endorsement by clubs or players.", contact: "© 2026 HatTriko · Contact:"},
-        room: {creating: "Creating a secure invite link…", connecting: "Connecting to the private room…", ready: "Room {code} is ready. Waiting for your friend to open the link.", joined: "{name} joined the room. The match is ready!", friendJoined: "Your friend joined the room.", inviteCopied: "Invite link copied to clipboard.", waitingOwner: "Only the room host can start a new board.", menuReturned: "You are back at the main menu; choose a new game type.", linkHide: "Hide link", linkShow: "Show link", disconnected: "Connection lost"},
+        room: {creating: "Creating a secure invite link…", connecting: "Connecting to the private room…", ready: "Room {code} is ready. Waiting for your friend to open the link.", joined: "{name} joined the room. The match is ready!", friendJoined: "Your friend joined the room.", inviteCopied: "Invite link copied to clipboard.", waitingOwner: "Only the room host can start a new board.", waitingTitle: "Waiting for opponent", waitingPlayer: "Waiting for your friend to join the room.", menuReturned: "You are back at the main menu; choose a new game type.", linkHide: "Hide link", linkShow: "Show link", disconnected: "Connection lost"},
         modeChange: {waiting: "Waiting for a response to the previous mode-change request.", sendFailed: "The mode-change request could not be sent; check your connection.", approval: "Waiting for your opponent to approve {mode}.", incoming: "Your opponent wants to switch to {mode}. A new board will open; approve?", rejected: "Your opponent rejected the {mode} request.", accepted: "The {mode} request was approved.", reject: "You rejected the mode-change request.", confirmed: "{mode} mode approved."},
         newMatch: {kicker: "New Match Request", title: "Start a new match?", incoming: "{name} wants to start a new match. Approve within {seconds} seconds.", sent: "New-match request sent. Waiting up to {seconds} seconds for your opponent.", pending: "Responding to your opponent's new-match request.", rejected: "The new-match request was rejected.", expired: "The new-match request was not approved within 6 seconds.", cooldown: "Wait {seconds} seconds before sending another new-match request.", accepted: "New match approved. Preparing a new board.", sendFailed: "The new-match request could not be sent; check your connection.", unavailable: "There is no active opponent to request a new match from."},
         network: {reconnecting: "Reconnecting… ({attempt})", invalidMessage: "The server sent an invalid realtime message.", disconnected: "Connection lost", sendFailed: "The live game message could not be sent; checking the connection.", forfeitWin: "{reason}. You win by forfeit.", forfeitLoss: "{reason}. You lose by forfeit.", forfeitTitle: "{name} wins by forfeit", rankedCancelled: "Ranked match cancelled", rankedCancelledHint: "Return to the main menu to choose a new ranked match", pageLeft: "Your opponent left the page", websocketFallback: " WebSocket fallback is active.", websocketUsingFallback: " Using the WebSocket fallback."},
@@ -224,7 +236,7 @@
       session: {
         playMode: "local", pendingMode: "local", duration: 0, pendingDuration: 30,
         botDifficulty: "medium", localMark: "X", roomCode: null, roomHost: false,
-        inviteUrl: "", linkVisible: false, matchId: null, opponent: null,
+        inviteUrl: "", linkVisible: false, matchId: null, opponent: null, matchReady: false, queueActive: false,
         turnDeadline: 0, turnToken: 0, lastWinnerMark: null, eloSettled: false,
         resultReason: "", newMatchRequest: null, newMatchCooldownUntil: 0
       },
@@ -255,7 +267,9 @@
       input: el("answerInput"), suggestions: el("answerSuggestions"), error: el("errorText"),
       closeBtn: el("closeBtn"), cancelBtn: el("cancelBtn"), toast: el("toastArea"),
       resultDialog: el("resultDialog"), resultSymbol: el("resultSymbol"), resultTitle: el("resultTitle"),
-      resultCopy: el("resultCopy"), goalWord: el("goalWord"), replayBtn: el("replayBtn"), resultMenuBtn: el("resultMenuBtn"),
+      resultCopy: el("resultCopy"), resultShare: el("resultShare"), resultShareScore: el("resultShareScore"), resultEmojiGrid: el("resultEmojiGrid"), resultShareToast: el("resultShareToast"),
+      copyResultBtn: el("copyResultBtn"), shareWhatsappBtn: el("shareWhatsappBtn"), shareXBtn: el("shareXBtn"), shareTelegramBtn: el("shareTelegramBtn"), challengeFriendBtn: el("challengeFriendBtn"),
+      goalWord: el("goalWord"), replayBtn: el("replayBtn"), resultMenuBtn: el("resultMenuBtn"),
       modeChangeDialog: el("modeChangeDialog"), modeChangeCopy: el("modeChangeCopy"), acceptModeChangeBtn: el("acceptModeChangeBtn"), rejectModeChangeBtn: el("rejectModeChangeBtn"),
       newMatchRequestDialog: el("newMatchRequestDialog"), newMatchRequestCopy: el("newMatchRequestCopy"), acceptNewMatchBtn: el("acceptNewMatchBtn"), rejectNewMatchBtn: el("rejectNewMatchBtn"),
       identityChip: el("identityChip"), accountBtn: el("accountBtn"), accountAvatar: el("accountAvatar"), accountName: el("accountName"), accountHint: el("accountHint"), headerLogoutBtn: el("headerLogoutBtn"), leaderboardBtn: el("leaderboardBtn"),
@@ -273,7 +287,7 @@
       durationButtons: [...document.querySelectorAll("[data-duration]")], difficultyWrap: el("difficultyWrap"),
       difficultyButtons: [...document.querySelectorAll("[data-difficulty]")], startModeBtn: el("startModeBtn"),
       roomDialog: el("roomDialog"), roomCloseBtn: el("roomCloseBtn"), roomStatus: el("roomStatus"), roomLink: el("roomLink"),
-      toggleRoomLinkBtn: el("toggleRoomLinkBtn"), copyRoomLinkBtn: el("copyRoomLinkBtn"),
+      toggleRoomLinkBtn: el("toggleRoomLinkBtn"), copyRoomLinkBtn: el("copyRoomLinkBtn"), challengeRoomBtn: el("challengeRoomBtn"),
       queueDialog: el("queueDialog"), queueText: el("queueText"), cancelQueueBtn: el("cancelQueueBtn"),
       leaderboardDialog: el("leaderboardDialog"), leaderboardCloseBtn: el("leaderboardCloseBtn"), leaderboardBody: el("leaderboardBody"), leaderboardStatus: el("leaderboardStatus"),
       cookieBanner: el("cookieBanner"), acceptCookieBtn: el("acceptCookieBtn"),
@@ -354,6 +368,7 @@
       if (typeof renderMode === "function") renderMode();
       if (typeof renderSessionState === "function") renderSessionState();
       if (typeof renderTurn === "function") renderTurn();
+      if (typeof renderResultShare === "function" && state.gameOver) renderResultShare();
       if (typeof renderAccount === "function") renderAccount();
       if (typeof renderNewMatchRequestPrompt === "function") renderNewMatchRequestPrompt();
       if (ui.authDialog?.open && typeof showAuthPane === "function") {
@@ -694,7 +709,8 @@
           square.dataset.index = index;
           square.setAttribute("role", "gridcell");
           square.setAttribute("aria-label", move ? `${row}, ${col}: ${playerName(move.mark)}, ${move.player}` : `${row} ${t("game.and")} ${col} ${t("game.intersectionShort")}`);
-          square.disabled = Boolean(move) || state.gameOver || !isHumanTurn();
+          const privateLobbyWaiting = state.session.playMode === "private" && !state.session.matchReady;
+          square.disabled = Boolean(move) || state.gameOver || privateLobbyWaiting || !isHumanTurn();
           square.innerHTML = move
             ? `${moveVisual(move.mark)}<span class="answer notranslate" translate="no" title="${escapeHtml(move.player)}">${escapeHtml(move.player)}</span>`
             : `<span class="plus" aria-hidden="true">＋</span>`;
@@ -712,7 +728,12 @@
       if (!ui.scoreMarkO.hasChildNodes()) ui.scoreMarkO.innerHTML = moveVisual("O");
       if (!state.gameOver) {
         ui.turnTitle.textContent = playerName(state.current);
-        ui.turnHint.textContent = isHumanTurn() ? t("game.selectIntersection") : t("game.waitOpponent");
+        if (state.session.playMode === "private" && !state.session.matchReady) {
+          ui.turnTitle.textContent = t("room.waitingTitle");
+          ui.turnHint.textContent = t("room.waitingPlayer");
+        } else {
+          ui.turnHint.textContent = isHumanTurn() ? t("game.selectIntersection") : t("game.waitOpponent");
+        }
       }
       ui.scoreX.textContent = state.score.X;
       ui.scoreO.textContent = state.score.O;
@@ -797,6 +818,10 @@
 
     function openDialog(index) {
       if (state.gameOver || state.cells[index]) return;
+      if (state.session.playMode === "private" && !state.session.matchReady) {
+        toast(t("room.waitingPlayer"), "note");
+        return;
+      }
       if (!isHumanTurn()) {
         toast(t("game.waitOpponent"), "note");
         return;
@@ -1032,6 +1057,121 @@
       if (ui.resultDialog.open) ui.resultDialog.close();
     }
 
+    const SHARE_SITE_URL = "https://www.hattriko.com";
+
+    function resultShareOutcome() {
+      const winnerMark = state.session.lastWinnerMark;
+      if (!winnerMark) return t("share.draw");
+      if (["bot", "private", "ranked"].includes(state.session.playMode)) {
+        return winnerMark === state.session.localMark ? t("share.won") : t("share.lost");
+      }
+      return t("share.localWinner", {name: playerName(winnerMark)});
+    }
+
+    function resultEmojiGrid() {
+      const symbols = state.cells.map(cell => cell?.mark === "X" ? "🔴" : cell?.mark === "O" ? "⚪" : "⬛");
+      return [symbols.slice(0, 3), symbols.slice(3, 6), symbols.slice(6, 9)]
+        .map(row => row.join(" ")).join("\n");
+    }
+
+    function buildResultShareText() {
+      return [
+        t("share.heading"),
+        "",
+        t("share.score", {result: resultShareOutcome()}),
+        "",
+        resultEmojiGrid(),
+        "",
+        `${t("share.cta")} ${SHARE_SITE_URL}`
+      ].join("\n");
+    }
+
+    function renderResultShare() {
+      if (!ui.resultShare) return;
+      ui.resultShareScore.textContent = t("share.score", {result: resultShareOutcome()});
+      ui.resultEmojiGrid.textContent = resultEmojiGrid();
+      const privateRoom = state.session.playMode === "private" && Boolean(state.session.roomCode);
+      ui.challengeFriendBtn.hidden = !privateRoom;
+    }
+
+    async function copyText(value) {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(value);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const copied = document.execCommand("copy");
+        area.remove();
+        return copied;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function openShareWindow(url) {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function showResultShareToast(message) {
+      clearTimeout(resultShareToastTimer);
+      ui.resultShareToast.textContent = message;
+      resultShareToastTimer = setTimeout(() => {
+        ui.resultShareToast.textContent = "";
+      }, 2000);
+    }
+
+    function shareResultVia(network) {
+      const text = buildResultShareText();
+      const encodedText = encodeURIComponent(text);
+      const urls = {
+        whatsapp: `https://api.whatsapp.com/send?text=${encodedText}`,
+        x: `https://twitter.com/intent/tweet?text=${encodedText}`,
+        telegram: `https://t.me/share/url?url=${encodeURIComponent(SHARE_SITE_URL)}&text=${encodedText}`
+      };
+      if (urls[network]) openShareWindow(urls[network]);
+    }
+
+    async function copyResultSummary() {
+      if (await copyText(buildResultShareText())) {
+        showResultShareToast(t("share.copied"));
+        toast(t("share.copied"), "good", 2000);
+      } else {
+        showResultShareToast(t("errors.generic"));
+        toast(t("errors.generic"), "bad", 2500);
+      }
+    }
+
+    function roomInviteUrl() {
+      if (state.session.inviteUrl) return state.session.inviteUrl;
+      const code = clean(state.session.roomCode);
+      if (!code) return "";
+      const url = new URL(location.href);
+      url.search = `?room=${encodeURIComponent(code)}`;
+      return url.href;
+    }
+
+    async function challengeFriend() {
+      const inviteUrl = roomInviteUrl();
+      if (!inviteUrl) return;
+      const message = t("share.challengeMessage", {url: inviteUrl});
+      // Open synchronously from the click handler so popup blockers do not
+      // prevent the WhatsApp hand-off while the clipboard promise resolves.
+      openShareWindow(`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`);
+      if (await copyText(inviteUrl)) {
+        showResultShareToast(t("share.challengeCopied"));
+        toast(t("share.challengeCopied"), "good", 2000);
+      }
+    }
+
     function showVictoryOverlay(winnerName) {
       const mark = state.session.lastWinnerMark || Object.keys(playerLabels).find(key => playerLabels[key] === winnerName) || null;
       const hasWinner = Boolean(winnerName);
@@ -1051,6 +1191,9 @@
       }));
       ui.resultTitle.textContent = hasWinner ? t("game.won", {name: winnerName}) : t("game.gameOverDraw");
       ui.resultCopy.textContent = state.session.resultReason || (hasWinner ? t("game.triple") : t("game.boardFull"));
+      clearTimeout(resultShareToastTimer);
+      ui.resultShareToast.textContent = "";
+      renderResultShare();
 
       if (!ui.resultDialog.open) ui.resultDialog.showModal();
       if (!hasWinner) return;
@@ -1208,8 +1351,9 @@
     }
 
     function openAuth(tab = "login") {
+      if (state.session.queueActive) return;
       closeDialog();
-      showAuthPane(state.auth.user ? "profile" : tab);
+      showAuthPane(tab === "profile" && state.auth.user ? "profile" : tab);
       if (!ui.authDialog.open) ui.authDialog.showModal();
       if (state.auth.user) loadProfileCompetition().catch(error => toast(error.message, "bad", 4200));
     }
@@ -1224,6 +1368,7 @@
     }
 
     async function openLeaderboard() {
+      if (state.session.queueActive) return;
       closeDialog();
       ui.leaderboardBody.innerHTML = `<tr><td class="leaderboard-empty" colspan="4">${escapeHtml(t("ranked.loading"))}</td></tr>`;
       setFormStatus(ui.leaderboardStatus);
@@ -1561,6 +1706,12 @@
       ui.sessionSummary.textContent = detail;
       ui.playStateText.textContent = session.playMode === "bot" ? t("session.botCode") : session.playMode === "ranked" ? t("session.rankedCode") : session.playMode === "private" ? t("session.privateCode") : t("session.localCode");
       ui.playModeButtons.forEach(button => button.classList.toggle("active", button.dataset.playMode === session.playMode));
+      const queueLocked = Boolean(session.queueActive);
+      [ui.identityChip, ui.accountBtn, ui.leaderboardBtn, ui.headerLogoutBtn].forEach(button => {
+        if (!button) return;
+        button.disabled = queueLocked;
+        button.setAttribute("aria-disabled", String(queueLocked));
+      });
       if (typeof renderNewMatchControls === "function") renderNewMatchControls();
     }
 
@@ -1572,6 +1723,7 @@
     }
 
     function selectPlayMode(mode) {
+      if (state.session.queueActive) return;
       if (mode === "ranked") return startRankedFlow();
       if (mode === "private") {
         state.session.pendingMode = "private";
@@ -1595,8 +1747,11 @@
       session.duration = session.pendingDuration;
       session.matchId = null;
       session.opponent = null;
+      session.matchReady = session.playMode !== "private";
+      session.queueActive = false;
       session.localMark = "X";
       if (ui.durationDialog.open) ui.durationDialog.close();
+      if (previousMode === "ranked") sendSocket({type: "cancel_queue"});
       if (session.playMode === "private") return createPrivateRoom();
       if (["private", "ranked"].includes(previousMode)) leaveRealtimeRoom(true);
       session.roomCode = null;
@@ -1762,6 +1917,7 @@
       closeDialog();
       stopTurnTimer();
       clearTimeout(botTimer);
+      state.session.queueActive = false;
       sendSocket({type: "cancel_queue"});
       void leaveRealtimeRoom(false).catch(() => {});
 
@@ -1773,6 +1929,7 @@
       state.session.roomHost = false;
       state.session.matchId = null;
       state.session.opponent = null;
+      state.session.matchReady = false;
       state.session.localMark = "X";
       state.session.lastWinnerMark = null;
       state.session.resultReason = "";
@@ -1799,6 +1956,14 @@
       stopTurnTimer();
       if (state.gameOver) return;
       const online = ["private", "ranked"].includes(state.session.playMode);
+      if (
+        (state.session.playMode === "private" && !state.session.matchReady)
+        || (state.session.playMode === "ranked" && state.session.queueActive)
+      ) {
+        ui.turnTimer.textContent = "—";
+        ui.turnTimer.classList.remove("danger");
+        return;
+      }
       const seconds = online ? 15 : state.session.duration;
       if (!seconds) {
         ui.turnTimer.textContent = "∞";
@@ -1925,6 +2090,26 @@
       }, delay);
     }
 
+    function scheduleRankedQueueReconnect() {
+      if (
+        state.network.reconnectTimer
+        || state.session.playMode !== "ranked"
+        || !state.session.queueActive
+        || state.session.matchId
+      ) return;
+      const delay = Math.min(750 * (2 ** state.network.reconnectAttempts), 4_000);
+      state.network.reconnectAttempts += 1;
+      ui.queueText.textContent = t("network.reconnecting", {attempt: state.network.reconnectAttempts});
+      state.network.reconnectTimer = setTimeout(() => {
+        state.network.reconnectTimer = null;
+        ensureSocket().then(() => {
+          if (state.session.queueActive && state.session.playMode === "ranked") {
+            sendSocket({type: "queue_ranked", league_mode: state.mode});
+          }
+        }).catch(() => scheduleRankedQueueReconnect());
+      }, delay);
+    }
+
     function ensureSocket() {
       if (state.network.socket?.readyState === WebSocket.OPEN) return Promise.resolve(state.network.socket);
       if (state.network.connecting) return state.network.connecting;
@@ -1958,6 +2143,8 @@
           state.network.connecting = null;
           if (state.session.playMode === "ranked" && state.session.matchId && !state.gameOver) {
             scheduleRankedReconnect();
+          } else if (state.session.playMode === "ranked" && state.session.queueActive) {
+            scheduleRankedQueueReconnect();
           } else if (state.session.playMode === "private" && !state.gameOver) {
             ui.turnHint.textContent = t("network.disconnected");
           }
@@ -2202,6 +2389,7 @@
       ui.roomLink.textContent = state.session.linkVisible ? state.session.inviteUrl : "••••••••";
       ui.toggleRoomLinkBtn.textContent = state.session.linkVisible ? "◌" : "◉";
       ui.toggleRoomLinkBtn.setAttribute("aria-label", state.session.linkVisible ? t("room.linkHide") : t("room.linkShow"));
+      ui.challengeRoomBtn.hidden = !state.session.roomCode;
     }
 
     async function createPrivateRoom() {
@@ -2215,6 +2403,7 @@
       state.session.roomCode = null;
       state.session.inviteUrl = "";
       state.session.linkVisible = false;
+      state.session.matchReady = false;
       renderSessionState();
       newGame(false);
       ui.roomStatus.textContent = t("room.creating");
@@ -2240,7 +2429,9 @@
       state.session.roomCode = clean(code).toUpperCase();
       state.session.inviteUrl = location.href;
       state.session.linkVisible = false;
+      state.session.matchReady = false;
       renderSessionState();
+      startTurnTimer();
       ui.roomStatus.textContent = t("room.connecting");
       renderRoomLink();
       // A guest arriving through an invite should enter the game immediately,
@@ -2256,17 +2447,8 @@
 
     async function copyRoomLink() {
       if (!state.session.inviteUrl) return;
-      try {
-        await navigator.clipboard.writeText(state.session.inviteUrl);
-      } catch (_) {
-        const area = document.createElement("textarea");
-        area.value = state.session.inviteUrl;
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand("copy");
-        area.remove();
-      }
-      toast(t("room.inviteCopied"), "good");
+      if (await copyText(state.session.inviteUrl)) toast(t("room.inviteCopied"), "good");
+      else toast(t("errors.generic"), "bad");
     }
 
     function broadcastBoardSync() {
@@ -2354,7 +2536,7 @@
     }
 
     function broadcastGameEvent(payload) {
-      if (state.session.playMode !== "private") return;
+      if (state.session.playMode !== "private" || !state.session.matchReady) return;
       const index = Number(payload.index);
       const move = {
         ...payload,
@@ -2377,6 +2559,11 @@
       if (!board?.rows?.length || !board?.cols?.length) return;
       closeResultDialog();
       stopTurnTimer();
+      if (state.session.playMode === "private" && state.session.opponent) {
+        // Receiving the canonical board completes the guest hand-off and
+        // prevents moves against the pre-lobby local board.
+        state.session.matchReady = true;
+      }
       if (Object.hasOwn(modeLabels, board.mode) && board.mode !== state.mode) {
         state.mode = board.mode;
         renderMode();
@@ -2396,7 +2583,7 @@
       renderBoard();
       renderTurn();
       renderSessionState();
-      startTurnTimer(board.deadline);
+      if (state.session.playMode !== "private" || state.session.matchReady) startTurnTimer(board.deadline);
     }
 
     function applyRemoteMove(payload) {
@@ -2492,10 +2679,18 @@
         state.session.duration = 15;
         const opponentName = message.opponent || t("player.opponent");
         state.session.opponent = {username: opponentName};
+        // The host already owns the canonical board. A guest becomes ready
+        // only after receiving that board via board_sync.
+        state.session.matchReady = Boolean(state.session.roomHost);
         ui.roomStatus.textContent = t("room.joined", {name: opponentName});
+        renderBoard();
+        renderTurn();
         renderSessionState();
         if (ui.roomDialog.open) ui.roomDialog.close();
         focusGameTable();
+        // The timer is deliberately started only after the room has two
+        // members. Guests receive the host's exact deadline via board_sync.
+        if (state.session.roomHost && !state.gameOver) startTurnTimer();
         joinRealtimeRoom(message.code || state.session.roomCode, false)
           .then(() => { if (state.session.roomHost) broadcastBoardSync(); })
           .catch(() => { if (state.session.roomHost) broadcastBoardSync(); });
@@ -2515,11 +2710,15 @@
         ui.roomStatus.textContent = message.message;
         finishOnlineForfeit(true, message.message || t("network.pageLeft"));
       } else if (message.type === "queue_status") {
+        if (state.session.playMode !== "ranked" || !state.session.queueActive) return;
         ui.queueText.textContent = message.message || t("ranked.searching");
+        if (state.session.playMode === "ranked" && !ui.queueDialog.open) ui.queueDialog.showModal();
       } else if (["match_found", "match_resumed"].includes(message.type)) {
         clearNewMatchApproval();
         state.session.playMode = "ranked";
         state.session.duration = 15;
+        state.session.queueActive = false;
+        state.session.matchReady = true;
         state.session.matchId = message.match_id;
         state.session.eloSettled = false;
         state.session.localMark = message.side === "A" ? "X" : "O";
@@ -2544,6 +2743,8 @@
         if (message.match_id !== state.session.matchId) return;
         clearNewMatchApproval();
         stopTurnTimer();
+        state.session.queueActive = false;
+        state.session.matchReady = false;
         state.gameOver = true;
         state.session.matchId = null;
         state.session.resultReason = message.message;
@@ -2569,10 +2770,15 @@
           });
         }
       } else if (message.type === "auth_required") {
+        state.session.queueActive = false;
         if (ui.queueDialog.open) ui.queueDialog.close();
         state.auth.pendingIntent = "ranked";
         openAuth("login");
       } else if (["error", "server_error", "server_config_error"].includes(message.type)) {
+        if (state.session.playMode === "ranked" && state.session.queueActive) {
+          state.session.queueActive = false;
+          if (ui.queueDialog.open) ui.queueDialog.close();
+        }
         if (String(message.code || "").startsWith("NEW_MATCH_") || message.code === "RANKED_NEW_MATCH_DISABLED") {
           clearNewMatchApproval();
           if (message.code === "NEW_MATCH_REQUEST_COOLDOWN") {
@@ -2586,6 +2792,10 @@
     }
 
     async function startRankedFlow() {
+      if (state.session.playMode === "ranked" && (state.session.queueActive || state.session.matchId)) {
+        if (state.session.queueActive && !ui.queueDialog.open) ui.queueDialog.showModal();
+        return;
+      }
       clearNewMatchApproval();
       clearNewMatchCooldown();
       if (!state.auth.user) {
@@ -2596,29 +2806,40 @@
       if (state.network.realtime.roomId && state.network.realtime.roomId !== state.session.matchId) {
         await leaveRealtimeRoom(true);
       }
+      // A stale profile/auth modal must never replace the matchmaking screen.
+      closeAuth();
       closeResultDialog();
       state.session.playMode = "ranked";
       state.session.duration = 15;
       state.session.roomCode = null;
+      state.session.matchId = null;
+      state.session.opponent = null;
+      state.session.matchReady = false;
+      state.session.queueActive = true;
+      stopTurnTimer();
+      ui.turnTimer.textContent = "—";
       renderSessionState();
       renderMode();
       ui.queueText.textContent = t("rankedFlow.queue", {mode: modeLabels[state.mode], elo: state.auth.user.elo_rating});
       if (!ui.queueDialog.open) ui.queueDialog.showModal();
       try {
         await ensureSocket();
-        sendSocket({type: "queue_ranked", league_mode: state.mode});
+        if (state.session.queueActive) sendSocket({type: "queue_ranked", league_mode: state.mode});
       } catch (error) {
+        state.session.queueActive = false;
         if (ui.queueDialog.open) ui.queueDialog.close();
         toast(error.message, "bad");
       }
     }
 
     function cancelRankedQueue() {
+      state.session.queueActive = false;
       sendSocket({type: "cancel_queue"});
       if (ui.queueDialog.open) ui.queueDialog.close();
       if (!state.session.matchId) {
         state.session.playMode = "local";
         state.session.duration = 0;
+        state.session.matchReady = false;
         renderSessionState();
         renderMode();
         if (state.players.length) newGame(false);
@@ -2635,6 +2856,7 @@
     let newMatchCooldownTimer;
     let moveAnimationTimer;
     let resultTimer;
+    let resultShareToastTimer;
     let turnTimerId;
     let botTimer;
     function toast(message, type = "note", duration = 2500) {
@@ -2646,6 +2868,11 @@
     ui.newBtn.addEventListener("click", requestNewMatch);
     ui.replayBtn.addEventListener("click", requestNewMatch);
     ui.resultMenuBtn.addEventListener("click", returnToMainMenu);
+    ui.copyResultBtn.addEventListener("click", copyResultSummary);
+    ui.shareWhatsappBtn.addEventListener("click", () => shareResultVia("whatsapp"));
+    ui.shareXBtn.addEventListener("click", () => shareResultVia("x"));
+    ui.shareTelegramBtn.addEventListener("click", () => shareResultVia("telegram"));
+    ui.challengeFriendBtn.addEventListener("click", challengeFriend);
     ui.modeButtons.forEach(button => button.addEventListener("click", () => setMode(button.dataset.mode)));
     ui.acceptModeChangeBtn.addEventListener("click", () => respondToPrivateModeChange(true));
     ui.rejectModeChangeBtn.addEventListener("click", () => respondToPrivateModeChange(false));
@@ -2653,7 +2880,12 @@
     ui.rejectNewMatchBtn.addEventListener("click", () => respondToNewMatchRequest(false));
     ui.playModeButtons.forEach(button => button.addEventListener("click", () => selectPlayMode(button.dataset.playMode)));
     ui.accountBtn.addEventListener("click", () => openAuth("login"));
-    ui.identityChip.addEventListener("click", () => { if (state.auth.user) openAuth("profile"); });
+    ui.identityChip.addEventListener("click", () => {
+      // Never leave the ranked matchmaking screen for the profile modal while
+      // the player is actively waiting in the queue.
+      if (state.session.queueActive) return;
+      if (state.auth.user) openAuth("profile");
+    });
     ui.leaderboardBtn.addEventListener("click", openLeaderboard);
     ui.leaderboardCloseBtn.addEventListener("click", () => ui.leaderboardDialog.close());
     ui.leaderboardDialog.addEventListener("click", event => { if (event.target === ui.leaderboardDialog) ui.leaderboardDialog.close(); });
@@ -2728,6 +2960,7 @@
       renderRoomLink();
     });
     ui.copyRoomLinkBtn.addEventListener("click", copyRoomLink);
+    ui.challengeRoomBtn.addEventListener("click", challengeFriend);
     ui.cancelQueueBtn.addEventListener("click", cancelRankedQueue);
     ui.form.addEventListener("submit", submitAnswer);
     ui.input.addEventListener("input", () => {

@@ -16,7 +16,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Hattriko">
-  <link rel="apple-touch-icon" href="assets/hattriko-logo.png">
+  <!-- Favicon / Logo -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.png">
 
   <meta property="og:locale" content="tr_TR">
   <meta property="og:type" content="website">
@@ -35,7 +40,6 @@
   <meta name="twitter:description" content="Kulüp eşleşmelerine göre futbolcuları bil, 3'lü seriyi yakala! Arkadaşlarına meydan oku veya rekabetçi modda oyna.">
   <meta name="twitter:image" content="https://hattriko.com/og-image.png">
   <meta name="twitter:image:alt" content="Hattriko futbol XOX ve Tic-Tac-Toe oyun logosu">
-  <link rel="icon" href="assets/hattriko-logo.png" type="image/png">
   <title>Hattriko | Çevrimiçi Futbol XOX &amp; Tic-Tac-Toe Oyunu</title>
   <script type="application/ld+json">
     {
@@ -213,6 +217,19 @@
       <div class="goal-word" id="goalWord" role="img" data-i18n-aria-label="game.goal"></div>
       <h2 class="result-title" id="resultTitle" data-i18n="result.gameOver">Oyun Bitti!</h2>
       <p class="result-copy" id="resultCopy" data-i18n="result.ready">Tahta yeni bir maç için hazır.</p>
+      <section class="result-share" id="resultShare" aria-labelledby="resultShareTitle">
+        <h3 id="resultShareTitle" data-i18n="share.title">Maç Özetini Paylaş</h3>
+        <p class="result-share-score" id="resultShareScore"></p>
+        <pre class="result-emoji-grid" id="resultEmojiGrid" data-i18n-aria-label="a11y.matchMoves"></pre>
+        <div class="result-share-buttons" role="group" data-i18n-aria-label="a11y.shareButtons">
+          <button class="share-btn share-copy" id="copyResultBtn" type="button"><span aria-hidden="true">⧉</span><span data-i18n="share.copy">Özeti Kopyala</span></button>
+          <button class="share-btn share-whatsapp" id="shareWhatsappBtn" type="button"><span aria-hidden="true">☏</span><span data-i18n="share.whatsapp">WhatsApp</span></button>
+          <button class="share-btn share-x" id="shareXBtn" type="button"><span aria-hidden="true">𝕏</span><span data-i18n="share.x">X'te Paylaş</span></button>
+          <button class="share-btn share-telegram" id="shareTelegramBtn" type="button"><span aria-hidden="true">➤</span><span data-i18n="share.telegram">Telegram</span></button>
+        </div>
+        <p class="result-share-toast" id="resultShareToast" role="status" aria-live="polite"></p>
+        <button class="share-challenge" id="challengeFriendBtn" type="button" hidden><span aria-hidden="true">⚽</span><span data-i18n="share.challenge">Arkadaşına Meydan Oku</span></button>
+      </section>
       <div class="result-actions">
         <button class="btn primary result-replay" id="replayBtn" type="button" data-i18n="actions.playAgain">Yeniden Oyna</button>
         <button class="btn result-menu" id="resultMenuBtn" type="button"><span aria-hidden="true">←</span> <span data-i18n="actions.mainMenu">Ana Menüye Dön</span></button>
@@ -417,6 +434,7 @@
         <button class="icon-btn" id="toggleRoomLinkBtn" type="button" data-i18n-aria-label="a11y.showLink" data-i18n-title="a11y.showLink">◉</button>
         <button class="btn primary copy-btn" id="copyRoomLinkBtn" type="button" data-i18n="actions.copy">Kopyala</button>
       </div>
+      <button class="btn room-challenge" id="challengeRoomBtn" type="button" hidden><span aria-hidden="true">⚽</span> <span data-i18n="share.challenge">Arkadaşına Meydan Oku</span></button>
     </div>
   </dialog>
 
