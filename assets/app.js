@@ -244,6 +244,7 @@
       online: {players: 1, activeMatches: 0, waiting: 0, connected: false, loading: false},
       network: {
         socket: null, status: "offline", connecting: null,
+        authenticatedUserId: null, authenticating: null,
         reconnectTimer: null, reconnectAttempts: 0,
         realtime: {
           channel: null, roomId: null, topic: null, status: "idle",
@@ -2083,11 +2084,67 @@
       return true;
     }
 
+    function rejectSocketAuthentication(error) {
+      const pending = state.network.authenticating;
+      if (!pending) return false;
+      clearTimeout(pending.timeout);
+      state.network.authenticating = null;
+      pending.reject(error);
+      return true;
+    }
+
+    function resolveSocketAuthentication() {
+      const pending = state.network.authenticating;
+      const userId = pending?.userId || state.auth.session?.user?.id || null;
+      state.network.authenticatedUserId = userId;
+      if (!pending) return;
+      clearTimeout(pending.timeout);
+      state.network.authenticating = null;
+      pending.resolve(pending.socket);
+    }
+
+    function authenticateSocket(socket = state.network.socket) {
+      const accessToken = state.auth.session?.access_token;
+      const userId = state.auth.session?.user?.id;
+      if (!socket || socket.readyState !== WebSocket.OPEN || !accessToken || !userId) {
+        return Promise.reject(new Error(t("errors.sessionInfo")));
+      }
+      if (state.network.authenticatedUserId === userId) return Promise.resolve(socket);
+      const active = state.network.authenticating;
+      if (active?.socket === socket && active.userId === userId) return active.promise;
+      if (active) rejectSocketAuthentication(new Error(t("network.disconnected")));
+
+      let resolveAuthentication;
+      let rejectAuthentication;
+      const promise = new Promise((resolve, reject) => {
+        resolveAuthentication = resolve;
+        rejectAuthentication = reject;
+      });
+      const timeout = setTimeout(() => {
+        if (state.network.authenticating?.promise !== promise) return;
+        state.network.authenticating = null;
+        rejectAuthentication(new Error(t("errors.realtimeConnect")));
+      }, 12_000);
+      state.network.authenticating = {
+        socket, userId, promise, timeout,
+        resolve: resolveAuthentication,
+        reject: rejectAuthentication
+      };
+      socket.send(JSON.stringify({
+        type: "authenticate",
+        token: accessToken,
+        resume_match_id: state.session.playMode === "ranked" ? state.session.matchId : null
+      }));
+      return promise;
+    }
+
     function reconnectSocket() {
       const socket = state.network.socket;
       clearTimeout(state.network.reconnectTimer);
       state.network.reconnectTimer = null;
       state.network.reconnectAttempts = 0;
+      rejectSocketAuthentication(new Error(t("network.disconnected")));
+      state.network.authenticatedUserId = null;
       if (socket) socket.close(1000, "Oturum yenilendi");
       state.network.socket = null;
       state.network.connecting = null;
@@ -2106,7 +2163,7 @@
       ui.turnHint.textContent = t("network.reconnecting", {attempt: state.network.reconnectAttempts});
       state.network.reconnectTimer = setTimeout(() => {
         state.network.reconnectTimer = null;
-        ensureSocket().catch(() => scheduleRankedReconnect());
+        ensureSocket().then(authenticateSocket).catch(() => scheduleRankedReconnect());
       }, delay);
     }
 
@@ -2122,7 +2179,7 @@
       ui.queueText.textContent = t("network.reconnecting", {attempt: state.network.reconnectAttempts});
       state.network.reconnectTimer = setTimeout(() => {
         state.network.reconnectTimer = null;
-        ensureSocket().then(() => {
+        ensureSocket().then(authenticateSocket).then(() => {
           if (state.session.queueActive && state.session.playMode === "ranked") {
             sendSocket({type: "queue_ranked", league_mode: state.mode});
           }
@@ -2142,14 +2199,7 @@
           state.network.status = "online";
           state.network.connecting = null;
           state.network.reconnectAttempts = 0;
-          const accessToken = state.auth.session?.access_token;
-          if (accessToken) {
-            socket.send(JSON.stringify({
-              type: "authenticate",
-              token: accessToken,
-              resume_match_id: state.session.playMode === "ranked" ? state.session.matchId : null
-            }));
-          }
+          if (state.auth.session?.access_token) authenticateSocket(socket).catch(() => {});
           resolve(socket);
         }, {once: true});
         socket.addEventListener("message", event => {
@@ -2161,6 +2211,10 @@
           state.network.status = "offline";
           state.network.socket = null;
           state.network.connecting = null;
+          if (state.network.authenticating?.socket === socket) {
+            rejectSocketAuthentication(new Error(t("network.disconnected")));
+          }
+          state.network.authenticatedUserId = null;
           if (state.session.playMode === "ranked" && state.session.matchId && !state.gameOver) {
             scheduleRankedReconnect();
           } else if (state.session.playMode === "ranked" && state.session.queueActive) {
@@ -2683,7 +2737,9 @@
 
     function handleSocketMessage(message) {
       if (!message || typeof message !== "object") return;
-      if (/^(private|ranked)_new_match_/.test(String(message.type || ""))) {
+      if (message.type === "auth_ok") {
+        resolveSocketAuthentication();
+      } else if (/^(private|ranked)_new_match_/.test(String(message.type || ""))) {
         handleNewMatchApprovalMessage(message);
       } else if (message.type === "room_created") {
         state.session.roomCode = message.code;
@@ -2790,13 +2846,17 @@
           });
         }
       } else if (message.type === "auth_required") {
+        const authenticationWasPending = rejectSocketAuthentication(
+          new Error(message.message || t("errors.sessionInfo"))
+        );
+        state.network.authenticatedUserId = null;
         state.session.queueActive = false;
         if (ui.queueDialog.open) ui.queueDialog.close();
         renderSessionState();
         if (state.auth.session?.user) {
           // The browser still owns a Supabase session. Do not misroute a
           // signed-in player to the login form if a stale socket was rejected.
-          toast(message.message || t("errors.realtimeConnect"), "bad", 5200);
+          if (!authenticationWasPending) toast(message.message || t("errors.realtimeConnect"), "bad", 5200);
         } else {
           state.auth.pendingIntent = "ranked";
           openAuth("login");
@@ -2864,6 +2924,7 @@
         // access token before sending the ranked queue request.
         reconnectSocket();
         await ensureSocket();
+        await authenticateSocket();
         if (state.session.queueActive) sendSocket({type: "queue_ranked", league_mode: state.mode});
       } catch (error) {
         state.session.queueActive = false;
