@@ -55,8 +55,13 @@ DEFAULT_DB_PATH = (
     Path("/tmp/hattriko/hattriko.sqlite") if IS_VERCEL else DATA_DIR / "hattriko.sqlite"
 )
 DB_PATH = Path(os.getenv("HATTRIKO_DB_PATH", str(DEFAULT_DB_PATH)))
-PUBLIC_URL = os.getenv("HATTRIKO_PUBLIC_URL", "http://127.0.0.1:8000").rstrip("/")
+CANONICAL_PUBLIC_URL = "https://www.hattriko.com"
+DEFAULT_PUBLIC_URL = CANONICAL_PUBLIC_URL if IS_VERCEL else "http://127.0.0.1:8000"
+PUBLIC_URL = os.getenv("HATTRIKO_PUBLIC_URL", DEFAULT_PUBLIC_URL).rstrip("/")
 APP_ENV = os.getenv("HATTRIKO_ENV", "production" if IS_VERCEL else "development").lower()
+ALLOWED_WEBSOCKET_ORIGINS = {PUBLIC_URL, CANONICAL_PUBLIC_URL}
+if vercel_deployment_host := os.getenv("VERCEL_URL", "").strip().strip("/"):
+    ALLOWED_WEBSOCKET_ORIGINS.add(f"https://{vercel_deployment_host}")
 ENABLE_LEGACY_AUTH = os.getenv(
     "HATTRIKO_ENABLE_LEGACY_AUTH",
     "1" if APP_ENV != "production" and not IS_VERCEL else "0",
@@ -629,6 +634,7 @@ def health() -> dict[str, Any]:
     return {
         "ok": True,
         "service": "HatTriko",
+        "public_url": PUBLIC_URL,
         "websocket": "/ws",
         "ranked_configured": bool(SUPABASE_SECRET_KEY),
         "ranked_schema_ready": SUPABASE_RANKED_SCHEMA_READY,
@@ -1625,7 +1631,7 @@ async def disconnect(client: SocketClient) -> None:
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket) -> None:
     origin = websocket.headers.get("origin")
-    if APP_ENV == "production" and origin != PUBLIC_URL:
+    if APP_ENV == "production" and origin not in ALLOWED_WEBSOCKET_ORIGINS:
         await websocket.close(code=1008)
         return
     ip_address = websocket.client.host if websocket.client else "unknown"

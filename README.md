@@ -93,7 +93,9 @@ ve sunucu doğrulamalı matchmaking ise FastAPI/WebSocket üzerinde çalışır.
 İlk kurulumda [supabase_schema.sql](./supabase_schema.sql) içeriğini
 Supabase Dashboard → SQL Editor içinde bir kez çalıştır. Auth → URL
 Configuration alanında yerel geliştirme için Site URL/Redirect URL olarak
-`http://127.0.0.1:8000/` adresine izin ver.
+`http://127.0.0.1:8000/`; üretim için Site URL olarak
+`https://www.hattriko.com/` ve Redirect URL olarak
+`https://www.hattriko.com/**` adresine izin ver.
 
 Dashboard → Realtime Settings bölümünde misafir davet odalarının çalışması için
 `Allow public access` açık olmalıdır. SQL dosyasının sonundaki
@@ -127,6 +129,13 @@ SQLite varsayılan olarak başlatılmaz; oyun tahtası JSON dosyalarından, hesa
 ELO verileri Supabase'den gelir. Gerekirse yalnız Vercel'in `/tmp` alanında
 geçici snapshot deposu açmak için `HATTRIKO_ENABLE_VERCEL_SQLITE_STATE=1`
 tanımlanabilir. Bu depo kalıcı değildir ve WAL modu Vercel'de kullanılmaz.
+
+Vercel → Project Settings → Environment Variables altında Production için
+`HATTRIKO_ENV=production`, `HATTRIKO_PUBLIC_URL=https://www.hattriko.com`,
+`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` ve sunucuya özel
+`SUPABASE_SECRET_KEY` tanımlanmalıdır. Değişiklikten sonra yeniden deploy et;
+`https://www.hattriko.com/api/health` yanıtında `ranked_configured` ve
+`ranked_schema_ready` alanlarının ikisi de `true` olmalıdır.
 
 Sonra `http://127.0.0.1:8000/` adresini aç. Bir kare seçip futbolcu adının
 herhangi bir parçasını yazınca veritabanından en fazla beş öneri görünür;
