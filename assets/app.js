@@ -18,16 +18,17 @@
           localeTr: "tr_TR", localeEn: "en_US"
         },
         language: {choose: "Dil seç", tr: "Türkçe", en: "English"},
+        sound: {mute: "Sesi kapat", unmute: "Sesi aç", volume: "Ses seviyesi"},
         brand: {tagline: "Futbol XOX · Footy Tic-Tac-Toe"},
         a11y: {
-          gameMode: "Oyun modu", activePlayer: "Aktif oyuncu", loginRegister: "Giriş Yap veya Kayıt Ol", logout: "Çıkış Yap",
+          gameMode: "Oyun modu", dailyHome: "Günün Maçı ana sayfasına git", activePlayer: "Aktif oyuncu", loginRegister: "Giriş Yap veya Kayıt Ol", logout: "Çıkış Yap",
           leaderboard: "ELO sıralaması", newMatch: "Yeni maç", board: "Futbol XOX oyun tahtası", playerSymbols: "Oyuncu sembolleri",
           helpOnline: "Yardım ve çevrimiçi oyuncu bilgisi", legalLinks: "Yasal bağlantılar", close: "Kapat", playerSuggestions: "Futbolcu önerileri",
           rankedStats: "Ranked istatistikleri", cookie: "Çerez bildirimi", maskedInvite: "Maskeli davet bağlantısı", showLink: "Bağlantıyı göster", matchMoves: "Maç hamleleri", shareButtons: "Maç özetini paylaş"
         },
         mode: {all: "Karma Ligler", super: "Süper Lig", gourmet: "Süper Lig Gurme", changed: "{mode} modu açıldı."},
         nav: {leaderboard: "Sıralama", newMatch: "Yeni Maç"},
-        session: {local: "Aynı Ekranda", bot: "Bota Karşı", private: "Özel Oda", ranked: "Rekabetçi", localCode: "YEREL 2P", botCode: "BOT", privateCode: "ONLINE", rankedCode: "RANKED", started: "{mode} modu başladı."},
+        session: {local: "Aynı Ekranda", bot: "Bota Karşı", private: "Özel Oda", ranked: "Rekabetçi", daily: "Günün Maçı", localCode: "YEREL 2P", botCode: "BOT", privateCode: "ONLINE", rankedCode: "RANKED", dailyCode: "GÜNLÜK", started: "{mode} modu başladı."},
         account: {guest: "Misafir", player: "HatTriko Oyuncusu", guestPlayer: "Misafir oyuncu"},
         auth: {
           loginRegister: "Giriş Yap / Kayıt Ol", account: "HatTriko Hesabı", login: "Giriş Yap", register: "Kayıt Ol", verifyTitle: "E-postanı Doğrula", profile: "Kullanıcı Profili",
@@ -41,6 +42,7 @@
         },
         lobby: {title: "Nasıl Oynamak İstersin?", lead: "Bir oyun türü seç; yerel ve bot modlarında süreyi sen belirlersin."},
         play: {
+          dailyTitle: "Günün Maçı", dailyLead: "Herkes için aynı günlük 3×3 grid",
           privateTitle: "Arkadaşınla Oyna", privateLead: "Canlı özel oda · 15 saniye", localTitle: "Aynı Ekranda Oyna",
           localLead: "Bu cihazda yerel 2 oyuncu", botTitle: "Bota Karşı Oyna", botLead: "Kolay, orta veya zor bot",
           rankedTitle: "Rekabetçi Mod", rankedLead: "Üyelere özel · 15 saniye"
@@ -53,7 +55,7 @@
         game: {
           loading: "Maç yükleniyor", dataLoading: "Oyuncu verisi okunuyor…", nextPlayer: "Sıradaki Oyuncu", and: "ve", intersectionShort: "kesişimi", moveSuffix: "hamlesi",
           selectIntersection: "Bir kesişim karesi seç", waitOpponent: "Rakibin hamlesi bekleniyor", findPlayer: "Ortak futbolcuyu bul",
-          playerName: "Futbolcunun adı", goal: "GOOOOOOL!", round: "Maç {round} · {mode}", modeBoard: "{mode} Futbol XOX oyun tahtası",
+          playerName: "Futbolcunun adı", goal: "GOOOOOOL!", offside: "OFSAYT", round: "Maç {round} · {mode}", modeBoard: "{mode} Futbol XOX oyun tahtası",
           newBoard: "Yeni geçerli tahta hazır.", correct: "{name} doğru cevap!", wrong: "{name} yanlış cevap verdi",
           notFound: "{value} bu kesişimde bulunamadı. Sıra geçti.", pass: "{name} pas geçti.", emptyAnswer: "Bir futbolcu adı yazmalısın.",
           submitted: "Cevabın sunucuya gönderildi.", invalid: "GEÇERSİZ", won: "{name} kazandı", gameOverDraw: "Oyun Bitti! Berabere",
@@ -68,6 +70,17 @@
           x: "X'te Paylaş", telegram: "Telegram", challenge: "Arkadaşına Meydan Oku", challengeCopied: "Oda bağlantısı kopyalandı.",
           cta: "Sen de futbol bilgine güveniyorsan gel:", challengeMessage: "Benimle Futbol XOX oyna! Odaya katıl: {url}"
         },
+        daily: {
+          nextMatch: "Sonraki maç:", completedBadge: "Bugün tamamlandı", modeLocked: "Günün Maçı'nda lig modu herkes için sabittir.",
+          round: "Günün Maçı #{day}", turnTitle: "Günün Maçı", progress: "Tüm doğru futbolcuları bul.", wrongLabel: "Yanlış giriş",
+          missed: "Yanlış cevap. Bu kareyi tekrar deneyebilirsin.", finished: "Günün Maçı tamamlandı! {wrong} yanlış giriş yaptın.",
+          resultTitle: "Günün Maçı Tamamlandı", resultCopy: "Bugün {wrong} yanlış girişle tüm grid'i tamamladın. Yeni Günün Maçı gece 00.00'da açılır.",
+          shareTitle: "Günün Maçı Skorunu Paylaş", shareButton: "Skoru Paylaş", shareHeading: "Hattriko Günün Maçı #{day}",
+          shareScore: "⚽ {score}/9 doğru · {wrong} yanlış", shareCta: "Sen de dene:", copied: "Kopyalandı!", shared: "Paylaşım ekranı açıldı.",
+          alreadyCompleted: "Bugünkü Günün Maçı tamamlandı; sonucunu yeniden görüntülüyorsun.", unavailable: "Günün Maçı hazırlanıyor, birkaç saniye sonra tekrar dene.", noReplay: "Günün Maçı günde bir kez oynanabilir."
+        },
+        concede: {kicker: "Maç Yönetimi", title: "Maçtan Çekil", action: "Maçtan Çekil", lead: "Bu işlem maçı rakibinin lehine sonlandırır ve geri alınamaz.", confirm: "Maçtan Çekil", selfReason: "Maçtan çekildin.", opponentReason: "Rakip maçtan çekildi.", unavailable: "Bu maçta şu anda çekilme işlemi kullanılamaz."},
+        pwa: {install: "Uygulama Olarak Yükle", installed: "Hattriko telefona veya bilgisayara yüklendi."},
         actions: {
           cancel: "Vazgeç", confirmAnswer: "Cevabı Onayla", playAgain: "Yeniden Oyna", mainMenu: "Ana Menüye Dön", done: "Tamam",
           startMatch: "Maçı Başlat", copy: "Kopyala", reject: "Reddet", accept: "Kabul Et", acceptNewBoard: "Onayla ve Yeni Tahta Aç",
@@ -106,16 +119,17 @@
           localeTr: "tr_TR", localeEn: "en_US"
         },
         language: {choose: "Choose language", tr: "Türkçe", en: "English"},
+        sound: {mute: "Mute sound", unmute: "Unmute sound", volume: "Volume"},
         brand: {tagline: "Football XOX · Footy Tic-Tac-Toe"},
         a11y: {
-          gameMode: "Game mode", activePlayer: "Active player", loginRegister: "Log in or sign up", logout: "Log out",
+          gameMode: "Game mode", dailyHome: "Go to the Daily Match home", activePlayer: "Active player", loginRegister: "Log in or sign up", logout: "Log out",
           leaderboard: "ELO leaderboard", newMatch: "New match", board: "Football XOX game board", playerSymbols: "Player symbols",
           helpOnline: "Help and online player information", legalLinks: "Legal links", close: "Close", playerSuggestions: "Player suggestions",
           rankedStats: "Ranked statistics", cookie: "Cookie notice", maskedInvite: "Masked invite link", showLink: "Show link", matchMoves: "Match moves", shareButtons: "Share match summary"
         },
         mode: {all: "Mixed Leagues", super: "Süper Lig", gourmet: "Süper Lig Gourmet", changed: "{mode} mode is now active."},
         nav: {leaderboard: "Leaderboard", newMatch: "New Match"},
-        session: {local: "One Screen", bot: "Against Bot", private: "Private Room", ranked: "Competitive", localCode: "LOCAL 2P", botCode: "BOT", privateCode: "ONLINE", rankedCode: "RANKED", started: "{mode} mode started."},
+        session: {local: "One Screen", bot: "Against Bot", private: "Private Room", ranked: "Competitive", daily: "Daily Match", localCode: "LOCAL 2P", botCode: "BOT", privateCode: "ONLINE", rankedCode: "RANKED", dailyCode: "DAILY", started: "{mode} mode started."},
         account: {guest: "Guest", player: "HatTriko Player", guestPlayer: "Guest player"},
         auth: {
           loginRegister: "Log in / Sign up", account: "HatTriko Account", login: "Log in", register: "Sign up", verifyTitle: "Verify Your Email", profile: "User Profile",
@@ -128,6 +142,7 @@
         },
         lobby: {title: "How Do You Want to Play?", lead: "Choose a game type; set the duration for local and bot modes."},
         play: {
+          dailyTitle: "Daily Match", dailyLead: "The same daily 3×3 grid for everyone",
           privateTitle: "Play with a Friend", privateLead: "Live private room · 15 seconds", localTitle: "Play on One Screen",
           localLead: "Local two-player game on this device", botTitle: "Play Against Bot", botLead: "Easy, medium or hard bot",
           rankedTitle: "Competitive Mode", rankedLead: "Members only · 15 seconds"
@@ -136,7 +151,7 @@
         player: {a: "Player A", b: "Player B", bot: "Bot", you: "You", opponent: "Opponent"},
         game: {
           loading: "Loading match", dataLoading: "Loading player data…", nextPlayer: "Next Player", and: "and", intersectionShort: "intersection", moveSuffix: "move",
-          selectIntersection: "Choose an intersection square", waitOpponent: "Waiting for the opponent's move", findPlayer: "Find the shared player", playerName: "Player name", goal: "GOOOOOOL!",
+          selectIntersection: "Choose an intersection square", waitOpponent: "Waiting for the opponent's move", findPlayer: "Find the shared player", playerName: "Player name", goal: "GOOOOOOL!", offside: "OFFSIDE",
           round: "Match {round} · {mode}", modeBoard: "{mode} Football XOX game board", newBoard: "A new valid board is ready.", correct: "{name} is correct!",
           wrong: "{name} gave a wrong answer", notFound: "{value} was not found in this intersection. Turn passed.", pass: "{name} passed.", emptyAnswer: "Enter a player name.",
           submitted: "Your answer was sent to the server.", invalid: "INVALID", won: "{name} won", gameOverDraw: "Game Over! Draw",
@@ -151,6 +166,17 @@
           x: "Share on X", telegram: "Telegram", challenge: "Challenge a Friend", challengeCopied: "Room link copied.",
           cta: "Trust your football knowledge and join:", challengeMessage: "Play Football XOX with me! Join the room: {url}"
         },
+        daily: {
+          nextMatch: "Next match:", completedBadge: "Completed today", modeLocked: "The league mode is fixed for everyone in the Daily Grid.",
+          round: "Daily Grid #{day}", turnTitle: "Today's Grid", progress: "Find every correct player.", wrongLabel: "Wrong entries",
+          missed: "Wrong answer. You can try this square again.", finished: "Daily grid complete! You made {wrong} wrong entries.",
+          resultTitle: "Daily Match Complete", resultCopy: "You completed today's grid with {wrong} wrong entries. A new Daily Grid unlocks at midnight.",
+          shareTitle: "Share Your Daily Score", shareButton: "Share Score", shareHeading: "Hattriko Daily Grid #{day}",
+          shareScore: "⚽ {score}/9 correct · {wrong} wrong", shareCta: "Try it yourself:", copied: "Copied!", shared: "Share sheet opened.",
+          alreadyCompleted: "Today's Daily Grid is complete; here is your result again.", unavailable: "The Daily Grid is still loading. Try again in a few seconds.", noReplay: "The Daily Grid can be played once per day."
+        },
+        concede: {kicker: "Match Management", title: "Concede Match", action: "Concede Match", lead: "This ends the match in your opponent's favor and cannot be undone.", confirm: "Concede Match", selfReason: "You conceded the match.", opponentReason: "Your opponent conceded the match.", unavailable: "Conceding is not available for this match right now."},
+        pwa: {install: "Install as App", installed: "Hattriko was installed on your phone or computer."},
         actions: {cancel: "Cancel", confirmAnswer: "Confirm Answer", playAgain: "Play Again", mainMenu: "Back to Main Menu", done: "Done", startMatch: "Start Match", copy: "Copy", reject: "Reject", accept: "Accept", acceptNewBoard: "Accept and Open New Board", cancelSearch: "Cancel Search", details: "Details", acceptNewMatch: "Approve New Match"},
         stats: {matches: "Matches", wins: "Wins", losses: "Losses", winRate: "Win rate", recentMatches: "Recent Ranked Matches", noMatches: "No ranked matches yet."},
         ranked: {titleShort: "Competitive", leaderboard: "ELO Leaderboard", leaderboardLead: "Players with the highest ELO ratings.", noNewMatch: "New matches are unavailable in competitive mode; return to the main menu to choose another league.", player: "Player", winsLosses: "W / L", loading: "Loading leaderboard…", searching: "Finding an Opponent", modeLocked: "The game mode is locked during competitive matchmaking.", searchLead: "We first search within ±100 ELO; the range widens after 10 seconds. Competitive turns last 15 seconds."},
@@ -234,12 +260,13 @@
       teamLogos: new Map(), suggestions: [], suggestionIndex: -1, chosenPlayerId: null,
       lastMove: null,
       auth: {session: null, user: null, pendingIntent: null},
+      daily: {date: "", dayNumber: 0, attempts: Array(9).fill(null), wrongCount: 0, completed: false},
       session: {
-        playMode: "local", pendingMode: "local", duration: 0, pendingDuration: 30,
+        playMode: "daily", pendingMode: "daily", duration: 0, pendingDuration: 0,
         botDifficulty: "medium", localMark: "X", roomCode: null, roomHost: false,
         inviteUrl: "", linkVisible: false, matchId: null, opponent: null, matchReady: false, queueActive: false,
         turnDeadline: 0, turnToken: 0, lastWinnerMark: null, eloSettled: false,
-        resultReason: "", newMatchRequest: null, newMatchCooldownUntil: 0
+        resultReason: "", newMatchRequest: null, newMatchCooldownUntil: 0, concedePending: false
       },
       online: {players: 1, activeMatches: 0, waiting: 0, connected: false, loading: false},
       network: {
@@ -260,8 +287,10 @@
     const el = id => document.getElementById(id);
     const ui = {
       board: el("board"), round: el("roundText"),
+      brandHomeBtn: el("brandHomeBtn"),
       turnCard: el("turnCard"), turnMark: el("turnMark"), turnTitle: el("turnTitle"), turnHint: el("turnHint"),
       scoreX: el("scoreX"), scoreO: el("scoreO"), scoreMarkX: el("scoreMarkX"), scoreMarkO: el("scoreMarkO"), newBtn: el("newBtn"),
+      concedeBtn: el("concedeBtn"), concedeDialog: el("concedeDialog"), concedeCloseBtn: el("concedeCloseBtn"), cancelConcedeBtn: el("cancelConcedeBtn"), confirmConcedeBtn: el("confirmConcedeBtn"),
       modeButtons: [...document.querySelectorAll("[data-mode]")],
       playModeButtons: [...document.querySelectorAll("[data-play-mode]")],
       sessionSummary: el("sessionSummary"), playStateText: el("playStateText"), turnTimer: el("turnTimer"),
@@ -269,8 +298,8 @@
       input: el("answerInput"), suggestions: el("answerSuggestions"), error: el("errorText"),
       closeBtn: el("closeBtn"), cancelBtn: el("cancelBtn"), toast: el("toastArea"),
       resultDialog: el("resultDialog"), resultSymbol: el("resultSymbol"), resultTitle: el("resultTitle"),
-      resultCopy: el("resultCopy"), resultShare: el("resultShare"), resultShareScore: el("resultShareScore"), resultEmojiGrid: el("resultEmojiGrid"), resultShareToast: el("resultShareToast"),
-      copyResultBtn: el("copyResultBtn"), shareWhatsappBtn: el("shareWhatsappBtn"), shareXBtn: el("shareXBtn"), shareTelegramBtn: el("shareTelegramBtn"), challengeFriendBtn: el("challengeFriendBtn"),
+      resultCopy: el("resultCopy"), resultShare: el("resultShare"), resultShareTitle: el("resultShareTitle"), resultShareScore: el("resultShareScore"), resultEmojiGrid: el("resultEmojiGrid"), resultShareToast: el("resultShareToast"),
+      copyResultBtn: el("copyResultBtn"), copyResultLabel: el("copyResultLabel"), shareWhatsappBtn: el("shareWhatsappBtn"), shareXBtn: el("shareXBtn"), shareTelegramBtn: el("shareTelegramBtn"), challengeFriendBtn: el("challengeFriendBtn"),
       goalWord: el("goalWord"), replayBtn: el("replayBtn"), resultMenuBtn: el("resultMenuBtn"),
       modeChangeDialog: el("modeChangeDialog"), modeChangeCopy: el("modeChangeCopy"), acceptModeChangeBtn: el("acceptModeChangeBtn"), rejectModeChangeBtn: el("rejectModeChangeBtn"),
       newMatchRequestDialog: el("newMatchRequestDialog"), newMatchRequestCopy: el("newMatchRequestCopy"), acceptNewMatchBtn: el("acceptNewMatchBtn"), rejectNewMatchBtn: el("rejectNewMatchBtn"),
@@ -295,11 +324,249 @@
       cookieBanner: el("cookieBanner"), acceptCookieBtn: el("acceptCookieBtn"),
       languagePicker: el("languagePicker"), languageToggle: el("languageToggle"), languageFlag: document.querySelector("#languageToggle .language-flag"), languageCode: el("languageCode"), languageMenu: el("languageMenu"),
       languageOptions: [...document.querySelectorAll("[data-language]")],
+      soundControl: el("soundControl"), soundMuteBtn: el("soundMuteBtn"), soundIcon: el("soundIcon"), soundExpandBtn: el("soundExpandBtn"),
+      soundVolumePanel: el("soundVolumePanel"), soundVolumeSlider: el("soundVolumeSlider"), soundSliderShell: el("soundSliderShell"), soundVolumeValue: el("soundVolumeValue"),
+      dailyChallengeBtn: el("dailyChallengeBtn"), dailyCountdown: el("dailyCountdown"),
       howToFloatingBtn: el("howToFloatingBtn"), onlineCounter: el("onlineCounter"), onlineCount: el("onlineCount"),
       onlineTooltip: el("onlineTooltip"), onlineActiveMatches: el("onlineActiveMatches"), onlineWaiting: el("onlineWaiting")
     };
 
     const ONLINE_STATS_POLL_MS = 30_000;
+    const DAILY_STORAGE_KEY = "hattriko_daily_challenge_v1";
+    const DAILY_TIME_ZONE = "Europe/Istanbul";
+    // Günlük Grid sayacı yayına açıldığı gün olan 28 Ağustos 2026'da 1'den
+    // başlar; İstanbul saatine göre her gece yarısı bir artar.
+    const DAILY_EPOCH_UTC = Date.UTC(2026, 7, 28);
+    const DAILY_BOARD_VERSION = "daily-v2";
+    const SOUND_STORAGE_KEY = "hattriko_sound_settings_v1";
+    const SOUND_START_OFFSET_SECONDS = .1;
+    const SOUND_SOURCES = Object.freeze({
+      matchStart: "sounds/match-start.mp3",
+      correctMove: "sounds/correct-move.mp3",
+      wrongMove: "sounds/wrong-move.mp3",
+      countdown: "sounds/countdown.mp3",
+      timeout: "sounds/timeout.mp3",
+      rankedSearch: "sounds/ranked-search.mp3",
+      goal: "sounds/goal.mp3"
+    });
+
+    function readSoundSettings() {
+      const fallback = {volume: .7, muted: false};
+      try {
+        const saved = JSON.parse(localStorage.getItem(SOUND_STORAGE_KEY) || "null");
+        const volume = Number(saved?.volume);
+        if (!Number.isFinite(volume)) return fallback;
+        const normalizedVolume = Math.min(1, Math.max(0, volume));
+        return {volume: normalizedVolume, muted: Boolean(saved?.muted) || normalizedVolume === 0};
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    const soundSettings = readSoundSettings();
+    let lastAudibleVolume = soundSettings.volume > 0 ? soundSettings.volume : .7;
+    const soundTracks = Object.fromEntries(Object.entries(SOUND_SOURCES).map(([name, source]) => {
+      if (typeof Audio !== "function") return [name, null];
+      const audio = new Audio(source);
+      audio.preload = "auto";
+      audio.playsInline = true;
+      return [name, audio];
+    }));
+    if (soundTracks.rankedSearch) {
+      soundTracks.rankedSearch.loop = false;
+      soundTracks.rankedSearch.addEventListener("ended", () => {
+        if (state.session.queueActive && !soundSettings.muted && soundSettings.volume > 0) {
+          playSound("rankedSearch");
+        }
+      });
+    }
+
+    function persistSoundSettings() {
+      try {
+        localStorage.setItem(SOUND_STORAGE_KEY, JSON.stringify({
+          volume: soundSettings.volume,
+          muted: soundSettings.muted
+        }));
+      } catch (_) {}
+    }
+
+    function syncSoundTracks() {
+      Object.values(soundTracks).forEach(audio => {
+        if (!audio) return;
+        audio.volume = soundSettings.volume;
+        audio.muted = soundSettings.muted;
+      });
+    }
+
+    function updateSoundControl() {
+      if (!ui.soundControl) return;
+      const volumePercent = Math.round(soundSettings.volume * 100);
+      const silent = soundSettings.muted || volumePercent === 0;
+      ui.soundIcon.textContent = silent ? "🔇" : volumePercent < 45 ? "🔉" : "🔊";
+      ui.soundMuteBtn.setAttribute("aria-pressed", String(silent));
+      ui.soundMuteBtn.setAttribute("aria-label", t(silent ? "sound.unmute" : "sound.mute"));
+      ui.soundMuteBtn.title = t(silent ? "sound.unmute" : "sound.mute");
+      ui.soundExpandBtn.title = t("sound.volume");
+      ui.soundVolumeSlider.value = String(volumePercent);
+      ui.soundSliderShell.style.setProperty("--volume", String(volumePercent));
+      ui.soundVolumeValue.value = `${volumePercent}%`;
+      ui.soundVolumeValue.textContent = `${volumePercent}%`;
+    }
+
+    function playSound(name, {restart = true} = {}) {
+      const audio = soundTracks[name];
+      if (!audio || soundSettings.muted || soundSettings.volume <= 0) return;
+      try {
+        if (!restart && !audio.paused) return;
+        const seekPastIntro = () => {
+          const maximum = Number.isFinite(audio.duration)
+            ? Math.max(0, audio.duration - .01)
+            : SOUND_START_OFFSET_SECONDS;
+          audio.currentTime = Math.min(SOUND_START_OFFSET_SECONDS, maximum);
+        };
+        if (restart || audio.ended || audio.currentTime < SOUND_START_OFFSET_SECONDS) {
+          if (audio.readyState >= 1) seekPastIntro();
+          else audio.addEventListener("loadedmetadata", seekPastIntro, {once: true});
+        }
+        const playback = audio.play();
+        if (playback?.catch) playback.catch(() => {});
+      } catch (_) {}
+    }
+
+    function stopSound(name, rewind = true) {
+      const audio = soundTracks[name];
+      if (!audio) return;
+      audio.pause();
+      if (rewind) {
+        try { audio.currentTime = 0; } catch (_) {}
+      }
+    }
+
+    function playMatchStartSound() {
+      ["goal", "countdown", "timeout", "correctMove", "wrongMove"].forEach(name => stopSound(name));
+      playSound("matchStart");
+    }
+
+    function startRankedSearchSound() {
+      playSound("rankedSearch", {restart: false});
+    }
+
+    function stopRankedSearchSound() {
+      stopSound("rankedSearch");
+    }
+
+    function setSoundVolume(percent) {
+      const normalized = Math.min(100, Math.max(0, Number(percent) || 0)) / 100;
+      soundSettings.volume = normalized;
+      if (normalized > 0) {
+        lastAudibleVolume = normalized;
+        soundSettings.muted = false;
+      } else {
+        soundSettings.muted = true;
+      }
+      syncSoundTracks();
+      persistSoundSettings();
+      updateSoundControl();
+      if (!soundSettings.muted && state.session.queueActive) startRankedSearchSound();
+    }
+
+    function toggleSoundMute() {
+      if (soundSettings.muted && soundSettings.volume === 0) soundSettings.volume = lastAudibleVolume;
+      soundSettings.muted = !soundSettings.muted;
+      syncSoundTracks();
+      persistSoundSettings();
+      updateSoundControl();
+      if (!soundSettings.muted && state.session.queueActive) startRankedSearchSound();
+    }
+
+    function closeSoundPanel() {
+      ui.soundControl?.classList.remove("is-open");
+      ui.soundExpandBtn?.setAttribute("aria-expanded", "false");
+    }
+
+    syncSoundTracks();
+
+    function dailyDateInfo(now = new Date()) {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: DAILY_TIME_ZONE,
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+      }).formatToParts(now).reduce((result, part) => {
+        if (part.type !== "literal") result[part.type] = Number(part.value);
+        return result;
+      }, {});
+      const date = `${parts.year}-${String(parts.month).padStart(2, "0")}-${String(parts.day).padStart(2, "0")}`;
+      const secondsElapsed = parts.hour * 3600 + parts.minute * 60 + parts.second;
+      const secondsRemaining = Math.max(1, 86_400 - secondsElapsed);
+      const dateUtc = Date.UTC(parts.year, parts.month - 1, parts.day);
+      const dayNumber = Math.max(1, Math.floor((dateUtc - DAILY_EPOCH_UTC) / 86_400_000) + 1);
+      return {date, dayNumber, secondsRemaining};
+    }
+
+    function readDailySnapshot(date = dailyDateInfo().date) {
+      try {
+        const snapshot = JSON.parse(localStorage.getItem(DAILY_STORAGE_KEY) || "null");
+        if (!snapshot || snapshot.version !== DAILY_BOARD_VERSION || snapshot.date !== date || !Array.isArray(snapshot.attempts) || snapshot.attempts.length !== 9) return null;
+        const attempts = snapshot.attempts.map(value => value === true ? true : null);
+        const cells = Array.isArray(snapshot.cells) && snapshot.cells.length === 9
+          ? snapshot.cells.map(value => typeof value === "string" && clean(value) ? clean(value) : null)
+          : Array(9).fill(null);
+        const wrongCount = Math.max(0, Math.floor(Number(snapshot.wrongCount) || 0));
+        return {date, attempts, cells, wrongCount, completed: attempts.every(value => value === true)};
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function dailyScore() {
+      return state.daily.attempts.filter(value => value === true).length;
+    }
+
+    function dailyWrongCount() { return state.daily.wrongCount; }
+
+    function persistDailySnapshot() {
+      if (!state.daily.date) return;
+      try {
+        localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify({
+          version: DAILY_BOARD_VERSION,
+          date: state.daily.date,
+          dayNumber: state.daily.dayNumber,
+          attempts: state.daily.attempts,
+          wrongCount: dailyWrongCount(),
+          cells: state.cells.map(cell => cell?.player || null),
+          completed: state.daily.completed,
+          updatedAt: new Date().toISOString()
+        }));
+      } catch (_) {}
+      renderDailyCard();
+    }
+
+    function renderDailyCard() {
+      if (!ui.dailyChallengeBtn) return;
+      const info = dailyDateInfo();
+      const snapshot = state.daily.date === info.date ? state.daily : readDailySnapshot(info.date);
+      const completed = Boolean(snapshot?.completed);
+      ui.dailyChallengeBtn.classList.toggle("completed", completed);
+      ui.dailyChallengeBtn.dataset.completed = String(completed);
+      ui.dailyChallengeBtn.title = completed ? t("daily.completedBadge") : t("play.dailyLead");
+    }
+
+    let renderedDailyDate = dailyDateInfo().date;
+    function updateDailyCountdown() {
+      const info = dailyDateInfo();
+      const hours = Math.floor(info.secondsRemaining / 3600);
+      const minutes = Math.floor((info.secondsRemaining % 3600) / 60);
+      const seconds = info.secondsRemaining % 60;
+      if (ui.dailyCountdown) {
+        ui.dailyCountdown.textContent = [hours, minutes, seconds].map(value => String(value).padStart(2, "0")).join(":");
+        ui.dailyCountdown.dateTime = `PT${info.secondsRemaining}S`;
+      }
+      if (renderedDailyDate !== info.date) {
+        renderedDailyDate = info.date;
+        if (state.session.playMode === "daily" && state.players.length) startDailyChallenge(false);
+      }
+      renderDailyCard();
+    }
 
     function closeLanguageMenu() {
       if (!ui.languageMenu) return;
@@ -364,13 +631,19 @@
         } catch (_) {}
       }
       if (typeof modeLabels !== "undefined") Object.assign(modeLabels, {all: t("mode.all"), super: t("mode.super"), gourmet: t("mode.gourmet")});
-      if (typeof playModeLabels !== "undefined") Object.assign(playModeLabels, {local: t("session.local"), bot: t("session.bot"), private: t("session.private"), ranked: t("session.ranked")});
+      if (typeof playModeLabels !== "undefined") Object.assign(playModeLabels, {local: t("session.local"), bot: t("session.bot"), private: t("session.private"), ranked: t("session.ranked"), daily: t("session.daily")});
       if (typeof durationLabels !== "undefined") Object.assign(durationLabels, {0: t("duration.0"), 15: t("duration.15Short"), 30: t("duration.30Short"), 60: t("duration.60Short")});
       renderLanguagePicker();
+      updateSoundControl();
+      updateDailyCountdown();
       if (typeof renderMode === "function") renderMode();
       if (typeof renderSessionState === "function") renderSessionState();
       if (typeof renderTurn === "function") renderTurn();
       if (typeof renderResultShare === "function" && state.gameOver) renderResultShare();
+      if (state.session.playMode === "daily") {
+        ui.round.textContent = t("daily.round", {day: state.daily.dayNumber});
+        if (state.daily.completed && ui.resultDialog.open) showDailyResult();
+      }
       if (typeof renderAccount === "function") renderAccount();
       if (typeof renderNewMatchRequestPrompt === "function") renderNewMatchRequestPrompt();
       if (ui.authDialog?.open && typeof showAuthPane === "function") {
@@ -449,13 +722,28 @@
     }
 
     function pairKey(a, b) {
-      return [a, b].sort((x, y) => x.localeCompare(y, "tr")).join("\u241f");
+      return [a, b].sort((x, y) => x === y ? 0 : x < y ? -1 : 1).join("\u241f");
     }
 
-    function shuffled(items) {
+    function seededRandom(seedText) {
+      let hash = 2166136261;
+      for (const character of String(seedText)) {
+        hash ^= character.charCodeAt(0);
+        hash = Math.imul(hash, 16777619);
+      }
+      return () => {
+        hash += 0x6D2B79F5;
+        let value = hash;
+        value = Math.imul(value ^ value >>> 15, value | 1);
+        value ^= value + Math.imul(value ^ value >>> 7, value | 61);
+        return ((value ^ value >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuffled(items, random = Math.random) {
       const copy = [...items];
       for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
@@ -580,7 +868,7 @@
       return result;
     }
 
-    function findBoard() {
+    function findBoard(random = Math.random) {
       const allowedTeams = new Set(
         state.teamCatalog
           .filter(team => {
@@ -604,8 +892,9 @@
       };
       const eligible = [...state.neighbors]
         .filter(([team]) => isAllowed(team) && neighborsFor(team).size >= 3)
-        .map(([team]) => team);
-      const candidates = shuffled(eligible);
+        .map(([team]) => team)
+        .sort((a, b) => a === b ? 0 : a < b ? -1 : 1);
+      const candidates = shuffled(eligible, random);
 
       for (let i = 0; i < candidates.length - 2; i++) {
         const a = candidates[i];
@@ -616,14 +905,14 @@
           const commonSet = new Set(commonAB);
           for (let k = j + 1; k < candidates.length; k++) {
             const c = candidates[k];
-            const common = intersection(commonSet, neighborsFor(c));
+            const common = intersection(commonSet, neighborsFor(c)).sort((first, second) => first === second ? 0 : first < second ? -1 : 1);
             if (common.length < 3) continue;
-            const rows = shuffled([a, b, c]);
-            const cols = shuffled(common).slice(0, 3);
+            const rows = shuffled([a, b, c], random);
+            const cols = shuffled(common, random).slice(0, 3);
             const valid = rows.every(row => cols.every(col =>
               (state.pairPlayers.get(pairKey(row, col))?.length ?? 0) > 0
             ));
-            if (valid) return Math.random() > .5 ? {rows: cols, cols: rows} : {rows, cols};
+            if (valid) return random() > .5 ? {rows: cols, cols: rows} : {rows, cols};
           }
         }
       }
@@ -671,7 +960,7 @@
       return `<span class="goal-ball-runner"><span class="ball-trail"></span><img class="goal-ball" src="assets/football-ball.png" alt="" width="76" height="76"></span>`;
     }
 
-    const playModeLabels = {local: "Aynı Ekranda", bot: "Bota Karşı", private: "Özel Oda", ranked: "Rekabetçi"};
+    const playModeLabels = {local: "Aynı Ekranda", bot: "Bota Karşı", private: "Özel Oda", ranked: "Rekabetçi", daily: "Günün Maçı"};
     const durationLabels = {0: "Sınırsız", 15: "15 sn", 30: "30 sn", 60: "1 dk"};
 
     function botSymbol() {
@@ -707,10 +996,12 @@
           const move = state.cells[index];
           const square = document.createElement("button");
           square.type = "button";
-          square.className = `square${move ? ` ${move.mark.toLowerCase()}${state.lastMove === index ? " just-played" : ""}` : ""}`;
+          square.className = `square${move ? ` ${move.mark.toLowerCase()}${state.lastMove === index ? " just-played" : ""}` : ""}${state.session.playMode === "daily" && move ? " daily-correct" : ""}`;
           square.dataset.index = index;
           square.setAttribute("role", "gridcell");
-          square.setAttribute("aria-label", move ? `${row}, ${col}: ${playerName(move.mark)}, ${move.player}` : `${row} ${t("game.and")} ${col} ${t("game.intersectionShort")}`);
+          square.setAttribute("aria-label", move
+            ? `${row}, ${col}: ${move.player}`
+            : `${row} ${t("game.and")} ${col} ${t("game.intersectionShort")}`);
           const privateLobbyWaiting = state.session.playMode === "private" && !state.session.matchReady;
           square.disabled = Boolean(move) || state.gameOver || privateLobbyWaiting || !isHumanTurn();
           square.innerHTML = move
@@ -726,24 +1017,36 @@
       const color = state.current === "X" ? "#ef4444" : "#f8fafc";
       ui.turnCard.style.setProperty("--turn-color", color);
       ui.turnMark.innerHTML = moveVisual(state.current);
-      if (!ui.scoreMarkX.hasChildNodes()) ui.scoreMarkX.innerHTML = moveVisual("X");
-      if (!ui.scoreMarkO.hasChildNodes()) ui.scoreMarkO.innerHTML = moveVisual("O");
+      if (state.session.playMode === "daily") {
+        ui.turnCard.classList.add("daily-stats");
+        ui.scoreMarkX.textContent = "";
+        ui.scoreMarkO.textContent = t("daily.wrongLabel");
+      } else {
+        ui.turnCard.classList.remove("daily-stats");
+        ui.scoreMarkX.innerHTML = moveVisual("X");
+        ui.scoreMarkO.innerHTML = moveVisual("O");
+      }
       if (!state.gameOver) {
-        ui.turnTitle.textContent = playerName(state.current);
-        if (state.session.playMode === "private" && !state.session.matchReady) {
+        if (state.session.playMode === "daily") {
+          ui.turnMark.textContent = "☀️";
+          ui.turnTitle.textContent = t("daily.turnTitle");
+          ui.turnHint.textContent = t("daily.progress", {score: dailyScore(), wrong: dailyWrongCount()});
+        } else if (state.session.playMode === "private" && !state.session.matchReady) {
           ui.turnTitle.textContent = t("room.waitingTitle");
           ui.turnHint.textContent = t("room.waitingPlayer");
         } else {
+          ui.turnTitle.textContent = playerName(state.current);
           ui.turnHint.textContent = isHumanTurn() ? t("game.selectIntersection") : t("game.waitOpponent");
         }
       }
-      ui.scoreX.textContent = state.score.X;
-      ui.scoreO.textContent = state.score.O;
+      ui.scoreX.textContent = state.session.playMode === "daily" ? dailyScore() : state.score.X;
+      ui.scoreO.textContent = state.session.playMode === "daily" ? dailyWrongCount() : state.score.O;
     }
 
     function newGame(showMessage = true) {
       closeResultDialog();
       stopTurnTimer();
+      ["matchStart", "correctMove", "wrongMove", "timeout", "goal"].forEach(name => stopSound(name));
       clearTimeout(botTimer);
       state.session.turnToken += 1;
       try {
@@ -774,10 +1077,131 @@
       }
     }
 
+    function startDailyChallenge(announce = true, showCompletedResult = true) {
+      if (!state.players.length || !state.teamCatalog.length) {
+        toast(t("daily.unavailable"), "note");
+        return;
+      }
+      clearNewMatchApproval();
+      clearNewMatchCooldown();
+      closeResultDialog();
+      closeDialog();
+      stopTurnTimer();
+      stopRankedSearchSound();
+      clearTimeout(botTimer);
+      // Günün Maçı bir lobi/tek kişilik günlük deneyimdir; üstteki moddan
+      // geçerken maç başlama düdüğü çalmaz.
+      stopSound("matchStart");
+      const previousMode = state.session.playMode;
+      if (previousMode === "ranked") sendSocket({type: "cancel_queue"});
+      if (["private", "ranked"].includes(previousMode)) void leaveRealtimeRoom(true).catch(() => {});
+
+      const info = dailyDateInfo();
+      const snapshot = readDailySnapshot(info.date);
+      const random = seededRandom(`${DAILY_BOARD_VERSION}:${info.date}`);
+      state.mode = "all";
+      const board = findBoard(random);
+      state.daily = {
+        date: info.date,
+        dayNumber: info.dayNumber,
+        attempts: snapshot?.attempts || Array(9).fill(null),
+        wrongCount: snapshot?.wrongCount || 0,
+        completed: Boolean(snapshot?.completed)
+      };
+      state.rows = board.rows;
+      state.cols = board.cols;
+      state.cells = state.daily.attempts.map((attempt, index) => attempt === true
+        ? {mark: "X", player: snapshot?.cells?.[index] || "✓"}
+        : null);
+      state.current = "X";
+      state.selected = null;
+      state.gameOver = state.daily.completed;
+      state.lastMove = null;
+      state.round = info.dayNumber;
+      state.score = {X: dailyScore(), O: 0};
+      Object.assign(state.session, {
+        playMode: "daily", pendingMode: "daily", duration: 0, pendingDuration: 0,
+        roomCode: null, roomHost: false, inviteUrl: "", linkVisible: false,
+        matchId: null, opponent: null, matchReady: true, queueActive: false,
+        localMark: "X", lastWinnerMark: null, resultReason: "", concedePending: false
+      });
+      state.session.turnToken += 1;
+      const dailyUrl = new URL(window.location.href);
+      dailyUrl.searchParams.delete("room");
+      window.history.replaceState(null, "", dailyUrl);
+      syncModeUrl();
+      ui.round.textContent = t("daily.round", {day: info.dayNumber});
+      renderBoard();
+      renderTurn();
+      renderSessionState();
+      renderMode();
+      ui.turnTimer.textContent = "∞";
+      ui.turnTimer.classList.remove("danger");
+      persistDailySnapshot();
+      if (state.daily.completed) {
+        if (announce) toast(t("daily.alreadyCompleted"), "note", 3600);
+        if (showCompletedResult) resultTimer = setTimeout(showDailyResult, 120);
+      } else {
+        if (announce) toast(t("session.started", {mode: t("session.daily")}), "note");
+      }
+    }
+
+    function finishDailyIfNeeded() {
+      if (state.session.playMode !== "daily") return false;
+      state.score.X = dailyScore();
+      if (state.cells.some(cell => !cell)) {
+        persistDailySnapshot();
+        renderBoard();
+        renderTurn();
+        return false;
+      }
+      state.daily.completed = true;
+      state.gameOver = true;
+      state.selected = null;
+      state.session.resultReason = t("daily.finished", {score: dailyScore(), wrong: dailyWrongCount()});
+      stopTurnTimer();
+      persistDailySnapshot();
+      renderBoard();
+      renderTurn();
+      renderSessionState();
+      ui.turnMark.textContent = "☀️";
+      ui.turnTitle.textContent = t("daily.resultTitle");
+      ui.turnHint.textContent = t("daily.shareScore", {score: dailyScore(), wrong: dailyWrongCount()});
+      clearTimeout(resultTimer);
+      resultTimer = setTimeout(showDailyResult, 240);
+      toast(t("daily.finished", {score: dailyScore(), wrong: dailyWrongCount()}), "good", 3600);
+      return true;
+    }
+
+    function showDailyResult() {
+      if (state.session.playMode !== "daily" || !state.daily.completed) return;
+      ui.resultDialog.classList.remove("is-draw", "is-loss", "letters-active");
+      ui.resultDialog.classList.add("is-daily");
+      document.body.classList.remove("goal-active");
+      ui.resultDialog.style.setProperty("--result-color", "#4ade80");
+      ui.resultSymbol.innerHTML = '<span class="daily-result-symbol" aria-hidden="true">☀️</span>';
+      ui.goalWord.replaceChildren();
+      ui.resultTitle.textContent = t("daily.resultTitle");
+      ui.resultCopy.textContent = t("daily.resultCopy", {score: dailyScore(), wrong: dailyWrongCount()});
+      clearTimeout(resultShareToastTimer);
+      ui.resultShareToast.textContent = "";
+      renderResultShare();
+      renderNewMatchControls();
+      if (!ui.resultDialog.open) ui.resultDialog.showModal();
+    }
+
     function renderMode() {
       const rankedModeLocked = state.session.playMode === "ranked";
+      const dailyActive = state.session.playMode === "daily";
+      if (ui.dailyChallengeBtn) {
+        ui.dailyChallengeBtn.setAttribute("aria-pressed", String(dailyActive));
+        ui.dailyChallengeBtn.disabled = rankedModeLocked;
+        ui.dailyChallengeBtn.title = rankedModeLocked
+          ? t("ranked.modeLocked")
+          : ui.dailyChallengeBtn.classList.contains("completed") ? t("daily.completedBadge") : t("play.dailyLead");
+      }
       ui.modeButtons.forEach(button => {
-        button.setAttribute("aria-pressed", String(button.dataset.mode === state.mode));
+        button.setAttribute("aria-pressed", String(!dailyActive && button.dataset.mode === state.mode));
         button.disabled = rankedModeLocked;
         button.title = rankedModeLocked ? t("ranked.modeLocked") : "";
       });
@@ -805,12 +1229,36 @@
       if (showMessage) toast(t("mode.changed", {mode: modeLabels[mode]}), "note");
     }
 
+    function activateLeagueModeFromDaily(mode) {
+      clearTimeout(resultTimer);
+      closeResultDialog();
+      closeDialog();
+      stopTurnTimer();
+      state.mode = mode;
+      state.round = 0;
+      state.score = {X: 0, O: 0};
+      Object.assign(state.session, {
+        playMode: "local", pendingMode: "local", duration: 0, pendingDuration: 30,
+        roomCode: null, roomHost: false, inviteUrl: "", linkVisible: false,
+        matchId: null, opponent: null, matchReady: true, queueActive: false,
+        localMark: "X", lastWinnerMark: null, resultReason: "", concedePending: false
+      });
+      syncModeUrl();
+      renderMode();
+      if (state.players.length) newGame(false);
+      toast(t("mode.changed", {mode: modeLabels[mode]}), "note");
+    }
+
     function setMode(mode) {
-      if (!Object.hasOwn(modeLabels, mode) || mode === state.mode) return;
+      if (!Object.hasOwn(modeLabels, mode)) return;
       if (state.session.playMode === "ranked") {
         toast(t("ranked.modeLocked"), "note");
         return;
       }
+      if (state.session.playMode === "daily") {
+        return activateLeagueModeFromDaily(mode);
+      }
+      if (mode === state.mode) return;
       if (state.session.playMode === "private" && state.session.opponent) {
         requestPrivateModeChange(mode);
         return;
@@ -941,6 +1389,9 @@
 
     function commitCorrectMove(index, answer, playedBy, remote = false, nextDeadline = null) {
       const answerName = typeof answer === "string" ? answer : answer.name;
+      const daily = state.session.playMode === "daily";
+      playSound("correctMove");
+      if (daily) state.daily.attempts[index] = true;
       state.cells[index] = {mark: playedBy, player: answerName};
       state.lastMove = index;
       renderBoard();
@@ -951,14 +1402,30 @@
         ui.board.querySelector(`[data-index="${index}"]`)?.classList.remove("just-played");
       }, 950);
       toast(t("game.correct", {name: answerName}), "good");
+      if (daily) {
+        state.selected = null;
+        finishDailyIfNeeded();
+        return;
+      }
       const sharedDeadline = nextDeadline || (state.session.playMode === "private" ? Date.now() + 15_000 : null);
       if (!remote) broadcastGameEvent({kind: "answer", index, mark: playedBy, player: answerName, deadline: sharedDeadline});
       if (!finishIfNeeded()) switchTurn(sharedDeadline);
     }
 
-    function commitFailedMove(index, playedBy, value, remote = false, nextDeadline = null) {
+    function commitFailedMove(index, playedBy, value, remote = false, nextDeadline = null, timedOut = false) {
+      if (state.session.playMode === "daily") {
+        playSound("wrongMove");
+        state.daily.wrongCount += 1;
+        state.selected = null;
+        toast(t("daily.missed"), "bad");
+        persistDailySnapshot();
+        renderTurn();
+        showWrongFeedback(index);
+        return;
+      }
       const sharedDeadline = nextDeadline || (state.session.playMode === "private" ? Date.now() + 15_000 : null);
-      if (!remote) broadcastGameEvent({kind: "pass", index, mark: playedBy, player: "", deadline: sharedDeadline});
+      playSound(timedOut ? "timeout" : "wrongMove");
+      if (!remote) broadcastGameEvent({kind: "pass", index, mark: playedBy, player: "", deadline: sharedDeadline, timeout: timedOut});
       switchTurn(sharedDeadline);
       showWrongFeedback(index);
       ui.turnHint.textContent = t("game.wrong", {name: playerName(playedBy)});
@@ -1055,11 +1522,12 @@
     function closeResultDialog() {
       clearTimeout(resultTimer);
       document.body.classList.remove("goal-active");
-      ui.resultDialog.classList.remove("letters-active");
+      ui.resultDialog.classList.remove("letters-active", "is-loss", "is-daily");
       if (ui.resultDialog.open) ui.resultDialog.close();
     }
 
     const SHARE_SITE_URL = "https://www.hattriko.com";
+    const DAILY_SHARE_SITE_URL = "https://hattriko.com";
 
     function resultShareOutcome() {
       const winnerMark = state.session.lastWinnerMark;
@@ -1071,12 +1539,25 @@
     }
 
     function resultEmojiGrid() {
+      if (state.session.playMode === "daily") {
+        const symbols = state.daily.attempts.map(attempt => attempt === true ? "🟩" : "⬛");
+        return [symbols.slice(0, 3), symbols.slice(3, 6), symbols.slice(6, 9)]
+          .map(row => row.join("")).join("\n");
+      }
       const symbols = state.cells.map(cell => cell?.mark === "X" ? "🔴" : cell?.mark === "O" ? "⚪" : "⬛");
       return [symbols.slice(0, 3), symbols.slice(3, 6), symbols.slice(6, 9)]
         .map(row => row.join(" ")).join("\n");
     }
 
     function buildResultShareText() {
+      if (state.session.playMode === "daily") {
+        return [
+          t("daily.shareHeading", {day: state.daily.dayNumber}),
+          t("daily.shareScore", {score: dailyScore(), wrong: dailyWrongCount()}),
+          resultEmojiGrid(),
+          `${t("daily.shareCta")} ${DAILY_SHARE_SITE_URL}`
+        ].join("\n");
+      }
       return [
         t("share.heading"),
         "",
@@ -1090,6 +1571,18 @@
 
     function renderResultShare() {
       if (!ui.resultShare) return;
+      const daily = state.session.playMode === "daily";
+      ui.resultShareTitle.textContent = t(daily ? "daily.shareTitle" : "share.title");
+      ui.copyResultLabel.textContent = t(daily ? "daily.shareButton" : "share.copy");
+      ui.shareWhatsappBtn.hidden = daily;
+      ui.shareXBtn.hidden = daily;
+      ui.shareTelegramBtn.hidden = daily;
+      if (daily) {
+        ui.resultShareScore.textContent = t("daily.shareScore", {score: dailyScore(), wrong: dailyWrongCount()});
+        ui.resultEmojiGrid.textContent = resultEmojiGrid();
+        ui.challengeFriendBtn.hidden = true;
+        return;
+      }
       ui.resultShareScore.textContent = t("share.score", {result: resultShareOutcome()});
       ui.resultEmojiGrid.textContent = resultEmojiGrid();
       const privateRoom = state.session.playMode === "private" && Boolean(state.session.roomCode);
@@ -1143,9 +1636,31 @@
     }
 
     async function copyResultSummary() {
+      if (state.session.playMode === "daily") return shareDailyResult();
       if (await copyText(buildResultShareText())) {
         showResultShareToast(t("share.copied"));
         toast(t("share.copied"), "good", 2000);
+      } else {
+        showResultShareToast(t("errors.generic"));
+        toast(t("errors.generic"), "bad", 2500);
+      }
+    }
+
+    async function shareDailyResult() {
+      const text = buildResultShareText();
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({title: t("daily.shareHeading", {day: state.daily.dayNumber}), text});
+          showResultShareToast(t("daily.shared"));
+          toast(t("daily.shared"), "good", 2000);
+          return;
+        } catch (error) {
+          if (error?.name === "AbortError") return;
+        }
+      }
+      if (await copyText(text)) {
+        showResultShareToast(t("daily.copied"));
+        toast(t("daily.copied"), "good", 2000);
       } else {
         showResultShareToast(t("errors.generic"));
         toast(t("errors.generic"), "bad", 2500);
@@ -1177,13 +1692,19 @@
     function showVictoryOverlay(winnerName) {
       const mark = state.session.lastWinnerMark || Object.keys(playerLabels).find(key => playerLabels[key] === winnerName) || null;
       const hasWinner = Boolean(winnerName);
-      const letters = ["G", "O", "O", "O", "O", "O", "O", "L", "!"];
+      const hasLocalPerspective = ["bot", "private", "ranked"].includes(state.session.playMode);
+      const isLoss = Boolean(hasWinner && hasLocalPerspective && mark && mark !== state.session.localMark);
+      const resultWord = isLoss ? t("game.offside") : t("game.goal");
+      const letters = Array.from(resultWord);
 
+      ui.resultDialog.classList.remove("is-daily");
       ui.resultDialog.classList.toggle("is-draw", !hasWinner);
+      ui.resultDialog.classList.toggle("is-loss", isLoss);
       ui.resultDialog.classList.remove("letters-active");
       document.body.classList.toggle("goal-active", hasWinner);
       ui.resultDialog.style.setProperty("--result-color", mark === "X" ? "#ef4444" : "#f8fafc");
       ui.resultSymbol.innerHTML = hasWinner ? goalBallVisual() : '<span class="result-draw">=</span>';
+      ui.goalWord.setAttribute("aria-label", resultWord);
       ui.goalWord.replaceChildren(...letters.map((letter, index) => {
         const span = document.createElement("span");
         span.textContent = letter;
@@ -1199,6 +1720,10 @@
 
       if (!ui.resultDialog.open) ui.resultDialog.showModal();
       if (!hasWinner) return;
+      if (!isLoss) playSound("goal");
+      // A loss uses the same result typography and layout, but the ball and
+      // letter-reveal celebration are intentionally kept static.
+      if (isLoss) return;
 
       const runner = ui.resultSymbol.querySelector(".goal-ball-runner");
       const revealLetters = () => ui.resultDialog.classList.add("letters-active");
@@ -1722,10 +2247,12 @@
     function renderSessionState() {
       const session = state.session;
       const duration = durationLabels[session.playMode === "ranked" ? 15 : session.duration];
-      let detail = `${playModeLabels[session.playMode]} · ${duration}`;
+      let detail = session.playMode === "daily"
+        ? `${playModeLabels.daily} · #${state.daily.dayNumber || dailyDateInfo().dayNumber}`
+        : `${playModeLabels[session.playMode]} · ${duration}`;
       if (session.playMode === "bot") detail += ` · ${t(`difficulty.${session.botDifficulty}`)}`;
       ui.sessionSummary.textContent = detail;
-      ui.playStateText.textContent = session.playMode === "bot" ? t("session.botCode") : session.playMode === "ranked" ? t("session.rankedCode") : session.playMode === "private" ? t("session.privateCode") : t("session.localCode");
+      ui.playStateText.textContent = session.playMode === "bot" ? t("session.botCode") : session.playMode === "ranked" ? t("session.rankedCode") : session.playMode === "private" ? t("session.privateCode") : session.playMode === "daily" ? t("session.dailyCode") : t("session.localCode");
       ui.playModeButtons.forEach(button => button.classList.toggle("active", button.dataset.playMode === session.playMode));
       const queueLocked = Boolean(session.queueActive);
       [ui.identityChip, ui.accountBtn, ui.leaderboardBtn, ui.headerLogoutBtn].forEach(button => {
@@ -1733,6 +2260,8 @@
         button.disabled = queueLocked;
         button.setAttribute("aria-disabled", String(queueLocked));
       });
+      renderMode();
+      if (typeof renderConcedeControl === "function") renderConcedeControl();
       if (typeof renderNewMatchControls === "function") renderNewMatchControls();
     }
 
@@ -1745,6 +2274,13 @@
 
     function selectPlayMode(mode) {
       if (state.session.queueActive) return;
+      if (mode === "daily") {
+        if (state.session.playMode === "daily" && state.daily.date === dailyDateInfo().date) {
+          if (state.daily.completed) showDailyResult();
+          return;
+        }
+        return startDailyChallenge();
+      }
       if (mode === "ranked") return startRankedFlow();
       if (mode === "private") {
         state.session.pendingMode = "private";
@@ -1770,7 +2306,9 @@
       session.opponent = null;
       session.matchReady = session.playMode !== "private";
       session.queueActive = false;
+      stopRankedSearchSound();
       session.localMark = "X";
+      session.concedePending = false;
       if (ui.durationDialog.open) ui.durationDialog.close();
       if (previousMode === "ranked") sendSocket({type: "cancel_queue"});
       if (session.playMode === "private") return createPrivateRoom();
@@ -1780,6 +2318,7 @@
       renderSessionState();
       renderMode();
       newGame(false);
+      playMatchStartSound();
       toast(t("session.started", {mode: playModeLabels[session.playMode]}), "note");
     }
 
@@ -1817,13 +2356,58 @@
     function renderNewMatchControls() {
       const cooldownActive = Number(state.session.newMatchCooldownUntil || 0) > Date.now();
       const ranked = state.session.playMode === "ranked";
-      const pending = Boolean(state.session.newMatchRequest) || cooldownActive || ranked;
+      const daily = state.session.playMode === "daily";
+      const pending = Boolean(state.session.newMatchRequest) || cooldownActive || ranked || daily;
       [ui.newBtn, ui.replayBtn].forEach(button => {
         if (!button) return;
         button.disabled = pending;
-        button.hidden = ranked;
+        button.hidden = ranked || daily;
         button.setAttribute("aria-disabled", String(pending));
       });
+    }
+
+    function canConcedeMatch() {
+      if (state.gameOver || state.session.concedePending) return false;
+      if (state.session.playMode === "ranked") {
+        return Boolean(state.session.matchId && state.session.matchReady);
+      }
+      return state.session.playMode === "private"
+        && Boolean(state.session.roomCode && state.session.opponent && state.session.matchReady);
+    }
+
+    function renderConcedeControl() {
+      if (!ui.concedeBtn) return;
+      const available = canConcedeMatch();
+      ui.concedeBtn.hidden = !available;
+      ui.concedeBtn.disabled = Boolean(state.session.concedePending);
+      ui.concedeBtn.setAttribute("aria-disabled", String(state.session.concedePending));
+    }
+
+    function requestConcede() {
+      if (!canConcedeMatch()) {
+        toast(t("concede.unavailable"), "note");
+        return;
+      }
+      if (!ui.concedeDialog.open) ui.concedeDialog.showModal();
+    }
+
+    function cancelConcede() {
+      if (ui.concedeDialog.open) ui.concedeDialog.close();
+    }
+
+    function confirmConcede() {
+      if (!canConcedeMatch()) return cancelConcede();
+      const privateMatch = state.session.playMode === "private";
+      state.session.concedePending = true;
+      renderConcedeControl();
+      cancelConcede();
+      const sent = sendSocket(privateMatch
+        ? {type: "private_concede"}
+        : {type: "ranked_concede", match_id: state.session.matchId});
+      if (sent) return;
+      state.session.concedePending = false;
+      renderConcedeControl();
+      toast(t("errors.realtimeSend"), "bad");
     }
 
     function renderNewMatchRequestPrompt() {
@@ -1904,6 +2488,11 @@
     }
 
     function requestNewMatch() {
+      if (state.session.playMode === "daily") {
+        if (state.daily.completed) showDailyResult();
+        else toast(t("daily.noReplay"), "note");
+        return;
+      }
       if (state.session.playMode === "ranked") {
         toast(t("ranked.noNewMatch"), "note");
         return;
@@ -1929,36 +2518,25 @@
         return;
       }
       newGame(true);
+      playMatchStartSound();
     }
 
     function returnToMainMenu() {
-      clearNewMatchApproval();
-      clearNewMatchCooldown();
+      // Sonuçtan çıkarken yeni bir günlük/base oyun tahtası kurma. Kullanıcı
+      // doğrudan herkesin mod seçtiği ana lobiye döner.
       closeResultDialog();
-      closeDialog();
-      stopTurnTimer();
-      clearTimeout(botTimer);
+      clearNewMatchApproval();
+      if (state.session.queueActive) sendSocket({type: "cancel_queue"});
       state.session.queueActive = false;
-      sendSocket({type: "cancel_queue"});
-      void leaveRealtimeRoom(false).catch(() => {});
-
-      state.session.playMode = "local";
-      state.session.pendingMode = "local";
-      state.session.duration = 0;
-      state.session.pendingDuration = 30;
-      state.session.roomCode = null;
-      state.session.roomHost = false;
-      state.session.matchId = null;
-      state.session.opponent = null;
-      state.session.matchReady = false;
-      state.session.localMark = "X";
-      state.session.lastWinnerMark = null;
-      state.session.resultReason = "";
-      state.score = {X: 0, O: 0};
-      state.round = 0;
+      state.session.concedePending = false;
+      stopRankedSearchSound();
+      if (["private", "ranked"].includes(state.session.playMode)) {
+        void leaveRealtimeRoom(false).catch(() => {});
+      }
+      const menuUrl = new URL(window.location.href);
+      menuUrl.searchParams.delete("room");
+      window.history.replaceState(null, "", menuUrl);
       renderSessionState();
-      renderMode();
-      if (state.players.length) newGame(false);
 
       document.querySelector(".play-lobby")?.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -1971,6 +2549,7 @@
       clearInterval(turnTimerId);
       turnTimerId = null;
       state.session.turnDeadline = 0;
+      stopSound("countdown");
     }
 
     function startTurnTimer(deadline = null) {
@@ -1993,6 +2572,7 @@
       }
       const token = ++state.session.turnToken;
       const suppliedDeadline = Number(deadline);
+      let countdownStarted = false;
       state.session.turnDeadline = Number.isFinite(suppliedDeadline) && suppliedDeadline > Date.now()
         ? suppliedDeadline
         : Date.now() + seconds * 1000;
@@ -2001,6 +2581,10 @@
         const remaining = Math.max(0, Math.ceil((state.session.turnDeadline - Date.now()) / 1000));
         ui.turnTimer.textContent = `${remaining}s`;
         ui.turnTimer.classList.toggle("danger", remaining <= 5);
+        if (remaining > 0 && remaining <= 5 && !countdownStarted) {
+          countdownStarted = true;
+          playSound("countdown");
+        }
         if (remaining <= 0) handleTurnTimeout(token);
       };
       tick();
@@ -2021,7 +2605,7 @@
         sendSocket({type: "ranked_answer", match_id: state.session.matchId, index, player_id: null});
         return;
       }
-      commitFailedMove(index, playedBy, t("rankedFlow.timeout"));
+      commitFailedMove(index, playedBy, t("rankedFlow.timeout"), false, null, true);
     }
 
     const BOT_ACCURACY = {easy: 1 / 3, medium: 1 / 2, hard: 4 / 5};
@@ -2272,6 +2856,7 @@
 
     function finishOnlineForfeit(localWon, reason = t("network.pageLeft")) {
       if (state.gameOver || !["private", "ranked"].includes(state.session.playMode)) return;
+      state.session.concedePending = false;
       const winnerMark = localWon ? state.session.localMark : (state.session.localMark === "X" ? "O" : "X");
       state.gameOver = true;
       state.session.lastWinnerMark = winnerMark;
@@ -2283,6 +2868,7 @@
       renderTurn();
       ui.turnTitle.textContent = t("network.forfeitTitle", {name: playerName(winnerMark)});
       ui.turnHint.textContent = reason;
+      renderConcedeControl();
       scheduleResultDialog(winnerMark, 220);
       toast(t(localWon ? "network.forfeitWin" : "network.forfeitLoss", {reason}), localWon ? "good" : "bad", 5200);
     }
@@ -2301,9 +2887,12 @@
         return;
       }
       if (payload.winner_mark && !state.gameOver) {
+        const localWon = payload.winner_mark === state.session.localMark;
         finishOnlineForfeit(
-          payload.winner_mark === state.session.localMark,
-          payload.reason || t("network.pageLeft")
+          localWon,
+          payload.reason_code === "concede"
+            ? t(localWon ? "concede.opponentReason" : "concede.selfReason")
+            : payload.reason || t("network.pageLeft")
         );
       }
     }
@@ -2669,7 +3258,7 @@
       if (payload.kind === "answer" && !state.cells[derivedIndex]) {
         commitCorrectMove(derivedIndex, clean(payload.player), mark, true, payload.deadline);
       } else if (payload.kind === "pass") {
-        commitFailedMove(derivedIndex, mark, payload.timeout ? t("rankedFlow.opponentTimeout") : t("rankedFlow.opponentPassed"), true, payload.deadline);
+        commitFailedMove(derivedIndex, mark, payload.timeout ? t("rankedFlow.opponentTimeout") : t("rankedFlow.opponentPassed"), true, payload.deadline, Boolean(payload.timeout));
       }
     }
 
@@ -2681,7 +3270,7 @@
         : Number(message.index);
       const mark = message.symbol || message.mark;
       if (message.correct) commitCorrectMove(index, clean(message.player), mark, true, message.deadline);
-      else commitFailedMove(index, mark, message.timeout ? t("rankedFlow.timeout") : t("rankedFlow.invalidAnswer"), true, message.deadline);
+      else commitFailedMove(index, mark, message.timeout ? t("rankedFlow.timeout") : t("rankedFlow.invalidAnswer"), true, message.deadline, Boolean(message.timeout));
     }
 
     function handleNewMatchApprovalMessage(message) {
@@ -2732,6 +3321,7 @@
         state.session.lastWinnerMark = null;
         applyNetworkBoard({...message.board, deadline: message.deadline}, t("session.ranked"));
       }
+      playMatchStartSound();
       toast(t("newMatch.accepted"), "good");
     }
 
@@ -2739,6 +3329,13 @@
       if (!message || typeof message !== "object") return;
       if (message.type === "auth_ok") {
         resolveSocketAuthentication();
+      } else if (message.type === "private_concede_result") {
+        clearNewMatchApproval();
+        state.session.concedePending = false;
+        finishOnlineForfeit(
+          message.result === "win",
+          message.conceded ? t("concede.selfReason") : t("concede.opponentReason")
+        );
       } else if (/^(private|ranked)_new_match_/.test(String(message.type || ""))) {
         handleNewMatchApprovalMessage(message);
       } else if (message.type === "room_created") {
@@ -2752,6 +3349,7 @@
           ui.roomStatus.textContent = `${error.message}${t("network.websocketFallback")}`;
         });
       } else if (message.type === "room_ready") {
+        state.session.concedePending = false;
         state.session.duration = 15;
         const opponentName = message.opponent || t("player.opponent");
         state.session.opponent = {username: opponentName};
@@ -2767,6 +3365,7 @@
         // The timer is deliberately started only after the room has two
         // members. Guests receive the host's exact deadline via board_sync.
         if (state.session.roomHost && !state.gameOver) startTurnTimer();
+        playMatchStartSound();
         joinRealtimeRoom(message.code || state.session.roomCode, false)
           .then(() => { if (state.session.roomHost) broadcastBoardSync(); })
           .catch(() => { if (state.session.roomHost) broadcastBoardSync(); });
@@ -2787,13 +3386,16 @@
         finishOnlineForfeit(true, message.message || t("network.pageLeft"));
       } else if (message.type === "queue_status") {
         if (state.session.playMode !== "ranked" || !state.session.queueActive) return;
+        startRankedSearchSound();
         ui.queueText.textContent = message.message || t("ranked.searching");
         if (state.session.playMode === "ranked" && !ui.queueDialog.open) ui.queueDialog.showModal();
       } else if (["match_found", "match_resumed"].includes(message.type)) {
         clearNewMatchApproval();
+        state.session.concedePending = false;
         state.session.playMode = "ranked";
         state.session.duration = 15;
         state.session.queueActive = false;
+        stopRankedSearchSound();
         state.session.matchReady = true;
         state.session.matchId = message.match_id;
         state.session.eloSettled = false;
@@ -2807,6 +3409,7 @@
         if (ui.queueDialog.open) ui.queueDialog.close();
         renderSessionState();
         applyNetworkBoard({...message.board, deadline: message.deadline}, t("session.ranked"));
+        if (message.type === "match_found") playMatchStartSound();
         joinRealtimeRoom(message.room_id || message.match_id, message.realtime_private !== false)
           .catch(error => toast(`${error.message}${t("network.websocketUsingFallback")}`, "note", 4200));
         toast(
@@ -2820,6 +3423,8 @@
         clearNewMatchApproval();
         stopTurnTimer();
         state.session.queueActive = false;
+        state.session.concedePending = false;
+        stopRankedSearchSound();
         state.session.matchReady = false;
         state.gameOver = true;
         state.session.matchId = null;
@@ -2833,8 +3438,14 @@
         applyRankedMove(message);
       } else if (message.type === "ranked_result") {
         clearNewMatchApproval();
+        state.session.concedePending = false;
         if (!state.gameOver && ["win", "loss"].includes(message.result)) {
-          finishOnlineForfeit(message.result === "win", message.reason || t("rankedFlow.onlineComplete"));
+          finishOnlineForfeit(
+            message.result === "win",
+            message.reason_code === "concede"
+              ? t(message.result === "win" ? "concede.opponentReason" : "concede.selfReason")
+              : message.reason || t("rankedFlow.onlineComplete")
+          );
         }
         if (message.result === "draw") {
           toast(t("rankedFlow.draw"), "note", 4200);
@@ -2851,6 +3462,7 @@
         );
         state.network.authenticatedUserId = null;
         state.session.queueActive = false;
+        stopRankedSearchSound();
         if (ui.queueDialog.open) ui.queueDialog.close();
         renderSessionState();
         if (state.auth.session?.user) {
@@ -2862,8 +3474,13 @@
           openAuth("login");
         }
       } else if (["error", "server_error", "server_config_error"].includes(message.type)) {
+        if (message.code === "CONCEDE_UNAVAILABLE") {
+          state.session.concedePending = false;
+          renderConcedeControl();
+        }
         if (state.session.playMode === "ranked" && state.session.queueActive) {
           state.session.queueActive = false;
+          stopRankedSearchSound();
           if (ui.queueDialog.open) ui.queueDialog.close();
         }
         if (String(message.code || "").startsWith("NEW_MATCH_") || message.code === "RANKED_NEW_MATCH_DISABLED") {
@@ -2880,7 +3497,10 @@
 
     async function startRankedFlow() {
       if (state.session.playMode === "ranked" && (state.session.queueActive || state.session.matchId)) {
-        if (state.session.queueActive && !ui.queueDialog.open) ui.queueDialog.showModal();
+        if (state.session.queueActive) {
+          startRankedSearchSound();
+          if (!ui.queueDialog.open) ui.queueDialog.showModal();
+        }
         return;
       }
       clearNewMatchApproval();
@@ -2912,6 +3532,8 @@
       state.session.opponent = null;
       state.session.matchReady = false;
       state.session.queueActive = true;
+      state.session.concedePending = false;
+      startRankedSearchSound();
       stopTurnTimer();
       ui.turnTimer.textContent = "—";
       renderSessionState();
@@ -2928,6 +3550,7 @@
         if (state.session.queueActive) sendSocket({type: "queue_ranked", league_mode: state.mode});
       } catch (error) {
         state.session.queueActive = false;
+        stopRankedSearchSound();
         if (ui.queueDialog.open) ui.queueDialog.close();
         toast(error.message, "bad");
       }
@@ -2935,6 +3558,7 @@
 
     function cancelRankedQueue() {
       state.session.queueActive = false;
+      stopRankedSearchSound();
       sendSocket({type: "cancel_queue"});
       if (ui.queueDialog.open) ui.queueDialog.close();
       if (!state.session.matchId) {
@@ -2950,6 +3574,7 @@
     async function handleRoomInvite() {
       const code = new URL(location.href).searchParams.get("room");
       if (code) await joinPrivateRoom(code);
+      else startDailyChallenge(false);
     }
 
     let toastTimer;
@@ -2967,6 +3592,13 @@
     }
 
     ui.newBtn.addEventListener("click", requestNewMatch);
+    ui.concedeBtn.addEventListener("click", requestConcede);
+    ui.concedeCloseBtn.addEventListener("click", cancelConcede);
+    ui.cancelConcedeBtn.addEventListener("click", cancelConcede);
+    ui.confirmConcedeBtn.addEventListener("click", confirmConcede);
+    ui.concedeDialog.addEventListener("cancel", event => { event.preventDefault(); cancelConcede(); });
+    ui.concedeDialog.addEventListener("click", event => { if (event.target === ui.concedeDialog) cancelConcede(); });
+    ui.brandHomeBtn.addEventListener("click", () => selectPlayMode("daily"));
     ui.replayBtn.addEventListener("click", requestNewMatch);
     ui.resultMenuBtn.addEventListener("click", returnToMainMenu);
     ui.copyResultBtn.addEventListener("click", copyResultSummary);
@@ -3022,6 +3654,19 @@
     ui.headerLogoutBtn.addEventListener("click", logout);
     ui.deleteAccountBtn.addEventListener("click", deleteOwnAccount);
     ui.acceptCookieBtn.addEventListener("click", acceptCookieConsent);
+    ui.soundMuteBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      toggleSoundMute();
+    });
+    ui.soundExpandBtn.addEventListener("click", event => {
+      event.stopPropagation();
+      const open = !ui.soundControl.classList.contains("is-open");
+      ui.soundControl.classList.toggle("is-open", open);
+      ui.soundExpandBtn.setAttribute("aria-expanded", String(open));
+      if (open) ui.soundVolumeSlider.focus({preventScroll: true});
+    });
+    ui.soundVolumePanel.addEventListener("click", event => event.stopPropagation());
+    ui.soundVolumeSlider.addEventListener("input", event => setSoundVolume(event.currentTarget.value));
     ui.languageToggle.addEventListener("click", event => {
       event.stopPropagation();
       const open = ui.languageMenu.hidden;
@@ -3031,9 +3676,13 @@
     ui.languageOptions.forEach(option => option.addEventListener("click", () => setLanguage(option.dataset.language)));
     document.addEventListener("click", event => {
       if (!ui.languagePicker.contains(event.target)) closeLanguageMenu();
+      if (!ui.soundControl.contains(event.target)) closeSoundPanel();
     });
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeLanguageMenu();
+      if (event.key === "Escape") {
+        closeLanguageMenu();
+        closeSoundPanel();
+      }
     });
     ui.howToFloatingBtn.addEventListener("click", () => {
       const target = document.getElementById("howToCard");
@@ -3072,7 +3721,11 @@
     ui.input.addEventListener("focus", () => {
       if (clean(ui.input.value) && !state.chosenPlayerId) renderSuggestions(ui.input.value);
     });
-    ui.input.addEventListener("blur", () => setTimeout(hideSuggestions, 100));
+    ui.input.addEventListener("blur", () => setTimeout(() => {
+      // A new cell can open the answer dialog before the previous blur timer
+      // fires. Do not let that stale timer close the fresh suggestion list.
+      if (document.activeElement !== ui.input) hideSuggestions();
+    }, 100));
     ui.input.addEventListener("keydown", event => {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         if (ui.suggestions.hidden) renderSuggestions(ui.input.value);
@@ -3111,12 +3764,16 @@
       if (event.target === ui.newMatchRequestDialog) respondToNewMatchRequest(false);
     });
     window.addEventListener("pagehide", () => {
+      stopRankedSearchSound();
       if (["private", "ranked"].includes(state.session.playMode) && !state.gameOver) {
         sendRealtime("player_left", {reason: t("network.pageLeft")});
       }
     });
 
     applyLanguage(currentLanguage, false);
+    updateSoundControl();
+    updateDailyCountdown();
+    window.setInterval(updateDailyCountdown, 1000);
     initializeCookieConsent();
     renderOnlineStats();
     refreshOnlineStats();

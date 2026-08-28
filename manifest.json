@@ -1,0 +1,28 @@
+{
+  "id": "/",
+  "name": "Hattriko - Futbol XOX",
+  "short_name": "Hattriko",
+  "description": "Futbol bilgini kullan, günlük grid'i çöz ve çevrimiçi Futbol XOX oyna.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0f172a",
+  "background_color": "#0f172a",
+  "categories": ["games", "sports", "entertainment"],
+  "icons": [
+    {
+      "src": "/assets/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

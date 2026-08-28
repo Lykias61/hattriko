@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import unittest
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 import json
 import os
 from pathlib import Path
@@ -269,6 +269,30 @@ class NewMatchApprovalTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(second.socket.messages[-1]["code"], "RANKED_NEW_MATCH_DISABLED")
         self.assertEqual(server.active_matches[match_id]["cells"][0]["player"], "Eski Oyuncu")
 
+    async def test_private_concede_finishes_for_both_players(self) -> None:
+        host = self.make_client("host", "Ev Sahibi")
+        guest = self.make_client("guest", "Misafir")
+        host.room = guest.room = "TEST-CONCEDE"
+        server.clients.update(host=host, guest=guest)
+        server.rooms["TEST-CONCEDE"] = {"members": ["host", "guest"], "duration": 15, "created": 0.0}
+
+        await server.concede_private_match(host)
+
+        self.assertEqual(host.socket.messages[-1], {"type": "private_concede_result", "result": "loss", "conceded": True})
+        self.assertEqual(guest.socket.messages[-1], {"type": "private_concede_result", "result": "win", "conceded": False})
+
+    async def test_ranked_concede_awards_the_opponent(self) -> None:
+        match_id = "test-ranked-concede"
+        first = self.make_client("first", "Bir", match_id)
+        second = self.make_client("second", "İki", match_id)
+        server.clients.update(first=first, second=second)
+        server.active_matches[match_id] = {"players": ["first", "second"], "settled": False}
+
+        with patch("server.finish_ranked_match", new_callable=AsyncMock) as finish:
+            await server.concede_ranked_match(first, {"match_id": match_id})
+
+        finish.assert_awaited_once_with(match_id, "second", "Rakip maçtan çekildi", "concede")
+
 
 class HttpTests(unittest.TestCase):
     @classmethod
@@ -288,6 +312,47 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.headers.get("content-encoding"), "gzip")
         self.assertIn("max-age=3600", response.headers["cache-control"])
+
+    def test_game_sounds_are_served_as_cacheable_audio(self) -> None:
+        for filename in (
+            "match-start.mp3",
+            "correct-move.mp3",
+            "wrong-move.mp3",
+            "countdown.mp3",
+            "timeout.mp3",
+            "ranked-search.mp3",
+            "goal.mp3",
+        ):
+            response = self.client.get(f"/sounds/{filename}")
+            self.assertEqual(response.status_code, 200, filename)
+            self.assertEqual(response.headers["content-type"], "audio/mpeg", filename)
+            self.assertIn("max-age=604800", response.headers["cache-control"], filename)
+
+    def test_pwa_manifest_and_root_service_worker_are_available(self) -> None:
+        manifest_response = self.client.get("/manifest.json")
+        self.assertEqual(manifest_response.status_code, 200)
+        self.assertTrue(manifest_response.headers["content-type"].startswith("application/manifest+json"))
+        self.assertEqual(manifest_response.headers["cache-control"], "no-cache")
+        manifest = manifest_response.json()
+        self.assertEqual(manifest["name"], "Hattriko - Futbol XOX")
+        self.assertEqual(manifest["short_name"], "Hattriko")
+        self.assertEqual(manifest["start_url"], "/")
+        self.assertEqual(manifest["display"], "standalone")
+        self.assertEqual(manifest["scope"], "/")
+        self.assertEqual(manifest["theme_color"], "#0f172a")
+        self.assertEqual(manifest["background_color"], "#0f172a")
+        self.assertEqual({icon["sizes"] for icon in manifest["icons"]}, {"192x192", "512x512"})
+        for icon in manifest["icons"]:
+            self.assertEqual(self.client.get(icon["src"]).status_code, 200)
+
+        worker_response = self.client.get("/sw.js")
+        self.assertEqual(worker_response.status_code, 200)
+        self.assertTrue(worker_response.headers["content-type"].startswith("application/javascript"))
+        self.assertEqual(worker_response.headers["service-worker-allowed"], "/")
+        self.assertEqual(worker_response.headers["cache-control"], "no-cache")
+        self.assertIn("/players.json", worker_response.text)
+        self.assertIn("/assets/pwa.js", worker_response.text)
+        self.assertIn("/sounds/goal.mp3", worker_response.text)
 
     def test_legacy_login_rate_limit(self) -> None:
         server.http_rate_buckets.clear()

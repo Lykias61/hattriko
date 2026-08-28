@@ -614,10 +614,12 @@ async def secure_and_rate_limit_http(request: StarletteRequest, call_next: Any) 
         bucket.append(now)
 
     response = await call_next(request)
-    if request.url.path in {"/assets/app.js", "/assets/styles.css"}:
+    if request.url.path in {"/assets/app.js", "/assets/pwa.js", "/assets/styles.css", "/manifest.json", "/sw.js"}:
         response.headers["Cache-Control"] = "no-cache"
     elif request.url.path.startswith("/assets/"):
         response.headers.setdefault("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800")
+    elif request.url.path.startswith("/sounds/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=604800, stale-while-revalidate=2592000")
     apply_security_headers(response)
     return response
 
@@ -1143,6 +1145,30 @@ async def respond_private_new_match(client: SocketClient, raw_request_id: Any, a
         await send(member, {"type": payload_type, "request_id": request_id})
 
 
+async def concede_private_match(client: SocketClient) -> None:
+    code = client.room
+    room = rooms.get(code or "")
+    if not room or client.id not in room["members"]:
+        await send(client.id, {"type": "error", "code": "CONCEDE_UNAVAILABLE", "message": "Aktif arkadaş maçı bulunamadı."})
+        return
+    opponent_id = next(
+        (member for member in room["members"] if member != client.id and member in clients and clients[member].connected),
+        None,
+    )
+    if not opponent_id:
+        await send(client.id, {"type": "error", "code": "CONCEDE_UNAVAILABLE", "message": "Rakip çevrimiçi değil."})
+        return
+    for member in list(room["members"]):
+        await send(
+            member,
+            {
+                "type": "private_concede_result",
+                "result": "loss" if member == client.id else "win",
+                "conceded": member == client.id,
+            },
+        )
+
+
 def choose_ranked_opponent(client: SocketClient, now: float | None = None) -> str | None:
     """Prefer the closest rating inside the selected mode, then widen by rating."""
     now = now if now is not None else time.time()
@@ -1308,6 +1334,7 @@ async def finish_ranked_match(
     match_id: str,
     winner_socket: str | None,
     reason: str = "Online maç tamamlandı",
+    reason_code: str | None = None,
 ) -> None:
     match = active_matches.get(match_id)
     if not match or match["settled"]:
@@ -1324,13 +1351,14 @@ async def finish_ranked_match(
                 "event_id": f"{match_id}:end",
                 "result": "draw",
                 "reason": reason,
+                "reason_code": reason_code,
             },
         )
         for socket_id in match["players"]:
             player = clients.get(socket_id)
             if player:
                 player.match_id = None
-            payload: dict[str, Any] = {"type": "ranked_result", "result": "draw", "match_id": match_id}
+            payload: dict[str, Any] = {"type": "ranked_result", "result": "draw", "match_id": match_id, "reason": reason, "reason_code": reason_code}
             if player and player.auth_source == "local":
                 payload.update({"delta": 0, "mmr": player.mmr})
             await send(socket_id, payload)
@@ -1354,6 +1382,7 @@ async def finish_ranked_match(
             "result": "win",
             "winner_mark": winner_mark,
             "reason": reason,
+            "reason_code": reason_code,
         },
     )
     requested_win, requested_loss = ranked_elo_changes(winner.mmr, loser.mmr)
@@ -1392,8 +1421,8 @@ async def finish_ranked_match(
             return
         winner.mmr += requested_win
         loser.mmr = max(0, loser.mmr + requested_loss)
-        await send(winner.id, {"type": "ranked_result", "result": "win", "match_id": match_id, "reason": reason})
-        await send(loser.id, {"type": "ranked_result", "result": "loss", "match_id": match_id, "reason": reason})
+        await send(winner.id, {"type": "ranked_result", "result": "win", "match_id": match_id, "reason": reason, "reason_code": reason_code})
+        await send(loser.id, {"type": "ranked_result", "result": "loss", "match_id": match_id, "reason": reason, "reason_code": reason_code})
         return
     with db() as connection:
         before_winner = connection.execute("SELECT mmr FROM users WHERE id = ?", (winner.user_id,)).fetchone()["mmr"]
@@ -1410,8 +1439,8 @@ async def finish_ranked_match(
         )
     winner.match_id = None
     loser.match_id = None
-    await send(winner.id, {"type": "ranked_result", "result": "win", "delta": winner_delta, "mmr": winner.mmr})
-    await send(loser.id, {"type": "ranked_result", "result": "loss", "delta": loser_delta, "mmr": loser.mmr})
+    await send(winner.id, {"type": "ranked_result", "result": "win", "delta": winner_delta, "mmr": winner.mmr, "reason": reason, "reason_code": reason_code})
+    await send(loser.id, {"type": "ranked_result", "result": "loss", "delta": loser_delta, "mmr": loser.mmr, "reason": reason, "reason_code": reason_code})
 
 
 async def process_ranked_answer(client_id: str, message: dict[str, Any], timed_out: bool = False) -> None:
@@ -1485,6 +1514,20 @@ async def process_ranked_answer(client_id: str, message: dict[str, Any], timed_o
 async def ranked_answer(client: SocketClient, message: dict[str, Any]) -> None:
     async with socket_lock:
         await process_ranked_answer(client.id, message)
+
+
+async def concede_ranked_match(client: SocketClient, message: dict[str, Any]) -> None:
+    match_id = str(message.get("match_id") or "")
+    async with socket_lock:
+        match = active_matches.get(match_id)
+        if not match or match.get("settled") or client.id not in match.get("players", []):
+            await send(client.id, {"type": "error", "code": "CONCEDE_UNAVAILABLE", "message": "Aktif ranked maç bulunamadı."})
+            return
+        opponent_id = next((player_id for player_id in match["players"] if player_id != client.id), None)
+        if not opponent_id or opponent_id not in clients:
+            await send(client.id, {"type": "error", "code": "CONCEDE_UNAVAILABLE", "message": "Rakip bulunamadı."})
+            return
+        await finish_ranked_match(match_id, opponent_id, "Rakip maçtan çekildi", "concede")
 
 
 async def request_ranked_new_match(client: SocketClient, message: dict[str, Any]) -> None:
@@ -1732,6 +1775,9 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
                 elif kind == "private_new_match_response":
                     async with socket_lock:
                         await respond_private_new_match(client, message.get("request_id"), bool(message.get("accepted")))
+                elif kind == "private_concede":
+                    async with socket_lock:
+                        await concede_private_match(client)
                 elif kind == "room_move" and client.room in rooms and isinstance(message.get("payload"), dict):
                     for member in list(rooms[client.room]["members"]):
                         if member != client.id:
@@ -1746,6 +1792,8 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
                     await send(client.id, {"type": "queue_status", "status": "idle"})
                 elif kind == "ranked_answer":
                     await ranked_answer(client, message)
+                elif kind == "ranked_concede":
+                    await concede_ranked_match(client, message)
                 elif kind == "ranked_new_match_request":
                     async with socket_lock:
                         await request_ranked_new_match(client, message)
@@ -1839,4 +1887,23 @@ def apple_touch_icon() -> FileResponse:
     )
 
 
+@app.get("/manifest.json")
+def web_manifest() -> FileResponse:
+    return FileResponse(
+        ROOT / "manifest.json",
+        media_type="application/manifest+json",
+        headers={"Cache-Control": "no-cache"},
+    )
+
+
+@app.get("/sw.js")
+def service_worker() -> FileResponse:
+    return FileResponse(
+        ROOT / "sw.js",
+        media_type="application/javascript",
+        headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"},
+    )
+
+
 app.mount("/assets", StaticFiles(directory=ROOT / "assets"), name="assets")
+app.mount("/sounds", StaticFiles(directory=ROOT / "sounds"), name="sounds")

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a">
   <meta name="application-name" content="Hattriko">
   <meta name="description" content="Hattriko ile futbol bilgini taktikle birleştir! Kulüp ve lig eşleşmelerine göre doğru futbolcuları bil, 3'lü dizilimi tamamla, arkadaşlarınla veya rekabetçi modda Futbol Tic-Tac-Toe (XOX) oyna.">
-  <meta name="keywords" content="futbol xox, futbol tic-tac-toe, futbol tic tac toe, football xox, football tic-tac-toe, football tic tac toe, footy tic-tac-toe, online futbol xox, online football xox, online football tic tac toe, futbol xox oyna, futbol bilgi oyunu, futbol grid oyunu, futbolcu bulma oyunu, transfer xox, süper lig xox, arkadaşınla futbol xox, hattriko">
+  <meta name="keywords" content="futbol xox, futbol tic-tac-toe, futbol tic tac toe, football xox, football tic-tac-toe, football tic tac toe, footy tic-tac-toe, online futbol xox, online football xox, online football tic tac toe, futbol xox oyna, futbol bilgi oyunu, futbol grid oyunu, futbolcu bulma oyunu, transfer xox, süper lig xox, arkadaşınla futbol xox, hattriko, hattriko günün maçı, günün maçı oyna, günlük futbol bulmacası, günün futbolcusu">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Hattriko">
   <meta name="publisher" content="Hattriko">
@@ -14,8 +14,10 @@
   <link rel="canonical" href="https://www.hattriko.com/">
 
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Hattriko">
+  <link rel="manifest" href="/manifest.json">
   <!-- Favicon / Logo -->
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -68,20 +70,39 @@
   <main class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-ball" aria-hidden="true">
+        <button class="brand-ball" id="brandHomeBtn" type="button" data-i18n-aria-label="a11y.dailyHome" data-i18n-title="a11y.dailyHome">
           <img class="brand-logo" src="assets/hattriko-logo.png" alt="" width="49" height="49" draggable="false">
-        </div>
+        </button>
         <div class="brand-copy">
           <h1>HatTriko</h1>
           <p class="brand-tagline" data-i18n="brand.tagline">Futbol XOX · Footy Tic-Tac-Toe</p>
         </div>
       </div>
       <div class="mode-switch" role="group" data-i18n-aria-label="a11y.gameMode">
-        <button class="mode-option" type="button" data-mode="all" aria-pressed="true" data-i18n="mode.all">Karma Ligler</button>
+        <button class="mode-option daily-mode active" id="dailyChallengeBtn" type="button" data-play-mode="daily" aria-pressed="true">
+          <span class="daily-mode-title" data-i18n="play.dailyTitle">Günün Maçı</span>
+          <span class="daily-countdown-row"><span data-i18n="daily.nextMatch">Sonraki maç:</span> <time id="dailyCountdown" datetime="PT0S">00:00:00</time></span>
+        </button>
+        <button class="mode-option" type="button" data-mode="all" aria-pressed="false" data-i18n="mode.all">Karma Ligler</button>
         <button class="mode-option" type="button" data-mode="super" aria-pressed="false" data-i18n="mode.super">Süper Lig</button>
         <button class="mode-option" type="button" data-mode="gourmet" aria-pressed="false" data-i18n="mode.gourmet">Süper Lig Gurme</button>
       </div>
       <div class="actions">
+        <div class="sound-control" id="soundControl">
+          <button class="sound-mute-button" id="soundMuteBtn" type="button" aria-pressed="false">
+            <span id="soundIcon" aria-hidden="true">🔊</span>
+          </button>
+          <button class="sound-expand-button" id="soundExpandBtn" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="sound.volume">
+            <span aria-hidden="true">›</span>
+          </button>
+          <div class="sound-volume-panel" id="soundVolumePanel" role="group" data-i18n-aria-label="sound.volume">
+            <div class="sound-slider-shell" id="soundSliderShell">
+              <input id="soundVolumeSlider" type="range" min="0" max="100" step="1" value="70" data-i18n-aria-label="sound.volume">
+              <span class="sound-slider-ball" aria-hidden="true">⚽</span>
+            </div>
+            <output class="sound-volume-value" id="soundVolumeValue" for="soundVolumeSlider">70%</output>
+          </div>
+        </div>
         <div class="language-picker" id="languagePicker">
           <button class="language-toggle" id="languageToggle" type="button" aria-haspopup="true" aria-expanded="false" data-i18n-aria-label="language.choose">
             <img class="language-flag" src="https://flagcdn.com/20x15/tr.png" alt="" width="20" height="15" aria-hidden="true"><span id="languageCode">TR</span><span class="language-chevron" aria-hidden="true">⌄</span>
@@ -99,6 +120,7 @@
         <button class="header-logout" id="headerLogoutBtn" type="button" data-i18n-aria-label="a11y.logout" data-i18n-title="a11y.logout" hidden>↪</button>
         <button class="btn" id="leaderboardBtn" type="button" data-i18n-title="a11y.leaderboard"><span aria-hidden="true">🏆</span><span class="label" data-i18n="nav.leaderboard">Sıralama</span></button>
         <button class="btn primary" id="newBtn" type="button" data-i18n-title="a11y.newMatch"><span aria-hidden="true">↻</span><span class="label" data-i18n="nav.newMatch">Yeni Maç</span></button>
+        <button class="btn danger" id="concedeBtn" type="button" data-i18n-title="concede.title" hidden><span aria-hidden="true">⚑</span><span class="label" data-i18n="concede.action">Maçtan Çekil</span></button>
       </div>
     </header>
 
@@ -111,7 +133,7 @@
         <button class="play-card" type="button" data-play-mode="private">
           <span class="play-icon" aria-hidden="true">🔗</span><span class="play-copy"><strong data-i18n="play.privateTitle">Arkadaşınla Oyna</strong><span data-i18n="play.privateLead">Canlı özel oda · 15 saniye</span></span>
         </button>
-        <button class="play-card active" type="button" data-play-mode="local">
+        <button class="play-card" type="button" data-play-mode="local">
           <span class="play-icon" aria-hidden="true">2P</span><span class="play-copy"><strong data-i18n="play.localTitle">Aynı Ekranda Oyna</strong><span data-i18n="play.localLead">Bu cihazda yerel 2 oyuncu</span></span>
         </button>
         <button class="play-card" type="button" data-play-mode="bot">
@@ -222,10 +244,10 @@
         <p class="result-share-score" id="resultShareScore"></p>
         <pre class="result-emoji-grid" id="resultEmojiGrid" data-i18n-aria-label="a11y.matchMoves"></pre>
         <div class="result-share-buttons" role="group" data-i18n-aria-label="a11y.shareButtons">
-          <button class="share-btn share-copy" id="copyResultBtn" type="button"><span aria-hidden="true">⧉</span><span data-i18n="share.copy">Özeti Kopyala</span></button>
-          <button class="share-btn share-whatsapp" id="shareWhatsappBtn" type="button"><span aria-hidden="true">☏</span><span data-i18n="share.whatsapp">WhatsApp</span></button>
-          <button class="share-btn share-x" id="shareXBtn" type="button"><span aria-hidden="true">𝕏</span><span data-i18n="share.x">X'te Paylaş</span></button>
-          <button class="share-btn share-telegram" id="shareTelegramBtn" type="button"><span aria-hidden="true">➤</span><span data-i18n="share.telegram">Telegram</span></button>
+          <button class="share-btn share-copy" id="copyResultBtn" type="button"><span aria-hidden="true">⧉</span><span id="copyResultLabel" data-i18n="share.copy">Özeti Kopyala</span></button>
+          <button class="share-btn share-whatsapp" id="shareWhatsappBtn" type="button"><span class="share-logo-frame" aria-hidden="true"><img src="assets/share-whatsapp.jpg" alt=""></span><span data-i18n="share.whatsapp">WhatsApp</span></button>
+          <button class="share-btn share-x" id="shareXBtn" type="button"><span class="share-logo-frame" aria-hidden="true"><img src="assets/share-x.png" alt=""></span><span data-i18n="share.x">X'te Paylaş</span></button>
+          <button class="share-btn share-telegram" id="shareTelegramBtn" type="button"><span class="share-logo-frame" aria-hidden="true"><img src="assets/share-telegram.png" alt=""></span><span data-i18n="share.telegram">Telegram</span></button>
         </div>
         <p class="result-share-toast" id="resultShareToast" role="status" aria-live="polite"></p>
         <button class="share-challenge" id="challengeFriendBtn" type="button" hidden><span aria-hidden="true">⚽</span><span data-i18n="share.challenge">Arkadaşına Meydan Oku</span></button>
@@ -464,6 +486,20 @@
     </div>
   </dialog>
 
+  <dialog class="feature-dialog" id="concedeDialog" aria-labelledby="concedeTitle">
+    <div class="feature-modal">
+      <div class="modal-head">
+        <div><span class="modal-kicker" data-i18n="concede.kicker">Maç Yönetimi</span><h2 id="concedeTitle" data-i18n="concede.title">Maçtan Çekil</h2></div>
+        <button class="close" id="concedeCloseBtn" type="button" data-i18n-aria-label="a11y.close">✕</button>
+      </div>
+      <p class="feature-copy" data-i18n="concede.lead">Bu işlem maçı rakibinin lehine sonlandırır ve geri alınamaz.</p>
+      <div class="modal-actions">
+        <button class="btn" id="cancelConcedeBtn" type="button" data-i18n="actions.cancel">Vazgeç</button>
+        <button class="btn danger" id="confirmConcedeBtn" type="button" data-i18n="concede.confirm">Maçtan Çekil</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog class="feature-dialog" id="queueDialog" aria-labelledby="queueTitle">
     <div class="feature-modal">
       <div class="queue-body">
@@ -474,6 +510,13 @@
       </div>
     </div>
   </dialog>
+
+  <aside class="pwa-install-banner" id="pwaInstallBanner" aria-live="polite" hidden>
+    <button class="pwa-install-action" id="pwaInstallAction" type="button">
+      <span data-i18n="pwa.install">Uygulama Olarak Yükle</span><span aria-hidden="true">📲</span>
+    </button>
+    <button class="pwa-install-dismiss" id="pwaInstallDismiss" type="button" data-i18n-aria-label="a11y.close">✕</button>
+  </aside>
 
   <aside class="cookie-banner" id="cookieBanner" data-i18n-aria-label="a11y.cookie" aria-live="polite" hidden>
     <p class="cookie-copy"><span data-i18n="cookie.message">Bu site, oturum yönetimi ve oyun deneyimini geliştirmek için çerezleri (cookies) kullanır.</span> <a class="legal-link" href="#gizlilik-kvkk" data-legal-open="privacyDialog" data-i18n="actions.details">Ayrıntılar</a></p>
@@ -486,5 +529,6 @@
     integrity="sha384-AkNSQdptcXlJ0/NBZc4qGk86cDVXcCevwoWgEKIpHOEfbvlXGLlIkimQtONt8KNf"
     crossorigin="anonymous"></script>
   <script src="assets/app.js" defer></script>
+  <script src="assets/pwa.js" defer></script>
 </body>
 </html>
