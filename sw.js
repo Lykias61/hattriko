@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_VERSION = "hattriko-pwa-v11";
+const CACHE_VERSION = "hattriko-pwa-v12";
 const APP_SHELL = [
   "/",
   "/manifest.json",

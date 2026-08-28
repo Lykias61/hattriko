@@ -240,6 +240,9 @@
 
     const requestedMode = new URLSearchParams(window.location.search).get("mode");
     const modeFromQuery = {
+      "karma-ligler": "all",
+      "karma-lig": "all",
+      "all": "all",
       "super-lig": "super",
       "super-lig-gurme": "gourmet",
       "turkey": "gourmet"
@@ -251,6 +254,7 @@
     const initialMode = legacyGourmetLink
       ? "gourmet"
       : Object.hasOwn(modeFromQuery, requestedMode) ? modeFromQuery[requestedMode] : "all";
+    const hasLeagueRoute = legacyGourmetLink || Object.hasOwn(modeFromQuery, requestedMode);
     const state = {
       players: [], pairPlayers: new Map(), neighbors: new Map(), rows: [], cols: [],
       cells: Array(9).fill(null), current: "X", selected: null, gameOver: false,
@@ -1212,7 +1216,8 @@
       url.searchParams.delete("clubs");
       if (state.mode === "super") url.searchParams.set("mode", "super-lig");
       else if (state.mode === "gourmet") url.searchParams.set("mode", "super-lig-gurme");
-      else url.searchParams.delete("mode");
+      else if (state.session.playMode === "daily") url.searchParams.delete("mode");
+      else url.searchParams.set("mode", "karma-ligler");
       window.history.replaceState(null, "", url);
     }
 
@@ -1229,7 +1234,7 @@
       if (showMessage) toast(t("mode.changed", {mode: modeLabels[mode]}), "note");
     }
 
-    function activateLeagueModeFromDaily(mode) {
+    function activateLeagueModeFromDaily(mode, showMessage = true) {
       clearTimeout(resultTimer);
       closeResultDialog();
       closeDialog();
@@ -1246,7 +1251,7 @@
       syncModeUrl();
       renderMode();
       if (state.players.length) newGame(false);
-      toast(t("mode.changed", {mode: modeLabels[mode]}), "note");
+      if (showMessage) toast(t("mode.changed", {mode: modeLabels[mode]}), "note");
     }
 
     function setMode(mode) {
@@ -3574,6 +3579,7 @@
     async function handleRoomInvite() {
       const code = new URL(location.href).searchParams.get("room");
       if (code) await joinPrivateRoom(code);
+      else if (hasLeagueRoute) activateLeagueModeFromDaily(initialMode, false);
       else startDailyChallenge(false);
     }
 

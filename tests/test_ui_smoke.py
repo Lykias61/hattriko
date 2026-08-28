@@ -432,14 +432,18 @@ def test_daily_pwa_desktop_layout_and_worker_scope(live_server) -> None:
         page.evaluate("window.__playedSounds = []")
         page.click('[data-mode="super"]')
         page.wait_for_function("document.querySelector('#playStateText').textContent === 'YEREL 2P'")
+        assert "mode=super-lig" in page.url
         page.click('[data-mode="all"]')
+        assert "mode=karma-ligler" in page.url
         assert "/sounds/match-start.mp3" not in page.evaluate("window.__playedSounds")
         page.click('[data-play-mode="daily"]')
         page.wait_for_function("document.querySelector('#playStateText').textContent === 'GÜNLÜK'")
+        assert "mode=" not in page.url
         page.click('[data-mode="super"]')
         page.wait_for_function("document.querySelector('#playStateText').textContent === 'YEREL 2P'")
         page.click("#brandHomeBtn")
         page.wait_for_function("document.querySelector('#playStateText').textContent === 'GÜNLÜK'")
+        assert "mode=" not in page.url
         assert page.locator("#dailyChallengeBtn").get_attribute("aria-pressed") == "true"
         board_metrics = page.eval_on_selector(
             ".board-scroll",
@@ -448,6 +452,16 @@ def test_daily_pwa_desktop_layout_and_worker_scope(live_server) -> None:
         assert board_metrics["scrollWidth"] == board_metrics["clientWidth"]
         worker_scope = page.evaluate("async () => (await navigator.serviceWorker.ready).scope")
         assert worker_scope == f"{live_server}/"
+        league_page = context.new_page()
+        league_page.goto(f"{live_server}/?mode=karma-ligler", wait_until="domcontentloaded")
+        league_page.wait_for_function("document.querySelector('#playStateText').textContent === 'YEREL 2P'")
+        assert league_page.locator('button[data-mode="all"]').get_attribute("aria-pressed") == "true"
+        assert "mode=karma-ligler" in league_page.url
+        league_page.goto(f"{live_server}/?mode=super-lig", wait_until="domcontentloaded")
+        league_page.wait_for_function("document.querySelector('#playStateText').textContent === 'YEREL 2P'")
+        assert league_page.locator('button[data-mode="super"]').get_attribute("aria-pressed") == "true"
+        assert "mode=super-lig" in league_page.url
+        league_page.close()
         assert not page_errors
         context.close()
         browser.close()
