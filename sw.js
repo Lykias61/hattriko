@@ -1,14 +1,14 @@
 "use strict";
 
-const CACHE_VERSION = "hattriko-pwa-v12";
+const CACHE_VERSION = "hattriko-pwa-v14";
 const APP_SHELL = [
   "/",
   "/manifest.json",
   "/favicon.png",
   "/apple-touch-icon.png",
-  "/assets/styles.css",
-  "/assets/app.js",
-  "/assets/pwa.js",
+  "/assets/styles.css?v=20260828-url-routes-v3",
+  "/assets/app.js?v=20260828-url-routes-v3",
+  "/assets/pwa.js?v=20260828-url-routes-v3",
   "/assets/hattriko-logo.png",
   "/assets/pwa-icon-192.png",
   "/assets/pwa-icon-512.png",

@@ -239,6 +239,7 @@
     const COOKIE_CONSENT_KEY = "hattriko_cookie_consent_v1";
 
     const requestedMode = new URLSearchParams(window.location.search).get("mode");
+    const requestedPath = window.location.pathname.replace(/\/+$/, "") || "/";
     const modeFromQuery = {
       "karma-ligler": "all",
       "karma-lig": "all",
@@ -247,14 +248,23 @@
       "super-lig-gurme": "gourmet",
       "turkey": "gourmet"
     };
+    const modeFromPath = {
+      "/karma-ligler": "all",
+      "/super-lig": "super",
+      "/super-lig-gurme": "gourmet"
+    };
     const modeLabels = {all: "Karma Ligler", super: "Süper Lig", gourmet: "Süper Lig Gurme"};
     const playerLabels = {X: "A", O: "B"};
     const legacyGourmetLink = requestedMode === "super-lig"
       && new URLSearchParams(window.location.search).get("clubs") === "43";
-    const initialMode = legacyGourmetLink
-      ? "gourmet"
-      : Object.hasOwn(modeFromQuery, requestedMode) ? modeFromQuery[requestedMode] : "all";
-    const hasLeagueRoute = legacyGourmetLink || Object.hasOwn(modeFromQuery, requestedMode);
+    const initialMode = Object.hasOwn(modeFromPath, requestedPath)
+      ? modeFromPath[requestedPath]
+      : legacyGourmetLink
+        ? "gourmet"
+        : Object.hasOwn(modeFromQuery, requestedMode) ? modeFromQuery[requestedMode] : "all";
+    const hasLeagueRoute = Object.hasOwn(modeFromPath, requestedPath)
+      || legacyGourmetLink
+      || Object.hasOwn(modeFromQuery, requestedMode);
     const state = {
       players: [], pairPlayers: new Map(), neighbors: new Map(), rows: [], cols: [],
       cells: Array(9).fill(null), current: "X", selected: null, gameOver: false,
@@ -1214,10 +1224,11 @@
     function syncModeUrl() {
       const url = new URL(window.location.href);
       url.searchParams.delete("clubs");
-      if (state.mode === "super") url.searchParams.set("mode", "super-lig");
-      else if (state.mode === "gourmet") url.searchParams.set("mode", "super-lig-gurme");
-      else if (state.session.playMode === "daily") url.searchParams.delete("mode");
-      else url.searchParams.set("mode", "karma-ligler");
+      url.searchParams.delete("mode");
+      if (state.session.playMode === "daily") url.pathname = "/";
+      else if (state.mode === "super") url.pathname = "/super-lig";
+      else if (state.mode === "gourmet") url.pathname = "/super-lig-gurme";
+      else url.pathname = "/karma-ligler";
       window.history.replaceState(null, "", url);
     }
 

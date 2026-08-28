@@ -1811,6 +1811,9 @@ async def websocket_endpoint(websocket: WebSocket) -> None:
 
 
 @app.get("/")
+@app.get("/karma-ligler")
+@app.get("/super-lig")
+@app.get("/super-lig-gurme")
 def index() -> FileResponse:
     return FileResponse(ROOT / "index.html", headers={"Cache-Control": "no-cache"})
 
